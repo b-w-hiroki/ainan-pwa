@@ -43,7 +43,7 @@ window.paused=true
     draw(str,...args)
    }
   }
-  for(const [i,id,limit] of [[0,'aji',1200],[4,'tai',923]])for(const late of [false,true]){
+  for(const [i,id,limit] of [[0,'aji',1200],[4,'tai',923],[5,'saba',1200]])for(const late of [false,true]){
    g.reset()
    $('gentle').checked=late
    const target=atFish(g.fishies[i])
@@ -54,7 +54,7 @@ window.paused=true
    check(g.phase==='bite'&&g.age===0&&g.target.fishDef.id===id,'wrong approach')
    render()
    const before=dial()
-   for(const peak of id==='aji'?[184,443,772]:[554,700]){
+   for(const peak of id==='aji'?[184,443,772]:id==='saba'?[267,555]:[554,700]){
     advance(peak-g.age)
     check(stemPixels()>4,'red stem missing at '+peak)
     canvas.onpointerdown(pointer(canvas))
@@ -94,7 +94,7 @@ window.paused=true
    }
    check(!$('sounding').checked&&!audio,'sound re-enabled')
   }
-  console.error('STRIKE-OK',innerWidth,innerHeight,'red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923, timeout')
+  console.error('STRIKE-OK',innerWidth,innerHeight,'red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout')
  }
  let tries=0
  function start(){

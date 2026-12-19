@@ -266,7 +266,7 @@ footer a{color:var(--gold)}
 .focusText a{display:inline-block;margin-top:8px;line-height:44px;color:var(--gold);font-size:14px;font-weight:700}
 .focusText a:hover{text-decoration:underline;text-underline-offset:5px}
 #screens,.calcIntro{padding-top:45px}
-.indexLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:540px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);font-weight:bold;font-size:14px;color:var(--sea)}
+.indexLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);font-weight:bold;font-size:14px;color:var(--sea)}
 .indexLinks a{display:grid;place-items:center;text-align:center;min-height:46px}
 .indexLinks a+a{border-left:1px solid var(--line)}
 .indexLinks a:hover{background:#eff6ee}
@@ -382,10 +382,10 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
 .listen img{display:block;width:100%;height:130px;object-fit:cover;object-position:center 39%;margin-bottom:10px}
 .listen span{display:block;font-size:15px;color:var(--sea);margin-bottom:4px}
 .listen button:focus-visible{outline:3px solid #ffdc7b}
-.fishChoice{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;margin-top:15px;background:#001f33;border:1px solid #5d8391;border-radius:13px}
-.fishChoice button{display:flex;justify-content:center;align-items:center;background:transparent;color:white;padding:0;border-radius:9px}
+.fishChoice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;margin-top:15px;background:#001f33;border:1px solid #5d8391;border-radius:13px}
+.fishChoice button{display:flex;flex-direction:column;min-height:57px;justify-content:center;align-items:center;background:transparent;color:white;padding:0;border-radius:9px}
 .fishChoice button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-.fishChoice svg{width:42px;height:28px;margin-right:5px}
+.fishChoice svg{width:42px;height:28px}
 .listen button.playing{box-shadow:0 0 0 3px var(--gold)}
 #read{row-gap:0}
 @media(max-width:760px){
@@ -671,6 +671,25 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
       <ellipse cx="14.8" cy="46.4" rx="1.42" ry=".86" fill="#4a3035" stroke="none"/>
     </g>
   </symbol>
+  <linearGradient id="saba-blue" x2="0" y2="1">
+    <stop stop-color="#031e45"/><stop offset=".18" stop-color="#137f9d"/><stop offset=".35" stop-color="#50ccda"/>
+    <stop offset=".45" stop-color="#ffefb3"/><stop offset=".55" stop-color="#fffef7"/>
+    <stop offset=".76" stop-color="#b9cddd"/><stop offset=".93" stop-color="#efffff"/><stop offset="1" stop-color="#6787a0"/>
+  </linearGradient>
+  <symbol id="fish-saba" viewBox="0 0 160 90">
+   <g stroke="#0b3750" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round">
+    <path fill="#316287" d="M122 45Q136 38 154 28L144 45L154 63Q138 54 122 49Z"/>
+    <path fill="#91a39e" d="M45 28L65 13L68 26L82 28L94 19L106 33M41 59L55 72L53 60M83 59L96 66L106 55"/>
+    <path fill="url(#saba-blue)" d="M4 45Q32 22 68 26C95 26 120 43 136 43L137 48Q122 48 100 56Q47 74 6 50L15 50Z"/>
+    <path stroke="#0b3c60" stroke-width="2.9" fill="none" d="M36 31q6 2 2 9m6-11q-5 6 3 10m4-11q9 3 3 10m7-11q-5 5 2 10m4-10q10 4 5 11m5-10q-6 4 1 10m5-9q9 4 4 10m4-8q-3 3 3 8m5-5l4 6m4-3l4 5"/>
+    <path stroke="#fffdf6" fill="none" d="M36 44Q75 39 120 45M138 44l10-10m-10 13l10 9"/>
+    <path fill="#c7c199" d="M35 47Q47 41 65 45L40 52Z"/>
+    <path fill="none" d="M30 36Q37 49 29 57M7 50l12-1"/>
+    <circle cx="22" cy="43.5" r="5.7" fill="#ffd372"/>
+    <circle cx="22" cy="43.5" r="3.6" fill="#051630"/>
+    <circle cx="20.5" cy="41.8" r="1.5" stroke="none" fill="#fff"/>
+   </g>
+  </symbol>
 </defs></svg>
 
 <header>
@@ -704,7 +723,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     </div>
     <div id="note-journal">
      <h2>手帖に残る、直近5投。</h2>
-     <p>番号を選んで着水のずれを確認。「この狙いで港へ」で同じ地点に投げ直せます。</p>
+     <p>番号を選んで着水のずれを確認。指定投なら、元の足場から同じ地点へ投げ直せます。</p>
      <a href="#step-journal">手帖の見方へ ↓</a>
     </div>
     <div id="note-success" hidden>
@@ -721,7 +740,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  <section id="screens">
   <div class="sectionTitle"><i>01</i><h2>港から手帖まで</h2></div>
   <p class="lead">各画面をタップすると拡大できます。釣りを一時停止するには指を離して右上の三本線を押します。メニューの「詳しい表示」はゲームを開き直すとオフに戻ります。</p>
-  <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">誘いと合わせ</a><a href="#record">取り込みと手帖</a></div>
+  <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">合わせ</a><a href="#record">釣果と手帖</a><a href="#crossing">灯台前</a></div>
 
 <article id="prepare" class="chapter">
  <div class="chapterHead">
@@ -791,7 +810,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <img width="390" height="844" src="qa/bite.jpg" loading="lazy" alt="赤い先が消えたら">
     <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
    </button>
-   <div class="directions"><p>ウキの赤い先が見える間は待つ。先まで沈んで糸が張ったら、水面か右下の竿をタップ。</p><p>アジは横へ走り、マダイは深く引き込む。</p></div>
+   <div class="directions"><p>ウキの赤い先が見える間は待つ。先まで沈んで糸が張ったら、水面か右下の竿をタップ。</p><p>アジは横へ走り、マダイは潜り、サバは急に反転する。</p></div>
   </figure>
  </div>
  <div class="listen" id="listen" aria-labelledby="listenTitle">
@@ -799,12 +818,13 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
    <h3 id="listenTitle">アタリを聞き比べる</h3>
    <div class="fishChoice" role="group" aria-label="魚を選ぶ">
     <button type="button" data-bite="aji" aria-pressed="false"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-aji" width="160" height="90"/></svg>アジ</button>
+    <button type="button" data-bite="saba" aria-pressed="false"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-saba" width="160" height="90"/></svg>サバ</button>
     <button type="button" data-bite="tai" aria-pressed="true"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-tai" width="160" height="90"/></svg>マダイ</button>
    </div>
    <p id="listenHelp" role="status">写真を押すとゲームと同じ音が鳴ります。</p>
   </div>
-  <button id="listenNibble" type="button"><img id="nibbleImage" alt="" src="qa/nibble.jpg" data-aji="qa/aji-nibble.jpg"><span>▶　前アタリ</span><b id="nibbleLabel"></b></button>
-  <button id="listenHit" type="button"><img id="takeImage" alt="" data-aji="qa/aji-bite.jpg"><span>▶　本アタリ</span><b id="takeLabel"></b></button>
+  <button id="listenNibble" type="button"><img id="nibbleImage" alt="" src="qa/nibble.jpg" data-aji="qa/aji-nibble.jpg" data-saba="qa/saba-nibble.jpg"><span>▶　前アタリ</span><b id="nibbleLabel"></b></button>
+  <button id="listenHit" type="button"><img id="takeImage" alt="" data-aji="qa/aji-bite.jpg" data-saba="qa/saba-bite.jpg"><span>▶　本アタリ</span><b id="takeLabel"></b></button>
  </div>
 </article>
 <article id="record" class="chapter">
@@ -814,7 +834,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
    <h3>釣果を残す</h3>
    <p>狙いを決めて投げた回数と、そのうちの好投数を手帖で比べます。釣れなくても好投は記録されます。</p>
   </div>
-  <dl><dt>釣果</dt><dd>アジとマダイの数</dd><dt>好投</dt><dd>狙いから1 m以内</dd><dt>最小ずれ</dt><dd>狙いに最も近い一投</dd><dt>履歴</dt><dd>直近5投の着水</dd></dl>
+  <dl><dt>釣果</dt><dd>3魚種の内訳</dd><dt>好投</dt><dd>狙いから1 m以内</dd><dt>最小ずれ</dt><dd>狙いに最も近い一投</dd><dt>履歴</dt><dd>直近5投の着水</dd></dl>
  </div>
  <div class="gallery">
   <figure id="step-fight">
@@ -823,7 +843,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <img width="390" height="844" src="qa/fight.jpg" loading="lazy" alt="暴れたら手を止める">
     <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
    </button>
-   <div class="directions"><p>「巻く」をタップし、STOPで手を離す。静まったらすぐに一巻き。</p><p>青は巻き取り、赤は魚の逃走。</p></div>
+   <div class="directions"><p>竿が曲がり、STOPが出たら早めに指を離す。静まった直後は一巻きで多く寄せられる。</p><p>青は巻き取り、赤は魚の逃走。</p></div>
   </figure>
   <figure id="step-success">
    <figcaption><i>08</i>結果を確かめる</figcaption>
@@ -831,7 +851,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <img width="390" height="844" src="qa/success.jpg" loading="lazy" alt="結果を確かめる">
     <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
    </button>
-   <div class="directions"><p>釣果を確認する。記念写真の衣装と背景は固定。</p><p>「もう一投」で同じ狙いを引き継げる。</p></div>
+   <div class="directions"><p>魚の名前、投げた場所と着水距離を確認。</p><p>「もう一投」で同じ狙いを引き継げる。</p></div>
   </figure>
   <figure id="step-journal">
    <figcaption><i>09</i>手帖をひらく</figcaption>
@@ -839,7 +859,43 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <img width="390" height="844" src="qa/journal.jpg" loading="lazy" alt="手帖をひらく">
     <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
    </button>
-   <div class="directions"><p>港か結果画面のメニューで「手帖」を開き、投げ直したい一投を選ぶ。</p><p>「この狙いで港へ」で同じ地点を狙える。</p></div>
+   <div class="directions"><p>港か結果画面のメニューで「手帖」を開き、投げ直したい一投を選ぶ。</p><p>記録の足場と狙いに戻って投げ直せる。</p></div>
+  </figure>
+ </div>
+</article>
+<article id="crossing" class="chapter">
+ <div class="chapterHead">
+  <div>
+   <span class="chapterNo">第 4 章</span>
+   <h3>灯台前からサバを狙う</h3>
+   <p>双眼鏡で「桟橋」を押すと、灯台前から見た海に切り替わります。横切る銀色の筋を探しましょう。</p>
+  </div>
+  <dl><dt>立ち位置</dt><dd>桟橋と灯台前</dd><dt>目印</dt><dd>銀の筋の少し先</dd><dt>誘い</dt><dd>短く引いて止める</dd><dt>アタリ</dt><dd>左右に2回</dd></dl>
+ </div>
+ <div class="gallery">
+  <figure id="step-beacon">
+   <figcaption><i>010</i>灯台を目印に</figcaption>
+   <button class="shot" data-scene="beacon" type="button" aria-label="灯台を目印にを拡大" aria-haspopup="dialog">
+    <img width="390" height="844" src="qa/beacon.jpg" loading="lazy" alt="灯台を目印に">
+    <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
+   </button>
+   <div class="directions"><p>最初の60 mから灯台前に切り替え、「手前」を3回。31.8 mの銀の筋の先で「ここを狙う」。</p><p>投げる前に、同じ魚までの距離と角度が変わる。</p></div>
+  </figure>
+  <figure id="step-landing">
+   <figcaption><i>011</i>走りを受け止める</figcaption>
+   <button class="shot" data-scene="landing" type="button" aria-label="走りを受け止めるを拡大" aria-haspopup="dialog">
+    <img width="390" height="844" src="qa/landing.jpg" loading="lazy" alt="走りを受け止める">
+    <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
+   </button>
+   <div class="directions"><p>少し巻いて止め、銀の筋を待つ。ウキの赤い先が消えたら合わせる。</p><p>急な切り返しが収まったら巻き、最後に竿をしならせて引き上げる。</p></div>
+  </figure>
+  <figure id="step-saba">
+   <figcaption><i>012</i>夕映えの記念画</figcaption>
+   <button class="shot" data-scene="saba" type="button" aria-label="夕映えの記念画を拡大" aria-haspopup="dialog">
+    <img width="390" height="844" src="qa/saba.jpg" loading="lazy" alt="夕映えの記念画">
+    <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
+   </button>
+   <div class="directions"><p>Lv.5以上で潮風キャップを着けると、夕景の記念画に。名人体験でも試せる。</p><p>絵は3魚種に各2枚。実際の装備や景色のすべては反映しない。</p></div>
   </figure>
  </div>
 </article>
@@ -1037,15 +1093,16 @@ const sounds=(()=>{
  const specs={
   cast:[.38,.23],click:[.055,.094],splash:[.60,.33],nibble:[.105,.16],
   hit:[.285,.43],hook:[.25,.31],reel:[.155,.18],rage:[.68,.34],
-  opening:[.41,.23],win:[1.02,.32],lose:[.61,.22]
+  opening:[.41,.23],win:[1.02,.32],lose:[.61,.22],strain:[.235,.305]
  }
  // The same slot chooses the instrument and the playback cache entry.
- const slot=(name,d)=>name==='hit'?(d|0)&1:['click','nibble','reel','rage'].includes(name)?(d|0)&3:0
+ const slot=(name,d)=>name==='hit'?Math.abs((d|0)%3):name==='nibble'?Math.abs((d|0)%6):['click','reel','rage'].includes(name)?(d|0)&3:0
  function render(name,d=0){
   if(!Object.prototype.hasOwnProperty.call(specs,name))throw Error('Unknown SFX '+name)
   const v=slot(name,d), detune=1+v*.037
   const [duration,level]=name==='nibble'&&v===3?[.22,.144]:
-   name==='hit'&&v===0?[.204,.42]:specs[name]
+   name==='nibble'&&v>=4?[.135,.137]:
+   name==='hit'&&v===2?[.248,.428]:name==='hit'&&v===0?[.204,.42]:specs[name]
   const out=new Float32Array(Math.round(duration*rate))
   let seed=142981+v*709+Object.keys(specs).indexOf(name)*991
   function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
@@ -1107,7 +1164,15 @@ const sounds=(()=>{
    case 'click':tick(0,1,detune);break
    case 'splash':wash(0,1,1.07);air(.073,.51,.38,100,1800,.24);drops(.18,.28,15,.6,1.32);break
    case 'nibble':
-    if(v===3){
+    if(v>=4){
+     // Two opposing side pulls graze the surface, with opposing pitch bends.
+     const up=v===4
+     air(0,.052,.33,740,5800,.055,2.7)
+     mode(0,.065,.12,up?746:1220,up?1220:746,.0014)
+     mode(.003,.078,.048,up?1492:2440,up?2440:1492)
+     air(.018,.103,.37,380,2950,.09,2.1)
+     drops(.022,.048,5,.42,1.36)
+    }else if(v===3){
      // Tai: one submerged knock with water still moving as the stem rises.
      air(0,.047,.28,490,2600,.07)
      mode(0,.103,.176,564,352,.002)
@@ -1125,7 +1190,18 @@ const sounds=(()=>{
     }
     break
    case 'hit':
-    if(v===0){
+    if(v===2){
+     // Saba: a whipping turn in the spray and a rising then falling line.
+     air(0,.113,.78,460,3900,.023,2.6)
+     mode(0,.099,.311,446,138)
+     mode(.001,.079,.159,906,364)
+     air(.006,.18,.85,240,1920,.094,2.26)
+     drops(.011,.13,14,.87,1.23)
+     mode(.039,.174,.15,657,1180,.003)
+     mode(.039,.119,.066,1314,2360,.003)
+     air(.085,.150,.56,740,6400,.15,2.35)
+     mode(.103,.133,.13,944,460,.005)
+    }else if(v===0){
      // Aji skims sideways. A thin spray follows the first pluck.
      air(0,.104,.66,650,4900,.022,2.6)
      mode(0,.087,.30,398,159)
@@ -1159,6 +1235,15 @@ const sounds=(()=>{
     air(0,.15,.49,165,1300,.14,1.8)
     for(const [i,t] of [0,.021,.042,.069,.104].entries())tick(t,1-i*.139,detune*(1-i*.063))
     break
+   case 'strain':
+    // Loaded line twangs lower as it slips back through the drag.
+    mode(0,.213,.192,891,261,.002)
+    mode(.001,.137,.079,1782,522,.001)
+    air(.003,.166,.61,250,2640,.075,2.6)
+    for(const [i,t] of [0,.013,.026,.042,.062,.086,.119].entries()){
+     tick(t,.94-i*.089,1.39-i*.116)
+    }
+    mode(.096,.128,.079,398,195,.003);break
    case 'rage':
     wash(0,.93,.66*detune);wash(.19+.013*v,.61,1.12);air(.05,.61,.72,80,770,.18)
     drops(.32,.245,20,.58,detune);break
@@ -1209,6 +1294,10 @@ const Bites={
   {ms:395,slot:1,start:350,peak:443,hold:0,end:592,depth:14,lean:-.173,side:-4,radius:34},
   {ms:716,slot:2,start:661,peak:772,hold:0,end:954,depth:18,lean:.21,side:4,radius:42}
  ]},
+ saba:{hitSlot:2,taps:[
+  {ms:218,slot:4,start:162,peak:267,hold:0,end:390,depth:12,lean:-.205,side:-6,radius:32},
+  {ms:499,slot:5,start:440,peak:555,hold:66,end:863,depth:20,lean:.208,side:7,radius:51}
+ ]},
  tai:{hitSlot:1,taps:[
   {ms:282,slot:3,start:187,peak:554,hold:146,end:1060,depth:28,lean:-.085,side:-2,radius:65}
  ]}
@@ -1254,8 +1343,8 @@ const active=(node,flag)=>node.setAttribute('aria-pressed',String(flag))
 // and cancel a pending AudioContext unlock when the comparison changes.
 if(by('listen')){
  const nibble=by('nibbleImage'),take=by('takeImage'),tip=by('listenHelp')
- const photos={tai:[nibble.src,by('step-bite').querySelector('img').src],aji:[nibble.dataset.aji,take.dataset.aji]}
- const cues={aji:['アジ','小さく3回つつく','横へ走る'],tai:['マダイ','ゆっくり1回沈む','深く引き込む']}
+ const photos={tai:[nibble.src,by('step-bite').querySelector('img').src],aji:[nibble.dataset.aji,take.dataset.aji],saba:[nibble.dataset.saba,take.dataset.saba]}
+ const cues={saba:['サバ','左右へ2回','急に反転する'],aji:['アジ','小さく3回つつく','横へ走る'],tai:['マダイ','ゆっくり1回沈む','深く引き込む']}
  let ctx,voice,fish,request=0
  const cancel=()=>{
   request++
@@ -1296,7 +1385,7 @@ if(by('listen')){
    voice.onended=()=>{if(pending===request){voice=null;control.classList.remove('playing')}}
    voice.buffer=b;voice.connect(ctx.destination);voice.start()
    control.classList.add('playing')
-   const before=fish==='aji'?'小さく3回つつく間は待ちます。':'ゆっくり沈んで戻る間は待ちます。'
+   const before=fish==='saba'?'左右に2回引いても、赤が見えていれば待ちます。':fish==='aji'?'小さく3回つつく間は待ちます。':'ゆっくり沈んで戻る間は待ちます。'
    tip.textContent=early?before:'赤い先が消えたら、水面をタップ。'
   }catch{if(pending===request)tip.textContent='音が再生できません。赤い先が消えたら水面をタップ。'}
  }

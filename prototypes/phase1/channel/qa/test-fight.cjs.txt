@@ -1,0 +1,4 @@
+aji warning / brake / drag / opening OK, escape after first run, 320 vs 319 ms [ '18.88', '22.90' ]
+tai warning / brake / drag / opening OK, escape after first run, 320 vs 319 ms [ '42.31', '52.36' ]
+saba warning / brake / drag / opening OK, escape after first run, 320 vs 319 ms [ '25.24', '30.19' ]
+Fight outcomes 72 landing geometry samples 10368 saba reversal / reduced motion OK

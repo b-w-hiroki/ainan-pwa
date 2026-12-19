@@ -37,7 +37,28 @@ window.seekFrame=n=>{
   g.charge();pass(500);g.launch();pass(g.duration+350);g.slow();pass(500);g.stop('up');waitFor('bite');pass(770)
  }
  if(n===11){waitFor('hit');pass(405)}
+ if(n===12){
+  catchNow();g.reset();g.plan=null
+  use('survey');use('stance')
+ }
+ if(n===13){
+  for(let i=0;i<3;i++)use('nearWave')
+  use('scope')
+ }
+ if(n===14){use('choose');pass(225)}
+ if(n===15){g.charge();pass(500);g.launch();pass(g.duration+300);g.slow();pass(300)}
+ if(n===16){g.stop('up');waitFor('bite');pass(552)}
+ if(n===17){waitFor('hit');pass(310)}
+ if(n===18){g.hook();for(let i=0;i<5;i++){g.reel();pass(250)}pass(595)}
+ if(n===19){
+  for(let i=0;i<600&&g.phase==='fight';i++){if(!g.b.isRaging&&!Fight13.warning(g))g.reel();if(g.phase==='fight')pass(20)}
+  if(!g.win||g.target.fishDef.id!=='saba')throw Error(g.phase+' '+g.target?.fishDef.id)
+  pass(413)
+ }
+ if(n===20)pass(750)
+ if(n===21){use('menuToggle');use('journalButton')}
+ if(n===22){use('bookReturn');Harbor.select(g,0);pass(220)}
  render()
- console.error('SHOT',n,g.phase,g.score,g.saveStatus)
+ console.error('SHOT',n,g.phase,g.score,g.saveStatus,g.target?.fishDef.id,g.spot,scout.draft?.d)
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.title='frame:'+n))
 }

@@ -79,7 +79,35 @@ window.paused=true
    const [x,y]=aerialPos(atFish(f),map)
    assert(document.elementFromPoint(map.left+x/map.k,map.top+y/map.k)===canvas,'wave blocked '+f.id)
   }
+  click('stance')
+  const shifted=Spots.convert(initial,0,1)
+  assert(g.spot===0&&scout.spot===1&&match(scout.draft,shifted),'stance preview changed original')
+  assert($('stanceName').textContent==='灯台前','missing stance label')
+  for(const f of scout.fishies){
+   const [x,y]=aerialPos(atFish(f),map)
+   assert(document.elementFromPoint(map.left+x/map.k,map.top+y/map.k)===canvas,'lighthouse wave blocked '+f.id)
+   assert(same(atFish(f),Spots.convert(atFish(g.fishies[f.id]),0,1)),'shoal moved in world space')
+  }
+  layout('lighthouse')
+  click('scope');click('stance');click('drone')
+  assert(g.spot===0&&scout.spot===0&&match(scout.draft,initial),'roundtrip drift')
+  scout.draft=Aim6.select(8,-.205,initial.rate)
+  click('stance')
+  assert($('choose').disabled&&$('chooseText').textContent==='射程外','unsafe target not marked')
+  closeScout(true)
+  assert(scout.open&&g.spot===0&&!g.plan,'committed unreachable aim')
+  layout('outside range')
+  click('farWave')
+  assert(!$('choose').disabled&&same(scout.draft,atFish(scout.fishies[0])),'nearest recovery')
+  click('leave')
+  assert(g.spot===0&&!g.plan,'cancel lost original stance')
+  click('survey')
   click('scDetails');panel(true);layout('drone details')
+  const expanded=scoutLayout()
+  for(const f of scout.fishies){
+   const [x,y]=aerialPos(atFish(f),expanded)
+   assert(document.elementFromPoint(expanded.left+x/expanded.k,expanded.top+y/expanded.k)===canvas,'wave behind panel '+f.id)
+  }
   click('scHelp');assert(dialog.open&&$('scopeGuide').open,'missing observation guide');click('guideClose')
   assert(scout.open&&match(scout.draft,initial),'guide changed draft')
   window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',cancelable:true}))
@@ -155,10 +183,10 @@ window.paused=true
   canvas.onpointercancel(point(cx-15,cy+23));render()
   assert(match(scout.draft,beforeCancel)&&!scout.drag,'map cancel')
   canvas.onpointerdown(near);canvas.onpointerup(near);render()
-  for(const n of [1,0]){click('nearWave');assert(same(scout.draft,waves[n]),'near ripple '+n)}
+  for(const n of [5,1,0]){click('nearWave');assert(same(scout.draft,waves[n]),'near ripple '+n)}
   assert($('nearWave').disabled,'near boundary')
   layout('nearest')
-  for(const n of [1,2,3,4]){click('farWave');assert(same(scout.draft,waves[n]),'far ripple '+n)}
+  for(const n of [1,5,2,3,4]){click('farWave');assert(same(scout.draft,waves[n]),'far ripple '+n)}
   assert($('farWave').disabled,'far boundary')
   layout('farthest')
   click('scope');click('scDetails');click('gearScout');click('tryMaster');click('rod2')
@@ -227,7 +255,17 @@ window.paused=true
   g.reset();render()
   assert(!g.kit.trial&&close(g.plan.rate,rateAt20),'trial clears at skill 8')
   click('menuToggle');click('gearPort');assert(!visible($('tryMaster')),'trial hidden after mastery');click('gearCancel')
-  console.error('SURVEY-OK',innerWidth,innerHeight,checks,'layouts',buttonCount,'button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear')
+  click('survey');click('stance')
+  const kept={...scout.draft}
+  click('choose')
+  assert(g.spot===1&&match(g.plan,kept),'stance commit')
+  assert(same(atFish(g.fishies[5]),Spots.convert(waves[5],0,1)),'saba goal after switch')
+  g.reset();render()
+  click('survey')
+  assert(scout.spot===1&&match(scout.draft,kept),'reopen after reset')
+  click('stance');click('leave')
+  assert(g.spot===1&&match(g.plan,kept),'cancel from lighthouse')
+  console.error('SURVEY-OK',innerWidth,innerHeight,checks,'layouts',buttonCount,'button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear')
  }
  let tries=0
  function checkReady(){

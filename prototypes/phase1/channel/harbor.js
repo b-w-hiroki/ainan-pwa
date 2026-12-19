@@ -84,10 +84,10 @@ const Harbor=(()=>{
   ctx.restore()
  }
  // Same source rectangle in the normal view and telescope so features don't drift.
- function paint(ctx,images,id,src,dst,t,still){
+ function paint(ctx,images,id,src,dst,t,still,spot=0){
   const [sx,sy,sw,sh]=src,[x,y,w,h]=dst
   const dusk=id>=2
-  ctx.drawImage(dusk?images.sunset:images.bay,...src,...dst)
+  ctx.drawImage(spot?(dusk?images.beaconDusk:images.beacon):(dusk?images.sunset:images.bay),...src,...dst)
   if(!id)return
   if(still)t=0
   ctx.save()
@@ -100,24 +100,24 @@ const Harbor=(()=>{
    tint.addColorStop(.57,'#180d5155');tint.addColorStop(1,'#03173a33')
    ctx.fillStyle=tint;ctx.fillRect(sx,sy,sw,sh)
    for(let i=0;i<28;i++){
-    const xx=8+i*14,yy=290-5*cos(i*.8)
+    const xx=8+i*14,yy=(spot?345:290)-5*cos(i*.8)
     light(ctx,xx,yy,12,.72)
     oval(ctx,xx,yy,2.5,3.1,i%2?'#ff9c43':'#ffefa3')
     for(let j=0;j<6;j++){
-     const a=sin(i+1.5*t+4*j),ry=325+4*j+j*j*.48+2*a
+     const a=sin(i+1.5*t+4*j),ry=(spot?380:325)+4*j+j*j*.48+2*a
      stroke(ctx,i%2?'#ff963a90':'#ffd86e80',1.38,xx+a*4-5,ry,xx+a*4+2+j,ry)
     }
    }
   }
   if(dusk){
-   light(ctx,431,252,35,.48+.18*sin(t*1.4))
+   light(ctx,spot?318:431,spot?186:252,35,.48+.18*sin(t*1.4))
    for(let j=0;j<16;j++){
-    const a=sin(1.7*t+j*7),xx=431+4*a,yy=332+j*6+3*a
+    const a=sin(1.7*t+j*7),xx=(spot?318:431)+4*a,yy=(spot?378:332)+j*6+3*a
     stroke(ctx,'#ffbd5a82',1.2,xx-3-j*.26,yy,xx+5,yy)
    }
   }
   const xpos=352+42*cos(t*.068)
-  if(sx<xpos+165)boat(ctx,xpos,363,1.05,t,dusk)
+  if(sx<xpos+165)boat(ctx,xpos,spot?413:363,1.05,t,dusk)
   if(id===3&&sx+sw>750)boat(ctx,845+51*cos(t*.079),340,.72,t+3,true)
   ctx.restore()
  }

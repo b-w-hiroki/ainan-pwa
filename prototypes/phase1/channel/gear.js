@@ -1,9 +1,10 @@
 // The fitting room uses a private copy, with separate levels for all three rods.
-const fitting={kit:null,d:60,scene:0}
+const fitting={kit:null,d:60,scene:0,spot:0}
 function openGear(){
  const sheet=$('gearDialog')
  if(!ready||g.phase!=='cast'||g.held||ptr!==null||dialog.open||$('logbook').open||sheet.open||scout.drag)return
  fitting.kit=Growth.copy(g.kit)
+ fitting.spot=scout.open?scout.spot:g.spot
  fitting.d=scout.open?scout.draft.d:g.plan?g.plan.d:60
  $('gearApply').textContent=!scout.open&&!g.plan?'反映して沖を見る':'装備を反映'
  fitting.scene=Harbor.view(g)
@@ -25,11 +26,11 @@ function showGear(){
   b.querySelector('span').textContent=b.disabled?'Lv.'+Harbor.levels[i]:Harbor.names[i]
   b.setAttribute('aria-label',Harbor.names[i]+(b.disabled?'・Lv.'+Harbor.levels[i]+'で開放':''))
   state('port'+i,i===id)
-  if(!thumb.dataset.ready){
+  if(thumb.dataset.spot!==String(fitting.spot)){
    const brush=thumb.getContext('2d')
-   Harbor.paint(brush,art,i,[i===1?153:i===2?923:0,153,540,336],[0,0,180,112],0,true)
+   Harbor.paint(brush,art,i,[i===1?153:i===2&&!fitting.spot?923:0,153,540,336],[0,0,180,112],0,true,fitting.spot)
    if(i===3)Harbor.festival(brush,180,4,.55,0,true)
-   thumb.dataset.ready='1'
+   thumb.dataset.spot=String(fitting.spot)
   }
  }
  dressPreview(k,s.level,id)
@@ -85,15 +86,15 @@ function wireGear(){
 // Render a still fitting portrait. No gameplay clock, aim or save state is advanced.
 function dressPreview(kit,lv,id){
  const el=$('gearPreview'),ctx=el.getContext('2d')
- const alt=[Harbor.names[id],Growth.rods[kit.rod]+' Lv.'+kit.levels[kit.rod],
+ const alt=[Spots.names[fitting.spot],Harbor.names[id],Growth.rods[kit.rod]+' Lv.'+kit.levels[kit.rod],
   kit.cap?'潮風キャップ':'白い帽子',kit.bag?'タックルバッグ':'', '釣り師 Lv.'+lv]
  el.setAttribute('aria-label',alt.filter(Boolean).join('、'))
  ctx.save()
- Harbor.paint(ctx,art,id,[id===2?949:0,107,570,599],[0,0,400,420],0,true)
+ Harbor.paint(ctx,art,id,[id===2&&!fitting.spot?949:0,107,570,599],[0,0,400,420],0,true,fitting.spot)
  if(id===3)Harbor.festival(ctx,400,3,.86,0,true)
  ctx.fillStyle='#714237';ctx.fillRect(0,379,338,41)
  for(let i=0;i<3;i++){
-  ctx.fillStyle=i%2?'#be7b50':'#dfa06b'
+  ctx.fillStyle=fitting.spot?(id>=2?'#997379':'#acc0c3'):i%2?'#be7b50':'#dfa06b'
   ctx.fillRect(0,380+i*16,334+i*4,14)
   ctx.fillStyle='#ffdea2';ctx.fillRect(0,380+i*16,334+i*4,2)
  }

@@ -55,7 +55,7 @@ window.paused=true
    render()
    check(g!==port&&g.phase==='bite'&&g.age<0,'missing practice lead-in')
    const id=g.target.fishDef.id
-   check(fish?id===fish:['aji','tai'].includes(id),'wrong fish '+id)
+   check(fish?id===fish:['aji','saba','tai'].includes(id),'wrong fish '+id)
    check(!$('quickMenu').open&&!visible('drillResult')&&visible('drillExit'),'practice controls')
    unchanged()
   }
@@ -84,9 +84,9 @@ window.paused=true
    unchanged()
   }
   try{
-   for(const [id,fish,details] of [['drillAji','aji',false],['drillTai','tai',true]]){
+   for(const [id,fish,details] of [['drillAji','aji',false],['drillTai','tai',true],['drillSaba','saba',false]]){
     enter(id,details,fish)
-    advance((fish==='aji'?184:554)-g.age)
+    advance((fish==='aji'?184:fish==='saba'?267:554)-g.age)
     canvas.onpointerdown(center(canvas))
     check(g.early&&g.phase==='bite'&&!visible('drillResult'),'first dip hooked early')
     reachHit()
@@ -124,7 +124,7 @@ window.paused=true
    tap('drillBack')
    check(g===port&&detailed()&&visible('menuToggle'),'return button')
    unchanged()
-   console.error('PRACTICE-OK',innerWidth,innerHeight,'aji, tai, early tap, hook, retry, timeout, mixed exit, port and journal intact')
+   console.error('PRACTICE-OK',innerWidth,innerHeight,'aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact')
   }finally{
    localStorage.setItem=set
    Journal.save=save

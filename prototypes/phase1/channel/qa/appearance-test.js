@@ -75,7 +75,13 @@ window.paused=true
   check(new GameScene().saveStatus==='new'&&JSON.stringify(g.kit)===initial,'cancel mutated storage or kit')
   check(!changes(home,actor())&&!changes(day,coast()),'cancel changed game image')
 
+  tap('survey');tap('stance');tap('scDetails');tap('gearScout')
+  check(fitting.spot===1&&changes(carbon,preview())>100,'alternate scenery missing from fitting')
+  check($('port0').querySelector('canvas').dataset.spot==='1','stale thumbnails')
+  tap('gearCancel');tap('leave')
   tap('gearPort')
+  check(fitting.spot===0&&!changes(carbon,preview()),'scout preview leaked')
+  check($('port0').querySelector('canvas').dataset.spot==='0','stale thumbnails after cancel')
   for(const id of ['rod2','stronger','equipCap','equipBag','gearApply'])tap(id)
   check(scout.open,'expected observation after fitting')
   tap('leave')

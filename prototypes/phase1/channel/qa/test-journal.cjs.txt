@@ -1,1 +1,1 @@
-Journal OK: 30 casts, latest 5, equipment, trial separation, 26 invalid saves, cross-tab conflicts, 5 storage failures
+Journal OK: 30 casts, latest 5, old slot migration, saba, 2 spots, equipment, trial separation, 39 invalid saves, cross-tab conflicts, 5 storage failures

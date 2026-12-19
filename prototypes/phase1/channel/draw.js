@@ -37,7 +37,7 @@ function sea(m,t,h){
  const crop=Math.min(1024-sy,sh)
  const sx=cap(30+(1536-sw-42)*smooth(q)*(.98+m.lat*.002)*glide,0,1536-sw)
  const scene=Harbor.view(g)
- Harbor.paint(c,art,scene,[sx,sy,sw,crop],[0,0,390,vh],t,m.still)
+ Harbor.paint(c,art,scene,[sx,sy,sw,crop],[0,0,390,vh],t,m.still,g.spot)
  if(scene===3){
   const opacity=g.phase==='cast'?1:g.phase==='flight'?1-smooth(m.flight/.2):g.phase==='result'?1-m.fade:0
   Harbor.festival(c,390,Math.min(68,vh*.093),cap(vh/825,.64,1),t,m.still,opacity)
@@ -198,10 +198,19 @@ function souvenir(h,fish,a,still){
  c.shadowColor='#00223eb0';c.shadowBlur=28;c.shadowOffsetY=9
  box(-w/2-9,-fh/2,w+18,fh,3,'#fffbef');c.shadowColor='transparent'
  const tai=fish.id==='tai'
- c.drawImage(art.portrait,tai?3:771,0,762,955,-w/2,-fh/2+9,w,ph)
+ // Select the outfit worn on this cast, before the just-earned promotion.
+ if(g.kit.cap&&Growth.stats(Math.max(0,g.score-1),g.kit,60).level>=5){
+  const im=art.masters,col=tai?0:fish.id==='aji'?1:2
+  const panel=im.width/3,sw=panel-6,sh=sw*ph/w
+  c.drawImage(im,col*panel+3,(im.height-sh)/2,sw,sh,-w/2,-fh/2+9,w,ph)
+ }else if(fish.id==='saba'){
+  const im=art.sabaPortrait,sw=Math.min(im.width,im.height*w/ph),sh=sw*ph/w
+  c.drawImage(im,(im.width-sw)*.5,(im.height-sh)*.5,sw,sh,-w/2,-fh/2+9,w,ph)
+ }else c.drawImage(art.portrait,tai?3:771,0,762,955,-w/2,-fh/2+9,w,ph)
  c.textBaseline='middle';c.fillStyle='#123851';c.font='900 27px "Noto Serif CJK JP",serif'
  c.fillText(fish.name,-w/2+7,211)
- c.fillStyle='#365969';c.font='italic bold 16px Georgia,serif';c.fillText('AINAN',w/2-121,211)
+ c.fillStyle='#346076';c.font='bold 16px "Noto Sans CJK JP",sans-serif'
+ c.textAlign='right';c.fillText(Spots.names[g.spot]+'  '+g.castDist.toFixed(1)+' m',95,211)
  c.save();c.translate(136,206);c.rotate(-.12)
  ellipse(0,0,24,24,'#d94a2b',2.2);ellipse(0,0,20,20,'#d94a2b',1)
  c.fillStyle='#c84227';c.textAlign='center';c.font='900 15px "Noto Serif CJK JP", serif';c.fillText('釣果',0,0)
@@ -209,13 +218,10 @@ function souvenir(h,fish,a,still){
 }
 function paint(){
  const h=H,t=g.time.now*.001,p=g.phase,a=g.age,f=g.target,fight=p==='fight',res=p==='result',cast=p==='cast',ret=p==='retrieve',air=p==='flight',angry=fight&&g.b.isRaging
- const landing=res&&g.win&&g.fromPhase==='fight'&&a<530
+ const landing=res&&g.win&&g.fromPhase==='fight'&&a<940
  const motionAge=landing?g.endAge+a:a, motionPhase=landing?'fight':p
  const m=camera(g,h,$('gentle').checked),mo=fight||landing?fightMotion(g,m,t,motionAge,h,angry):null
- if(landing){
-  const lift=smooth(a/285)*(m.still?.36:1)
-  mo.depth-=.78*lift;mo.angle+=.47*lift;mo.pull=lift;mo.burst=cap(mo.burst+.55*sin(pi*cap(a/440)))
- }
+ if(landing)Fight13.land(g,mo,m,h)
  const po=rodPose(m,h,motionPhase,motionAge,t,angry,mo)
  c.save();c.lineCap='round';c.lineJoin='round'
  sea(m,t,h)
@@ -231,7 +237,7 @@ function paint(){
   const baseX=fx
   fx+=sin(t*1.4+3*i)*5;fy+=cos(t*2+i)*3
   if(fx<-70||fx>460||fy<h*(air||cast?.33:.242)||fy>h+48)continue
-  const interested=q.interest>=20,large=q.fishDef.id==='tai',dir=interested?(m.fx>baseX?1:-1):i%2?1:-1
+  const interested=q.interest>=20,large=q.fishDef.id==='tai',dir=interested?(m.fx>baseX?1:-1):q.fishDef.id==='saba'?(q.crossDir||1):i%2?1:-1
   let tilt=interested?Math.atan2(y-fy,Math.abs(x-fx))*dir*.7:.18*sin(t+i)
   let w=(large?88:70)*cap(.86*m.z,.52,1.2)
   if(p==='bite'||p==='hit'){
@@ -244,6 +250,7 @@ function paint(){
   }
   c.save()
   fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt)
+  if(!f)Lure13.paint(g,q,fx,fy,w,t,dir,tilt,m)
   if(interested&&ret&&!m.still&&!q.spooked)pursuitWake(fx,fy,w,dir,tilt,t+i,q.interest/100)
   if(interested&&ret){let u=(t*1.37+i)%1;ellipse(fx,fy-6,9+u*15,2+u*5,'rgba(212,253,255,'+(.58*(1-u))+')',1.3)}
   c.restore()
@@ -254,7 +261,6 @@ function paint(){
   const lastFish=battling(x,y,t,motionAge,h,false,f.fishDef,mo)
   leader(po,lastFish.mouthX,lastFish.mouthY,motionPhase,t,m,mo)
   lastFish.draw()
-  spray(x,y,a/495,m.still?22:50)
  }
  if(cast){
   if(g.held||g.plan||detailed())target(po,h,t)
@@ -307,7 +313,7 @@ function paint(){
   }
  }
  if(res){
-  if(g.win)souvenir(h,f.fishDef,a,m.still)
+  if(g.win)souvenir(h,f.fishDef,Math.max(0,a-(m.still?280:485)),m.still)
   else{c.globalAlpha=smooth((a-120)/380);notice(216,h*.43,g.fromPhase==='retrieve'?'仕掛けを回収':'逃げられた…')}
  }
  c.restore()

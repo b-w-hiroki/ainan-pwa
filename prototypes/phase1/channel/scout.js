@@ -1,5 +1,5 @@
 // One provisional mark for both instruments. Editing never mutates the committed mark.
-const scout={open:false,mode:'drone',zoom:2,draft:null,drag:null}
+const scout={open:false,mode:'drone',zoom:2,draft:null,drag:null,spot:0,fishies:[]}
 function scoutDetails(expanded){
  scout.drag=null
  $('scPanel').hidden=!expanded
@@ -9,14 +9,28 @@ function openScout(){
  if(!ready||g.phase!=='cast'||g.held||ptr!==null||dialog.open||$('logbook').open)return
  scoutDetails(false)
  scout.open=true;scout.mode='drone';scout.zoom=2;scout.drag=null
+ scout.spot=g.spot;scout.fishies=g.fishies
  scout.draft=g.plan?{...g.plan}:Aim6.select(60,0,Growth.stats(g.score,g.kit,60).rate)
  render()
 }
 function closeScout(accept){
  if(!scout.open)return
- if(accept){g.plan={...scout.draft};g.aim=0;g.power=.55}
+ if(accept){
+  if(!Spots.reachable(scout.draft))return
+  if(g.spot!==scout.spot){
+   g.spot=scout.spot;g.fishies=scout.fishies;g.lastMark=null
+  }
+  g.plan={...scout.draft};g.aim=0;g.power=.55
+ }
  scoutDetails(false)
  scout.open=false;scout.drag=null;render()
+}
+function switchStance(){
+ if(!scout.open||scout.drag||dialog.open||$('gearDialog').open)return
+ const to=1-scout.spot
+ scout.draft=Spots.convert(scout.draft,scout.spot,to)
+ scout.spot=to;scout.fishies=to===g.spot?g.fishies:Spots.fish(to)
+ render()
 }
 function switchView(mode){
  scout.drag=null;scout.mode=mode;render()
@@ -58,10 +72,10 @@ function spotAt(x,y,L,anchor=null){
 }
 // Short taps borrow a larger touch target. Drags and lens adjustments stay exact.
 function waveIndex(p){
- return g.fishies.findIndex(f=>Aim6.error(p,atFish(f).d,atFish(f).theta)<.001)
+ return scout.fishies.findIndex(f=>Aim6.error(p,atFish(f).d,atFish(f).theta)<.001)
 }
 function nearestWave(sign){
- const p=scout.draft,spots=g.fishies.map(atFish)
+ const p=scout.draft,spots=scout.fishies.map(atFish)
  return spots.filter(q=>(q.d-p.d)*sign>.001).sort((a,b)=>sign*(a.d-b.d))[0]
 }
 function jumpWave(sign){
@@ -72,7 +86,7 @@ function jumpWave(sign){
 }
 function tapWave(q,L){
  let near=24*L.k,p=null
- for(const f of g.fishies){
+ for(const f of scout.fishies){
   const spot=atFish(f),[x,y]=aerialPos(spot,L),d=Math.hypot(q.x-x,q.y-y)
   if(d<=near){near=d;p=spot}
  }
@@ -99,13 +113,23 @@ function updateScoutChrome(){
  const build=Growth.stats(g.score,g.kit,p.d)
  fill('scLevel',(build.trial?'体験 ':'')+'Lv.'+build.level)
  fill('scRod',Growth.rods[g.kit.rod]+' Lv.'+g.kit.levels[g.kit.rod])
- const n=waveIndex(p)
- fill('tip',p.d.toFixed(1)+' m'+(n<0?'':'、波紋 '+(n+1)+' / '+g.fishies.length))
+ const n=waveIndex(p),valid=Spots.reachable(p)
+ const spot=Spots.names[scout.spot],stance=$('stance')
+ if(stance.dataset.spot!==String(scout.spot)){
+  stance.dataset.spot=String(scout.spot)
+  stance.setAttribute('aria-label','立ち位置を'+spot+'から'+Spots.names[1-scout.spot]+'へ切り替える')
+  fill('stanceName',spot)
+ }
+ $('choose').disabled=!valid
+ fill('chooseText',valid?'ここを狙う':'射程外')
+ const ordinal=n<0?0:1+scout.fishies.filter(f=>atFish(f).d<p.d-.001).length
+ fill('tip',spot+'、'+p.d.toFixed(1)+' m'+(!valid?'、射程外。立ち位置か狙いを変更':n<0?'':'、波紋 '+ordinal+' / '+scout.fishies.length))
  $('nearWave').disabled=!nearestWave(-1)
  $('farWave').disabled=!nearestWave(1)
 }
 function wireScout(){
  $('survey').onclick=openScout
+ $('stance').onclick=switchStance
  $('scDetails').onclick=()=>{scoutDetails($('scPanel').hidden);render()}
  $('nearWave').onclick=()=>jumpWave(-1);$('farWave').onclick=()=>jumpWave(1)
  $('unset').onclick=()=>{if(g.phase==='cast'&&!g.held&&!scout.open){g.plan=null;g.aim=0;g.power=.55;render()}}
@@ -178,6 +202,15 @@ function halo(px,py,r,a,b,col,l){
 }
 function markField(p,convert,bracket=8){
  const [x,y]=convert(p),w=Aim6.size(p.d,p.rate)/2
+ if(!Spots.reachable(p)){
+  c.save()
+  c.setLineDash([4,4])
+  halo(x,y,11,0,2*pi,'#ffdbb4',2)
+  c.setLineDash([])
+  for(const j of [-1,1])line(x-4,y-4*j,x+4,y+4*j,'#fff3df',2.2)
+  c.restore()
+  return
+ }
  // Use the actual polar transform, intersected with both distance bounds.
  c.save()
  c.beginPath()
@@ -199,9 +232,23 @@ function markField(p,convert,bracket=8){
  c.restore()
 }
 function shoalCue(x,y,t,i,detail,scale,still){
- const clock=t*(still?.33:1),dark='#033755',large=g.fishies[i].fishDef.id==='tai'
+ const clock=t*(still?.33:1),dark='#033755',kind=scout.fishies[i].fishDef.id,large=kind==='tai'
  const k=scale,lean=sin(t*.94+2*i)*.19
  c.save();c.translate(x,y)
+ if(kind==='saba'){
+  // The silver trail ends just before the mark. Aim ahead of the school.
+  const u=still?.65:(clock*.72)%1
+  const head=(-22+15*u)*k
+  Lure13.silver(head,0,36*k,clock,still)
+  fishShape(head-9*k,0,21*k,clock,1,.7,0)
+  for(let j=0;j<2;j++){
+   const pulse=(u+.5*j)%1
+   c.globalAlpha=1-pulse
+   ellipse(0,0,(4+9*pulse)*k,(2+5*pulse)*k,'#f7ffff',1.3)
+  }
+  c.restore()
+  return
+ }
  // Subsurface shadows and small white boils give hints without naming the catch.
  for(let j=0;j<(detail?3:2);j++){
   const side=j%2?1:-1,px=k*((j?12.2*side:1)+3.7*sin(i+j+clock*1.7))
@@ -239,7 +286,9 @@ function glimmer(t,L,still){
 function droneWater(L,p,t,still){
  const {s,sx,base,y1,y2,high}=L,loc=q=>aerialPos(q,L)
  c.fillStyle='#042947';c.fillRect(0,0,390,viewHeight)
- c.drawImage(art.aerial,0,0,390,y2+86)
+ // Pan in the same direction as the fish when moving along the shore.
+ if(scout.spot===1)c.drawImage(art.aerial,-4*sx,0,390+4*sx,y2+86+1.5*s)
+ else c.drawImage(art.aerial,0,0,390,y2+86)
  Harbor.aerial(c,Harbor.view(g),y2+86)
  glimmer(t,L,still)
  const [xx,yy]=loc(p)
@@ -267,20 +316,31 @@ function droneWater(L,p,t,still){
   line(195,base,x,y,'#e6ffff68',1)
   line(x,y,x-side*6,y-4,'#edfffd',1.6)
  }
- c.save();c.setLineDash([4,5]);line(195,base,xx,yy,'#ffefa2e0',1.75);c.restore()
- for(const f of g.fishies){
+ c.save();c.setLineDash([4,5]);line(195,base,xx,yy,Spots.reachable(p)?'#ffefa2e0':'#ffb5a2',1.75);c.restore()
+ for(const f of scout.fishies){
   const [x,y]=loc(atFish(f))
-  shoalCue(x,y,t,f.id,false,cap(high/480,.64,1),still)
+  shoalCue(x,y,t,f.id,false,cap(high/390,.33,1),still)
  }
- // The jetty sits at the zero of both axes.
- c.save();c.translate(195,base)
+ // Both structures stay attached to the same two points on the water.
  const planks=cap(high/440,.65,1)
- c.scale(planks,planks)
- box(-12,2,24,58,3,'#3c352f')
- for(let i=0;i<9;i++){box(-11,3+i*6,22,5.3,.5,i%2?'#e7b775':'#d6a56f');line(-10,3.4+i*6,9,3.4+i*6,'#fff6be',.6)}
- for(let k of [-1,1])ellipse(k*9,6,2.2,2.2,'#4b3e36')
- ellipse(0,0,7.6,7.6,'#002e4f');ellipse(0,0,6.2,6.2,'#fffff3');ellipse(0,0,4.3,4.3,'#208cb1')
- c.restore()
+ for(let i=0;i<2;i++){
+  const [x,y]=loc(Spots.convert({d:0,theta:0,rate:0},i,scout.spot))
+  c.save();c.translate(x,y);c.scale(planks,planks)
+  if(i!==scout.spot)c.globalAlpha=.73
+  box(-12,2,24,58,3,'#3c352f')
+  if(!i){
+   for(let j=0;j<9;j++){box(-11,3+j*6,22,5.3,.5,j%2?'#e7b775':'#d6a56f');line(-10,3.4+j*6,9,3.4+j*6,'#fff6be',.6)}
+   for(let j of [-1,1])ellipse(j*9,6,2.2,2.2,'#4b3e36')
+  }else{
+   for(let j=0;j<5;j++)box(-11,3+j*12,22,11,.6,j%2?'#8da2b5':'#becccd')
+   ellipse(0,12,9.5,9.5,'#364a5a');ellipse(0,12,8.4,8.4,'#fff3da')
+   ellipse(0,12,6.2,6.2,'#da5245');ellipse(0,12,3,3,'#fff2b9')
+  }
+  c.restore()
+ }
+ ellipse(195,base,7.6*planks,7.6*planks,'#002e4f')
+ ellipse(195,base,6.2*planks,6.2*planks,'#fffff3')
+ ellipse(195,base,4.3*planks,4.3*planks,'#208cb1')
  const fade=c.createLinearGradient(0,y2-22,0,viewHeight)
  fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233caf')
  c.fillStyle=fade;c.fillRect(0,y2-22,390,viewHeight-y2+22)
@@ -299,13 +359,13 @@ function lensWater(L,p,t,still){
  const sh=sw*.97,sy=cap(307-sh*.201+(.62-p.d/100)*59,0,1024-sh)
  // Keep the shore visible around the eyepiece, without duplicating the fish cues.
  const bgw=cap(1024*390/viewHeight,490,1536),bgh=Math.min(1024,bgw*viewHeight/390)
- Harbor.paint(c,art,Harbor.view(g),[cap(sx+sw/2-bgw/2,0,1536-bgw),0,bgw,bgh],[0,0,390,viewHeight],t,still)
+ Harbor.paint(c,art,Harbor.view(g),[cap(sx+sw/2-bgw/2,0,1536-bgw),0,bgw,bgh],[0,0,390,viewHeight],t,still,scout.spot)
  c.fillStyle='#03192bc7';c.fillRect(0,0,390,viewHeight)
  c.save();c.beginPath();c.arc(195,cy,r,0,2*pi);c.clip()
- Harbor.paint(c,art,Harbor.view(g),[sx,sy,sw,sh],[195-r,cy-r,2*r,2*r],t,still)
+ Harbor.paint(c,art,Harbor.view(g),[sx,sy,sw,sh],[195-r,cy-r,2*r,2*r],t,still,scout.spot)
  glimmer(t,L,still)
  // A double scale in the eyepiece. Distant silhouettes fade into the horizon.
- for(const f of g.fishies){
+ for(const f of scout.fishies){
   const [x,y]=loc(atFish(f))
   if(y<cy-r*.54||y>cy+r+25)continue
   const scale=cap(r/155,.66,1.13)*(scout.zoom===2?1.69:2.55)

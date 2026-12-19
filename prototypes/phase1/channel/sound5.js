@@ -5,15 +5,16 @@ const sounds=(()=>{
  const specs={
   cast:[.38,.23],click:[.055,.094],splash:[.60,.33],nibble:[.105,.16],
   hit:[.285,.43],hook:[.25,.31],reel:[.155,.18],rage:[.68,.34],
-  opening:[.41,.23],win:[1.02,.32],lose:[.61,.22]
+  opening:[.41,.23],win:[1.02,.32],lose:[.61,.22],strain:[.235,.305]
  }
  // The same slot chooses the instrument and the playback cache entry.
- const slot=(name,d)=>name==='hit'?(d|0)&1:['click','nibble','reel','rage'].includes(name)?(d|0)&3:0
+ const slot=(name,d)=>name==='hit'?Math.abs((d|0)%3):name==='nibble'?Math.abs((d|0)%6):['click','reel','rage'].includes(name)?(d|0)&3:0
  function render(name,d=0){
   if(!Object.prototype.hasOwnProperty.call(specs,name))throw Error('Unknown SFX '+name)
   const v=slot(name,d), detune=1+v*.037
   const [duration,level]=name==='nibble'&&v===3?[.22,.144]:
-   name==='hit'&&v===0?[.204,.42]:specs[name]
+   name==='nibble'&&v>=4?[.135,.137]:
+   name==='hit'&&v===2?[.248,.428]:name==='hit'&&v===0?[.204,.42]:specs[name]
   const out=new Float32Array(Math.round(duration*rate))
   let seed=142981+v*709+Object.keys(specs).indexOf(name)*991
   function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
@@ -75,7 +76,15 @@ const sounds=(()=>{
    case 'click':tick(0,1,detune);break
    case 'splash':wash(0,1,1.07);air(.073,.51,.38,100,1800,.24);drops(.18,.28,15,.6,1.32);break
    case 'nibble':
-    if(v===3){
+    if(v>=4){
+     // Two opposing side pulls graze the surface, with opposing pitch bends.
+     const up=v===4
+     air(0,.052,.33,740,5800,.055,2.7)
+     mode(0,.065,.12,up?746:1220,up?1220:746,.0014)
+     mode(.003,.078,.048,up?1492:2440,up?2440:1492)
+     air(.018,.103,.37,380,2950,.09,2.1)
+     drops(.022,.048,5,.42,1.36)
+    }else if(v===3){
      // Tai: one submerged knock with water still moving as the stem rises.
      air(0,.047,.28,490,2600,.07)
      mode(0,.103,.176,564,352,.002)
@@ -93,7 +102,18 @@ const sounds=(()=>{
     }
     break
    case 'hit':
-    if(v===0){
+    if(v===2){
+     // Saba: a whipping turn in the spray and a rising then falling line.
+     air(0,.113,.78,460,3900,.023,2.6)
+     mode(0,.099,.311,446,138)
+     mode(.001,.079,.159,906,364)
+     air(.006,.18,.85,240,1920,.094,2.26)
+     drops(.011,.13,14,.87,1.23)
+     mode(.039,.174,.15,657,1180,.003)
+     mode(.039,.119,.066,1314,2360,.003)
+     air(.085,.150,.56,740,6400,.15,2.35)
+     mode(.103,.133,.13,944,460,.005)
+    }else if(v===0){
      // Aji skims sideways. A thin spray follows the first pluck.
      air(0,.104,.66,650,4900,.022,2.6)
      mode(0,.087,.30,398,159)
@@ -127,6 +147,15 @@ const sounds=(()=>{
     air(0,.15,.49,165,1300,.14,1.8)
     for(const [i,t] of [0,.021,.042,.069,.104].entries())tick(t,1-i*.139,detune*(1-i*.063))
     break
+   case 'strain':
+    // Loaded line twangs lower as it slips back through the drag.
+    mode(0,.213,.192,891,261,.002)
+    mode(.001,.137,.079,1782,522,.001)
+    air(.003,.166,.61,250,2640,.075,2.6)
+    for(const [i,t] of [0,.013,.026,.042,.062,.086,.119].entries()){
+     tick(t,.94-i*.089,1.39-i*.116)
+    }
+    mode(.096,.128,.079,398,195,.003);break
    case 'rage':
     wash(0,.93,.66*detune);wash(.19+.013*v,.61,1.12);air(.05,.61,.72,80,770,.18)
     drops(.32,.245,20,.58,detune);break

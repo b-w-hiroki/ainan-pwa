@@ -162,9 +162,9 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
 #drillChoices[open] summary:after{transform:rotate(225deg)}
 #drillChoices p{margin:0 0 10px;font-size:13px;color:#345864;line-height:1.6}
 .drillPick,.drillActions{display:grid;gap:7px}
-.drillPick{grid-template-columns:repeat(3,1fr);padding-bottom:12px}
+.drillPick{grid-template-columns:repeat(4,minmax(0,1fr));padding-bottom:12px}
 .drillPick button{display:flex;flex-direction:column;padding:5px 0 7px;background:#e1f0ef;border:1px solid #b9d3cd;border-radius:11px;font-size:14px}
-.drillPick svg{width:60px;height:34px}
+.drillPick svg{width:min(53px,100%);height:33px}
 #drillMix{background:#ffdf78;border-color:#d4af54}
 #drillExit{font:400 27px var(--type);width:44px;height:44px;border-radius:50%;background:#032f4aaa;border:1px solid #e6fbff99}
 #drillResult{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:var(--base);width:min(91%,360px);border:1px solid #d7f4ee9c;border-radius:19px;padding:15px;background:#fffdf4f7;box-shadow:0 4px 18px #00283c52;color:#083448}
@@ -183,3 +183,11 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
  #quickMenu #drillChoices summary{min-height:44px}
 }
 #app.practicing[data-phase=fight] footer,#app.practicing[data-phase=result] footer{display:none}
+
+/* Unwind the spool on an overpull. No transient copy over the sea. */
+#app[data-phase=fight].opening #act{background:linear-gradient(#fff8c2,#ffd66b);color:#063c4d;border-color:#fff9d6;box-shadow:0 0 0 4px #fff7b56b,0 4px 17px #04273977}
+#app[data-phase=fight].straining #runaway{background:#ff5736;box-shadow:0 0 7px #ff946c}
+@media(max-width:365px){
+ .drillPick{gap:4px}
+ .drillPick button{font-size:12px;min-width:0}
+}

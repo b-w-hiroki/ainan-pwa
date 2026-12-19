@@ -9,11 +9,12 @@ BASE = Path(__file__).resolve().parent
 RULES = ('fish.js', 'cast.js', 'fishInterest.js', 'battle.js',
          'installVerticalSliceAgency.js', 'variant.mjs')
 DRAW = ('camera.js', 'pier.js', 'growth.js', 'journal-data.js', 'aim.js',
-        'bites.js', 'sound5.js', 'harbor.js', 'wardrobe.js', 'motion.js', 'fish5.js', 'draw.js', 'scout.js',
+        'spots.js', 'bites.js', 'lure13.js', 'fight13.js', 'sound5.js', 'harbor.js', 'wardrobe.js', 'motion.js', 'fish5.js', 'draw.js', 'scout.js',
         'gear.js', 'channel.js', 'practice.js', 'focus.js')
 ART = ('CastMid.png', 'FightMid.png', 'Idle.png', 'JoyHold.png', 'Release.png',
        'SadSlump.png', 'Windup.png', 'aerial.webp', 'bay.webp', 'sunset.webp',
-       'catchSheet.png', 'portrait.webp')
+       'catchSheet.png', 'portrait.webp', 'saba.webp', 'sabaPortrait.webp',
+       'masters.webp', 'beacon.webp', 'beaconDusk.webp')
 
 
 def read(path):

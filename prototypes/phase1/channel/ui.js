@@ -3,7 +3,7 @@ const act=$('act'),mode=$('mode')
 let g=voyage
 let viewHeight=810,H=660,ptr=null,from=0,fromX=0,swiped=false,kind='',last=performance.now(),audio,prev='',ready=false
 const art={}
-const tank=document.createElement('canvas');tank.width=480;tank.height=360
+const tank=document.createElement('canvas');tank.width=480;tank.height=480
 const water=tank.getContext('2d')
 const assetData={@assets@}
 if(window.matchMedia)$('gentle').checked=window.matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -24,7 +24,7 @@ $('sounding').onchange=()=>{
  else if(audio&&audio.state!=='closed'){audio.close().catch(()=>{});audio=undefined}
 }
 function windReel(){
- if(g.reel())sfx('reel',Math.floor(g.last/70))
+ if(g.reel())sfx(g.b.lastGain===0?'strain':'reel',Math.floor(g.last/70))
 }
 function end(e,cause){
  if(ptr===null||e&&ptr!==e.pointerId)return
@@ -109,7 +109,7 @@ function soundEvents(p,age,angry){
 function render(){
  updateScoutChrome()
  if(scout.open){paintScout();return {scout:true}}
- let p=g.phase,age=g.age,f=g.target,b=g.b,cast=p==='cast',ret=p==='retrieve',fight=p==='fight',angry=fight&&b.isRaging,soon=fight&&!angry&&b.nextRageAt-g.time.now<620,opening=fight&&!angry&&!b.rageOpeningUsed&&g.time.now<b.rageOpeningUntil,s=g.retrieveState
+ let p=g.phase,age=g.age,f=g.target,b=g.b,cast=p==='cast',ret=p==='retrieve',fight=p==='fight',angry=fight&&b.isRaging,soon=fight&&Fight13.warning(g),opening=fight&&!angry&&!b.rageOpeningUsed&&g.time.now<b.rageOpeningUntil,s=g.retrieveState
  soundEvents(p,age,angry)
  const meters=powerM(g.power),m=camera(g,H,$('gentle').checked)
  const zone=d=>d>=59?'沖の潮目':d>=33?'沖合':d>=18?'かけ上がり':'岸近く'
@@ -142,7 +142,7 @@ function render(){
    if(g.deviation<=1)tag=g.landedClose?'魚のそば':'着水'
    sub='狙い '+g.plan.d.toFixed(1)+' m　ずれ '+missText(g.deviation)
   }else{
-   const cue=waterAdvice(g,value)
+   const cue=Lure13.hint(g)||waterAdvice(g,value)
    title=cue.title;sub=cue.sub
   }
   btn='巻く';verb='長押し'
@@ -176,6 +176,8 @@ function render(){
  if(app.dataset.phase!==p)app.dataset.phase=p
  app.classList.toggle('aligned',!!(g.plan&&cast&&g.held&&value===50&&g.aim===0))
  app.classList.toggle('danger',!!(angry||soon))
+ app.classList.toggle('opening',!!opening)
+ app.classList.toggle('straining',!!(fight&&b.lastGain===0&&age-g.last<290))
  app.classList.toggle('watching',ret&&!s.slowHeld&&s.decisionCount>=2&&value>0&&!g.blocked)
  show($('state'),title);show($('note'),sub);show($('acttext'),btn);show($('verb'),verb)
  show(mode,g.mode==='A'?'A　待つ操作を区別':'B　指を離しても待つ');mode.disabled=!cast||g.held
@@ -187,7 +189,7 @@ function render(){
  $('resultOffset').hidden=!(res&&g.plan&&g.report)
  if(res&&g.plan&&g.report)show($('resultOffset'),directionText(g.report))
  const scene=Harbor.view(g)
- show($('sceneName'),scene?Harbor.names[scene]:'愛南の港')
+ show($('sceneName'),g.spot===1?'灯台前':scene?Harbor.names[scene]:'愛南の港')
  show($('score'),String(g.score));show($('tag'),tag);show($('step'),step)
  $('again').hidden=$('alt').hidden=$('wait').hidden=$('twitch').hidden=!ret
  $('wait').disabled=$('twitch').disabled=ret&&age<240

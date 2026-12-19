@@ -20,12 +20,23 @@ function biteMotion(age,profile=biteProfile()){
  }
  return {dip,roll,pull,dx}
 }
-// Aji runs across the water, tai bears down in one spot. For both, the
+// Saba changes direction twice. Draw the trail from this same path so
+// a turn on a phone with dropped frames still identifies the fish.
+function sabaTrack(age){
+ const out=smooth(age/260),back=smooth((age-272)/392),again=smooth((age-690)/385)
+ return {dx:49*out-72*back+84*again,dy:-9*out-15*back+14*again}
+}
+// Aji runs across the water, tai bears down in one spot. In all cases the
 // red stem disappears within 132 ms and stays submerged up to the timeout.
 function takeMotion(age,still,profile=biteProfile()){
- const deep=profile===Bites.tai
+ const deep=profile===Bites.tai,saba=profile===Bites.saba
  const fall=smooth(age/(deep?132:114)),set=smooth(age/(deep?116:95))
  const wobble=still?0:Math.exp(-age/(deep?300:425))*sin((age-80)*(deep?.026:.038))
+ if(saba){
+  const {dx,dy}=still?{dx:0,dy:0}:sabaTrack(age)
+  const surge=still?0:.21*sin(pi*cap((age-215)/312))**2+.19*sin(pi*cap((age-590)/300))**2
+  return {dip:64*fall,roll:.34*set,dx,dy,pull:set*(.91+.12*wobble+surge),taut:smooth(age/98),deep,saba}
+ }
  const pull=set*(deep?1.04+.16*wobble:.80+.19*wobble)
  const dx=still?0:deep?3*set:17*smooth(age/137)+36*smooth(age/592)+9*smooth((age-660)/470)
  const dy=still?0:deep?6*set:-.165*dx
@@ -44,10 +55,10 @@ function waterRod(po,m,h,p,a,t,mo){
  const tug=p==='bite'?biteMotion(a):null,hit=p==='hit'?takeMotion(a,m.still):null
  const lifting=mo?1-smooth(a/240):0
  const held=lifting?takeMotion(g.strikeAge||0,m.still):null
- const force=hit?hit.pull:tug?tug.pull*.29:mo?mix(mo.tension*.75,held?held.pull:0,lifting):0
+ const force=hit?hit.pull:tug?tug.pull*.29:mo?mix(mo.tension*.86,held?held.pull:0,lifting):0
  const soft=m.still?.58:1
  const sway=soft*(p==='retrieve'&&g.retrieveState.slowHeld?sin(t*12)*.12:sin(t*2)*.047)
- const lift=mo?soft*(.38*mo.pull+.87*sin(pi*cap(a/300))):0
+ const lift=mo?soft*(.52*mo.pull+.87*sin(pi*cap(a/300))+.31*(mo.clear||0)):0
  const flex=force-lift
  const s=cap(h/480,.48,1)
  // Near the pier the angler's hand stays attached. At longer range the
@@ -57,7 +68,7 @@ function waterRod(po,m,h,p,a,t,mo){
  const endX=91+21*flex+8*sway
  const endY=h*.45+s*(59*flex+28*sway)
  const bendX=mix(edge,endX,.52)-s*(11+14*force)
- const bendY=mix(base,endY,.50)-s*(21+53*force)
+ const bendY=mix(base,endY,.50)-s*(19+71*force)
  // Trim only the offscreen part of the line along its original ray.
  const crop=po.tx<-120?(m.fx+120)/(m.fx-po.tx):1
  const join=(key,to)=>{
@@ -96,8 +107,8 @@ function rodPose(m,h,p,age,t,angry,mo){
   pose='FightMid';hx=252;hy=193
   let tension=mo?mo.tension:.6*smooth(age/140),pull=mo?mo.pull:0
   const snap=p==='fight'?Math.exp(-age/230)*sin(age*.016):0
-  angle=-1.17+soft*(.38*tension-.38*snap-.24*pull+.045*sin(t*5))
-  flex=.12+soft*(.53*tension+.08*snap)
+  angle=-1.17+soft*(.49*tension-.38*snap-.36*pull+.045*sin(t*5))
+  flex=.10+soft*(.64*tension+.08*snap)
   spin=p==='fight'&&g.last>=0?smooth((age-g.last)/225)*2*pi:0
  }else if(p==='result'){pose=g.win?'JoyHold':'SadSlump'}
  else if(p!=='cast'){
@@ -153,13 +164,22 @@ function leader(po,x,y,p,t,m,mo){
  const paid=p==='flight'&&g.age>=158, taut=p==='fight',take=p==='hit'?takeMotion(g.age,m.still):null
  const slack=mo?(1-mo.tension)*smooth(g.age/190):take?1-take.taut:taut?0:p==='bite'?1-biteMotion(g.age).pull*.47:p==='retrieve'&&g.retrieveState.slowHeld?.27:1
  const scale=Math.min(1,240/Math.max(d,1)),z=m.still?.48:1
- const sag=Math.min(55,.14*d)*(taut?.54:1)*slack
+ const sag=Math.min(55,.14*d)*(taut?.75:1)*slack
  const lateral=p==='cast'?.42:paid?m.arc*(15*sin(t*11)+19)*z:taut?0:slack*6*sin(t*2)*z
  const mx=(po.tx+x)*.5+lateral,my=(po.ty+y)*.5+sag/scale
- const color=mo&&g.b.isRaging?'#ffe096':'#fffdf2'
+ const high=mo&&(g.b.isRaging||mo.warning>.15)
+ const color=high?g.b.isRaging?'#ffd27b':'#ffeca9':'#fffdf2'
  const width=mo?1.3+.89*mo.tension:take?1.2+.85*take.taut:p==='cast'?1:1.2
  curve(po.tx,po.ty,mx,my,x,y,'#04334c66',width+1.34)
  curve(po.tx,po.ty,mx,my,x,y,color,width)
+ if(mo&&!m.still&&mo.pull>.04){
+  // A quick moving specular reflection travels from fish to rod.
+  const u=cap((g.age-g.last)/220),v=1-u
+  const px=u*u*po.tx+2*u*v*mx+v*v*x,py=u*u*po.ty+2*u*v*my+v*v*y
+  c.save();c.globalAlpha=mo.pull
+  ellipse(px,py,4.8,4.8,'#f7fff759');ellipse(px,py,2.1,2.1,'#ffffed')
+  c.restore()
+ }
 }
 function surfaceTug(x,y,age,still){
  const profile=biteProfile(),heavy=profile===Bites.tai
@@ -221,6 +241,31 @@ function deepWake(age,still,fade){
  }
  c.restore()
 }
+// Broken double wake for the fast reversing fish. Reduced motion keeps
+// a static zigzag at the water contact, rather than moving the camera.
+function sabaWake(age,still,fade){
+ c.save()
+ const head=still?sabaTrack(1075):sabaTrack(age)
+ for(const side of [-1,1]){
+  let px=0,py=0
+  for(let i=1;i<=24;i++){
+   const u=i/24,at=still?1075*(1-u):age-u*690
+   if(at<0)break
+   const tail=sabaTrack(at),width=side*(2.8+u*8)
+   const x=tail.dx-head.dx-u*7,y=tail.dy-head.dy+width
+   c.globalAlpha=fade*(1-u*u)
+   line(px,py,x,y,'#083a65ab',4.4-2*u)
+   line(px,py-1,x,y-1,side<0?'#d1faff':'#fffce0',2.7-1.5*u)
+   if(i%4===2)ellipse(x-3,y+side*3,1.5,.9,'white')
+   px=x;py=y
+  }
+ }
+ c.globalAlpha=fade
+ ellipse(0,0,12,4,'#002e46')
+ ellipse(0,-1,13,4,'#abfbff',2)
+ curve(-14,0,0,7,15,-1,'#fffff2',2)
+ c.restore()
+}
 // A wake trails behind the moving point where line enters water. Unlike
 // the brief pre-bite ripples, it persists for the entire open window.
 function takeWake(a,still,motion){
@@ -251,6 +296,7 @@ function takeWake(a,still,motion){
  }
  c.translate(dx,dy)
  if(deep){deepWake(a,still,fade);c.restore();return}
+ if(motion.saba){sabaWake(a,still,fade);c.restore();return}
  c.globalAlpha=fade
  ellipse(-2,2,15,5,'#00324fd9')
  ellipse(-2,1,13,3.4,'#7eeaf8',2)

@@ -1,7 +1,11 @@
 // Offsets in metres on the water plane, rotated to face the committed target.
 function castReport(scene){
  const p=scene.plan,d=scene.castDist,delta=p?scene.angle-p.theta:0
- return {n:scene.book.throws+1,fish:scene.win?scene.target.fishDef.id:null,goal:p?p.d:null,heading:p?p.theta:null,dist:d,
+ let missed
+ if(!scene.win&&['hit','fight','retrieve'].includes(scene.fromPhase)){
+  missed=scene.fromPhase==='retrieve'&&scene.retrieveState?.crossed?'crossed':scene.fromPhase
+ }
+ return {n:scene.book.throws+1,spot:scene.spot,missed,fish:scene.win?scene.target.fishDef.id:null,goal:p?p.d:null,heading:p?p.theta:null,dist:d,
   miss:p?scene.deviation:null, dx:p?d*sin(delta):null,dy:p?d*cos(delta)-p.d:null,trial:!!scene.kit.trial}
 }
 // Avoid displaying '1.00 m' for a cast beyond the 1 m threshold.
@@ -36,7 +40,7 @@ function paintJournal(index=0){
  put('bookRank','Lv.'+s.earned+'　'+s.rank)
  put('bookNext',s.next?'次まで '+s.next+'尾':'スキルの精度は最大')
  $('expLine').style.width=(s.next?(3-s.next)*100/3:100)+'%'
- put('ajiCount',b.aji+' 尾');put('taiCount',b.tai+' 尾')
+ put('ajiCount',b.aji+' 尾');put('taiCount',b.tai+' 尾');put('sabaCount',b.saba+' 尾')
  put('throwCount',b.throws+' 投');put('goodCount',b.good+' / '+b.guided)
  put('bestMiss',b.best===null?'—':missText(b.best))
  const dim=Math.max(1.5,Math.ceil(Math.max(0,...list.map(e=>e.miss||0))+.05))
@@ -61,29 +65,41 @@ function paintJournal(index=0){
  })
  $('points').innerHTML=plotted.reverse().join('')
  const selected=list[index]
+ const hint=({
+  hit:'赤い先が消えたら水面をタップ。',
+  fight:'魚が走る間は休み、止まったら巻こう。',
+  retrieve:'波紋の近くで短く巻いて止めよう。',
+  crossed:'銀の筋が進む先へ投げてみよう。'
+ })[selected?.missed]
+ $('nextCast').hidden=!hint
+ put('nextCast',hint||'')
  if(!list.length){
   wrap.textContent='最初の一投を終えると、ここに記録が残ります。'
   put('logResult','沖の波紋を探そう')
   put('logHint','「沖を見る」で狙いを決めると、着水のずれを比べられます。')
  }else{
   if(wrap.children.length!==list.length){wrap.textContent='';for(let i=0;i<list.length;i++)wrap.appendChild(document.createElement('button'))}
+  const fishName=e=>({aji:'アジ',tai:'マダイ',saba:'サバ'})[e.fish]||'釣果なし'
   list.forEach((e,i)=>{
-   const el=wrap.children[i]
+   const el=wrap.children[i],where=Spots.names[e.spot]+' · '+fishName(e)
    el.setAttribute('aria-pressed',String(index===i))
-   el.setAttribute('aria-label','新しい順で'+(i+1)+'投目、'+e.dist.toFixed(1)+'メートル '+(e.goal===null?'自由投げ':'ずれ'+e.miss.toFixed(2)+'メートル'))
-   el.innerHTML='<i>'+(i+1)+'</i><span>'+e.dist.toFixed(1)+' m</span><b>'+(e.goal===null?'自由':e.miss<=1?'好投':missText(e.miss,1))+'</b>'
+   el.setAttribute('aria-label','新しい順で'+(i+1)+'投目、'+where+'、'+e.dist.toFixed(1)+'メートル '+(e.goal===null?'自由投げ':'ずれ'+e.miss.toFixed(2)+'メートル'))
+   const mark=e.goal===null?'自由':e.miss<=1?'好投':missText(e.miss,1)
+   el.innerHTML='<i>'+(i+1)+'</i><span>'+e.dist.toFixed(1)+' m<b>'+mark+'</b><small>'+where+'</small></span>'
    el.onclick=()=>paintJournal(i)
   })
-  const e=selected,summary=e.fish==='tai'?'マダイ':e.fish==='aji'?'アジ':'釣果なし'
-  put('logResult','第'+e.n+'投　'+summary+(e.trial?'（体験）':'')+(e.goal===null?'　自由投げ':'　狙い '+e.goal.toFixed(1)+' m'))
-  put('logHint',e.goal===null?'自由投げは着水距離だけを記録します。':'ずれ '+missText(e.miss)+'　'+directionText(e))
+  const e=selected,summary=fishName(e)
+  put('logResult','第'+e.n+'投　'+Spots.names[e.spot]+'　'+summary+(e.trial?'（体験）':'')+(e.goal===null?'　自由投げ':'　狙い '+e.goal.toFixed(1)+' m'))
+  put('logHint',e.goal===null?'着水 '+e.dist.toFixed(1)+' m　自由投げは狙いを再指定できません。':'ずれ '+missText(e.miss)+'　'+directionText(e))
  }
  put('persistence',({session:'保存できないため、このページを閉じるまで記録します',invalid:'保存データを読み込めませんでした',new:'釣果と装備はこのブラウザに保存します',saved:'このブラウザに保存済み'})[g.saveStatus])
  const replay=selected&&selected.goal!==null
- put('bookReturn',replay?'この狙いで港へ':g.phase==='result'?'結果に戻る':'港に戻る')
+ put('bookReturn',replay?'この狙いで'+Spots.names[selected.spot]+'へ':g.phase==='result'?'結果に戻る':'港に戻る')
  $('bookReturn').onclick=()=>{
   $('logbook').close()
   if(!replay)return
+  if(g.spot!==selected.spot)g.lastMark=null
+  g.spot=selected.spot
   g.plan=Aim6.select(selected.goal,selected.heading,Growth.stats(g.score,g.kit,selected.goal).rate)
   g.reset();render()
  }

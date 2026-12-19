@@ -31,11 +31,38 @@ const context = {
 }
 vm.runInNewContext(script + `
   ;ready = true
-  globalThis.api = {Aim6, Growth, g, UNIT, camera, SHOALS, seed: fn => { Math.random = fn }}
+  globalThis.api = {Aim6, Growth, g, UNIT, camera, SHOALS, Spots, atFish, seed: fn => { Math.random = fn }}
 `, context)
-const {Aim6, Growth, g, UNIT, camera, SHOALS, seed} = context.api
+const {Aim6, Growth, g, UNIT, camera, SHOALS, Spots, atFish, seed} = context.api
 const eps = 1e-8
 const close = (a,b) => assert(Math.abs(a-b) < eps, 'expected '+b+', got '+a)
+// One water plane shared between the jetty and lighthouse.
+seed(()=>{throw Error('changing stance rerolled the world')})
+const jetty=Spots.fish(0),beacon=Spots.fish(1)
+assert.equal(jetty.length,6)
+assert.equal(jetty[5].fishDef.id,'saba')
+assert(atFish(jetty[0]).theta>0&&atFish(beacon[0]).theta<0)
+for(const [index,[north,east]] of SHOALS.entries()){
+ const a=atFish(jetty[index]),b=atFish(beacon[index])
+ assert(Spots.reachable(a)&&Spots.reachable(b))
+ assert.equal(jetty[index].fishDef,beacon[index].fishDef)
+ const [x,y]=Spots.world(b,1)
+ close(x,east);close(y,north)
+ const back=Spots.convert(b,1,0)
+ close(Aim6.error(a,back.d,back.theta),0)
+}
+let inFan=0,outside=0
+for(const from of [0,1])for(let d=8;d<=72;d++)for(let j=-20;j<=20;j++){
+ const p={d,theta:.205*j/20,rate:.15}
+ const q=Spots.convert(p,from,1-from)
+ const reverse=Spots.convert(q,1-from,from)
+ close(p.d,reverse.d);close(p.theta,reverse.theta);close(p.rate,reverse.rate)
+ if(Spots.reachable(q))inFan++
+ else outside++
+}
+assert(inFan>0&&outside>0)
+console.log('Stance round trips',inFan+outside,'reachable',inFan,'out of reach',outside)
+seed(()=>.34)
 // Keep the old 17/10/4% envelopes and add the starting 15% carbon rod.
 const upgraded = {...Growth.fresh(),rod:2,levels:[1,1,5],cap:true,bag:true}
 const loadouts = new Map([
