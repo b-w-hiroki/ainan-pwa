@@ -65,7 +65,7 @@ function battling(x,y,t,a,h,angry,fish,motion){
  const contact=1-smooth((Math.abs(tipY-y)/height-.12)/.33), thrust=contact*(.32+.68*burst)
  return {mouthX,mouthY,draw(){
   if(!image){
-   fishShape(x,dy,w,t,-1,.8,angle)
+   fishShape(x,dy,w,t,-1,.8,angle,fish.id,burst,still)
    return
   }
   c.save()
@@ -82,13 +82,13 @@ function battling(x,y,t,a,h,angry,fish,motion){
   for(let i=0;i<4;i++){
    const u=(a*.00145+i*.25)%1, old=trail(u*670)
    c.globalAlpha=(1-u)*.68*smooth((a-u*670)/85)*(1-clear)
-   ellipse(old.x+u*10,old.y+4,w*(.42+.24*u),8+16*u,'#c6faff',1.8-u)
+   ellipse(old.x+u*(saba?22:10),old.y+4,w*(.42+.24*u)*(saba?1.08:tai?1.03:1), (8+16*u)*(tai?1.29:saba?.71:1),'#c6faff',1.8-u)
   }
   for(const side of [-1,1]){
    let px=tipX,py=y+side*3
    for(let k=1;k<=14;k++){
     const u=k/14,old=trail(u*480)
-    const fx=old.x+w*.464+u*38*gain, fy=old.y+side*(4+u*(13+17*burst))+sin(beat-u*8)*2
+    const fx=old.x+w*.464+u*(saba?49:tai?29:38)*gain, fy=old.y+side*(4+u*(13+17*burst)*(tai?1.22:saba?.77:1))+sin(beat-u*8)*2
     c.globalAlpha=(1-u)*(.39+.55*burst)*smooth((a-u*480)/80)*(1-clear)
     curve(px,py,(px+fx)*.5,fy,fx,fy,'#c9ffff',1.15+(1-u)*1.95*burst)
     if(k%2===0)ellipse(fx+2,fy+side*3,1.65,.93,'#e5fffd')

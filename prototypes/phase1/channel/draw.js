@@ -19,11 +19,44 @@ function spray(x,y,dt,radius){
  }
  c.restore()
 }
-function fishShape(x,y,w,t,dir,opacity,tilt=0){
+// v18: recognizable underwater species silhouettes. The existing surface
+// gate defines position and timing; the animal's tail and fins only decorate it.
+function swim18(id,t,drive=0,still=false){
+ const tai=id==='tai',saba=id==='saba',f=still?.28:1
+ const phase=t*(tai?5.6:saba?12.8:8.9)
+ return {depth:tai?15.5:saba?7.3:10.2,
+  tail:sin(phase)*(.14+.24*cap(drive))*f,
+  fin:sin(phase*.63+1.2)*(.1+.14*cap(drive))*f,
+  pulse:sin(phase*.5)*f}
+}
+function fishShape(x,y,w,t,dir,opacity,tilt=0,id='aji',drive=0,still=false){
+ const swim=swim18(id,t,drive,still),d=swim.depth,tai=id==='tai',saba=id==='saba'
+ const ink=tai?'#173c51':saba?'#063651':'#073e54'
  c.save();c.translate(x,y);c.rotate(tilt);c.scale(-dir*w/70,w/70);c.globalAlpha=opacity
- c.fillStyle='#053e56';c.beginPath();c.moveTo(-30,0);c.bezierCurveTo(-24,-12,-4,-13,25,0);c.bezierCurveTo(-3,13,-25,11,-30,0);c.fill()
- let wave=sin(7*t)*4.7;poly([16,0,33,-8+wave,30,wave,33,8+wave],'#053e56')
- poly([-4,4,7,14,4,2,-5,-5,6,-13,4,-2],'#053e56')
+ // Tail beat pivots around the caudal peduncle, not around the fish centre.
+ c.save();c.translate(21,0);c.rotate(swim.tail)
+ const fork=saba?10:tai?6.7:9
+ poly([-3,-2,14,-fork,10,0,14,fork,-3,2],ink)
+ c.restore()
+ c.fillStyle=ink;c.beginPath();c.moveTo(-31,0)
+ c.bezierCurveTo(-26,-d*.83,-13,-d,1,-d*.87)
+ c.bezierCurveTo(10,-d*.66,17,-d*.26,23,-1.9)
+ c.lineTo(23,1.9)
+ c.bezierCurveTo(11,d*.49,4,d*.93,-10,d*.79)
+ c.bezierCurveTo(-23,d*.73,-30,d*.32,-31,0);c.fill()
+ if(w>=26){
+  // Species-specific contours: bream dorsal spines, mackerel long fin,
+  // horse mackerel high front dorsal and narrow fork.
+  if(tai)poly([-20,-d*.6,-16,-d*1.14,-12,-d*.81,-9,-d*1.24,-5,-d*.86,0,-d*1.16,7,-d*.6],ink)
+  else if(saba)poly([-12,-d*.76,-4,-d*1.56,4,-d*.79,11,-d*.4,16,-d*.65,19,-d*.19],ink)
+  else poly([-13,-d*.82,-5,-d*1.42,3,-d*.73,12,-d*.34],ink)
+  c.save();c.translate(-7,2);c.rotate(swim.fin)
+  poly([-2,-1,13,6.5,9,1],tai?'#405665':'#246279')
+  c.restore()
+  // A subtle lateral line, not a flashing bite cue. No gradients or new images.
+  curve(-22,2,-2,d*.31,17,1,tai?'#79909970':'#8bd5df65',saba?1.1:.8)
+  ellipse(-23,-d*.18,1.15,1.12,'#9ecece9e')
+ }
  c.restore()
 }
 // One painted bay, with a separate projection for objects on the water plane.
@@ -252,7 +285,8 @@ function paint(){
    }
   }
   c.save()
-  fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt)
+  const drive=q.spooked?1:q.dashUntil>g.time.now?.96:take?.82:tug?.45+.5*tug.pull:cap(q.interest/100)
+  fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt,q.fishDef.id,drive,m.still)
   if(!f)Lure13.paint(g,q,fx,fy,w,t,dir,tilt,m)
   if(interested&&ret&&!m.still&&!q.spooked)pursuitWake(fx,fy,w,dir,tilt,t+i,q.interest/100)
   if(interested&&ret){let u=(t*1.37+i)%1;ellipse(fx,fy-6,9+u*15,2+u*5,'rgba(212,253,255,'+(.58*(1-u))+')',1.3)}

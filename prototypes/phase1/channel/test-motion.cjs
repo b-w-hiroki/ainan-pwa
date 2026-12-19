@@ -4,7 +4,7 @@ const noop=()=>{},nodes={}
 let el=id=>nodes[id]??={dataset:{},style:{},classList:{toggle:noop,add:noop,remove:noop},getContext:()=>new Proxy({},{get:(_,k)=>k==='createRadialGradient'||k==='createLinearGradient'?()=>({addColorStop:noop}):k==='measureText'?()=>({width:40}):noop}),setPointerCapture:noop,getBoundingClientRect:()=>({left:0,right:400,top:0,bottom:800})}
 const source=fs.readFileSync('AINAN-Channel.html','utf8').split('<script>')[1].split('</script>')[0]
 const context={document:{createElement:()=>el('buffer'),querySelector:el,getElementById:el},window:{},performance:{now:()=>0},Image:class{},requestAnimationFrame:noop}
-vm.runInNewContext(source+`;Math.random=()=>.34;ready=true;globalThis.api={g,camera,rodPose,castBodyTurn,bodyGrip,Bites,biteMotion,takeMotion,battling,fightMotion,sounds,soundEvents,sfx,windReel,paint,render,
+vm.runInNewContext(source+`;Math.random=()=>.34;ready=true;globalThis.api={g,camera,rodPose,castBodyTurn,bodyGrip,swim18,Bites,biteMotion,takeMotion,battling,fightMotion,sounds,soundEvents,sfx,windReel,paint,render,
  tapSfx:fn=>{sfx=fn}, useRealSfx:()=>{sfx=globalThis.api.sfx}, setAudio:v=>{audio=v}, setHeight:h=>{H=h;viewHeight=h/.82}}`,context)
 const {g,camera,rodPose,Bites,biteMotion,takeMotion,battling,fightMotion,sounds,soundEvents,windReel,paint,render}=context.api
 const launch=(d,aim=0)=>{g.reset();g.charge();g.aim=aim;g.power=.15+(d-8)/80;g.launch()}
@@ -159,3 +159,16 @@ for(const still of [false,true])for(const h of [180,425,680,790])for(const held 
 }
 assert.equal(castBodyTurn(1,1,false),0.075*Math.sin(Math.PI)**2)
 console.log('Body17',bodySamples,'grip/pivot samples, max radians',largestTilt)
+
+const {swim18}=context.api
+let swimSamples=0
+const profiles=['tai','aji','saba'].map(id=>swim18(id,1))
+assert(profiles[0].depth>profiles[1].depth&&profiles[1].depth>profiles[2].depth)
+for(const id of ['aji','saba','tai'])for(let ms=0;ms<=2000;ms+=16)for(const drive of [0,.25,.5,1]){
+ const full=swim18(id,ms/1000,drive),reduced=swim18(id,ms/1000,drive,true)
+ assert(Object.values(full).every(Number.isFinite))
+ assert(Math.abs(full.tail)<=.38&&Math.abs(reduced.tail)<=.107)
+ assert(Math.abs(reduced.tail-full.tail*.28)<1e-9)
+ swimSamples++
+}
+console.log('Swim18',swimSamples,'species/drive samples, distinct silhouettes and bounded reduced-motion tail')

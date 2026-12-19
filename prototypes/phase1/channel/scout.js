@@ -248,7 +248,7 @@ function shoalCue(x,y,t,i,detail,scale,still){
   const u=still?.65:(clock*.72)%1
   const head=(-22+15*u)*k
   Lure13.silver(head,0,36*k,clock,still)
-  fishShape(head-9*k,0,21*k,clock,1,.7,0)
+  fishShape(head-9*k,0,21*k,clock,1,.7,0,kind,.5,still)
   for(let j=0;j<2;j++){
    const pulse=(u+.5*j)%1
    c.globalAlpha=1-pulse
@@ -261,7 +261,7 @@ function shoalCue(x,y,t,i,detail,scale,still){
  for(let j=0;j<(detail?3:2);j++){
   const side=j%2?1:-1,px=k*((j?12.2*side:1)+3.7*sin(i+j+clock*1.7))
   const py=k*(j?j===1?6:-6:1)+1.5*cos(clock*1.2+i)
-  fishShape(px,py,k*(j?13:large?28:21),clock+i*2+j,side,detail?(j?.48:.79):.5,lean+.22*cos(i*3+j))
+  fishShape(px,py,k*(j?13:large?28:21),clock+i*2+j,side,detail?(j?.48:.79):.5,lean+.22*cos(i*3+j),kind,.26,still)
  }
  c.globalAlpha=1
  for(let j=0;j<3;j++){

@@ -41,10 +41,10 @@ const Escape14=(()=>{
   const width=o.width*(1-.19*p.dive),depth=o.depth+p.dive*(o.still?4:o.tai?42:23)
   if(o.phase==='hit'){
    const glow=.186+(o.still?0:.29*sin(pi*cap(a/338)))
-   fishShape(p.dx,p.dy+depth,width,o.clock+(o.still?0:a*.002),o.dir,glow*alpha,p.angle)
+   fishShape(p.dx,p.dy+depth,width,o.clock+(o.still?0:a*.002),o.dir,glow*alpha,p.angle,o.id,.9,o.still)
    return
   }
-  if(!o.image){fishShape(p.dx,p.dy+depth,width,t,-1,.8*alpha,p.angle);return}
+  if(!o.image){fishShape(p.dx,p.dy+depth,width,t,-1,.8*alpha,p.angle,o.id,.9,o.still);return}
   const height=width*o.sh/o.sw,seam=o.tai?.734:o.saba?.826:.798
   const sx=o.saba?0:o.tai?122:46,sy=o.saba||o.tai?0:587
   const jointX=width*(seam-.5),jointY=height*(o.tai?.034:o.saba?0:.005)
