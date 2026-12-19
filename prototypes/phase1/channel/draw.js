@@ -219,8 +219,9 @@ function paint(){
  const po=rodPose(m,h,motionPhase,motionAge,t,angry,mo)
  c.save();c.lineCap='round';c.lineJoin='round'
  sea(m,t,h)
+ const tug=p==='bite'?biteMotion(a):null
  const take=p==='hit'?takeMotion(a,m.still):null
- let x=m.fx+(take?take.dx:0),y=m.fy+(take?take.dy:0)
+ let x=m.fx+(take?take.dx:tug&&!m.still?tug.dx:0),y=m.fy+(take?take.dy:0)
  if(air&&a<158){x=po.floatX;y=po.floatY}
  if(mo){x=mo.x;y=mo.y}
  const focus=g.fishies.reduce((a,b)=>a.interest>=b.interest?a:b)
@@ -234,10 +235,12 @@ function paint(){
   let tilt=interested?Math.atan2(y-fy,Math.abs(x-fx))*dir*.7:.18*sin(t+i)
   let w=(large?88:70)*cap(.86*m.z,.52,1.2)
   if(p==='bite'||p==='hit'){
-   const u=p==='hit'?1:smooth(a/312),peck=p==='hit'?1:biteMotion(a).pull
+   const u=take?1:smooth(a/(large?362:153)),peck=take?take.taut:tug.pull
    fx=mix(fx,x-dir*(37-peck*8),u);fy=mix(fy,y+12-peck*6,u)
    tilt=mix(tilt,-.21*dir,u)
-   if(take){fy+=take.pull*10;tilt+=.38*dir*take.pull}
+   if(take){
+    fy+=take.pull*(large?15:5);tilt+=(large?.58:.16)*dir*take.pull
+   }
   }
   c.save()
   fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt)
@@ -259,7 +262,7 @@ function paint(){
   floatBody(po.floatX,po.floatY,t,m,0,true,false,po)
  }
  else if(!res){
-  const dip=air?0:take?take.dip:p==='bite'?biteMotion(a).dip:
+  const dip=air?0:take?take.dip:tug?tug.dip:
       ret?1.5*sin(t*3)+13*Math.exp(-a/205)*sin(a*.023):0
   const opponent=fight?battling(x,y,t,a,h,angry,f.fishDef,mo):null
   // As the fish breaks the surface, move the line from its last contact
@@ -272,7 +275,10 @@ function paint(){
   leader(po,attachX,attachY,p,t,m,mo)
   if(fight){
    opponent.draw()
-   if(a<380)spray(x,y,a/380,m.still?39:74)
+   if(a<380){
+    const entry=takeMotion(g.strikeAge,m.still)
+    spray(m.fx+entry.dx,m.fy+entry.dy,a/380,m.still?39:74)
+   }
   }
   else{
    if(air&&a>=158){

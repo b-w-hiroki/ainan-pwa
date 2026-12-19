@@ -4,7 +4,7 @@ const castM=p=>8+64*clamp((p-.15)/.8,0,1)
 const NOTICE_M=7.4
 const SHOALS=[[12,1,0],[26,-2,0],[40,3,1],[54,-3.8,0],[69,2,1]]
 class GameScene{
- constructor(){this.time={now:1};this.mode='B';this.plan=null;this.lastMark=null;const saved=Journal.load()
+ constructor(saved=Journal.load()){this.time={now:1};this.mode='B';this.plan=null;this.lastMark=null
   this.book=saved.book;this.kit=saved.kit;this.saveStatus=saved.status
   this.score=this.book.tai+this.book.aji;this.throws=this.book.throws;this.reset()}
  reset(){

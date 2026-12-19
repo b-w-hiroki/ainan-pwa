@@ -7,11 +7,14 @@ const sounds=(()=>{
   hit:[.285,.43],hook:[.25,.31],reel:[.155,.18],rage:[.68,.34],
   opening:[.41,.23],win:[1.02,.32],lose:[.61,.22]
  }
- const slot=(name,d)=>['click','nibble','reel','rage'].includes(name)?(d|0)&3:0
+ // The same slot chooses the instrument and the playback cache entry.
+ const slot=(name,d)=>name==='hit'?(d|0)&1:['click','nibble','reel','rage'].includes(name)?(d|0)&3:0
  function render(name,d=0){
   if(!Object.prototype.hasOwnProperty.call(specs,name))throw Error('Unknown SFX '+name)
-  const [duration,level]=specs[name],out=new Float32Array(Math.round(duration*rate))
   const v=slot(name,d), detune=1+v*.037
+  const [duration,level]=name==='nibble'&&v===3?[.22,.144]:
+   name==='hit'&&v===0?[.204,.42]:specs[name]
+  const out=new Float32Array(Math.round(duration*rate))
   let seed=142981+v*709+Object.keys(specs).indexOf(name)*991
   function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
   // A pair of one-pole filters makes a short band-limited rustle or wash.
@@ -72,25 +75,49 @@ const sounds=(()=>{
    case 'click':tick(0,1,detune);break
    case 'splash':wash(0,1,1.07);air(.073,.51,.38,100,1800,.24);drops(.18,.28,15,.6,1.32);break
    case 'nibble':
-    // Hollow float taps. The deeper second dip (slot 3) carries a little more water.
-    air(0,.018,.31,1100,5200)
-    mode(0,.040,.15,926/detune,809/detune)
-    mode(0,.023,.073,1984/detune,1916/detune)
-    air(.004,.046,.18+.047*v,540,2600,.09)
-    mode(.013,.041+.011*v,.056+.011*v,638/detune,958/detune,.002)
+    if(v===3){
+     // Tai: one submerged knock with water still moving as the stem rises.
+     air(0,.047,.28,490,2600,.07)
+     mode(0,.103,.176,564,352,.002)
+     mode(.002,.071,.061,1100,784)
+     air(.009,.204,.36,130,1030,.12,2.7)
+     mode(.028,.156,.070,384,526,.008)
+     drops(.03,.077,5,.36,.78)
+    }else{
+     // Aji: three small, hollow pecks. Each is dry before the next one.
+     air(0,.018,.31,1100,5200)
+     mode(0,.040,.15,926/detune,809/detune)
+     mode(0,.023,.073,1984/detune,1916/detune)
+     air(.004,.046,.18+.047*v,540,2600,.09)
+     mode(.013,.041+.011*v,.056+.011*v,638/detune,958/detune,.002)
+    }
     break
    case 'hit':
-    // Immediate gulp, then a taut line. Keep an audible upper partial on small speakers.
-    air(0,.117,.71,370,3100,.025,2.8)
-    mode(0,.116,.32,318,106)
-    mode(.001,.084,.165,637,220)
-    air(.006,.215,1.12,135,1170,.125,2.7)
-    mode(.023,.072,.101,401,645,.004)
-    drops(.027,.092,9,.71,.92)
-    air(.038,.138,.30,1300,4700,.09)
-    mode(.039,.236,.131,486,563,.004)
-    mode(.039,.151,.080,975,1129,.003)
-    mode(.039,.098,.032,1483,1704,.002)
+    if(v===0){
+     // Aji skims sideways. A thin spray follows the first pluck.
+     air(0,.104,.66,650,4900,.022,2.6)
+     mode(0,.087,.30,398,159)
+     mode(.001,.065,.18,841,396)
+     air(.009,.134,.77,310,2400,.123,2.15)
+     drops(.012,.074,9,.8,1.26)
+     air(.04,.149,.34,1650,6600,.16,2.36)
+     mode(.039,.159,.142,794,977,.003)
+     mode(.039,.115,.082,1594,1972,.002)
+     mode(.039,.073,.041,2397,2973,.002)
+    }else{
+     // Tai pulls down. Keep upper partials of the longer line vibration
+     // so the bass cue also carries on a small speaker.
+     air(0,.117,.71,370,3100,.025,2.8)
+     mode(0,.139,.32,302,99)
+     mode(.001,.109,.165,604,202)
+     air(.006,.235,1.12,135,1070,.125,2.7)
+     mode(.023,.072,.101,401,645,.004)
+     drops(.027,.092,9,.71,.83)
+     air(.038,.138,.30,1300,4700,.09)
+     mode(.039,.236,.167,397,448,.004)
+     mode(.039,.194,.087,796,900,.003)
+     mode(.039,.098,.036,1197,1351,.002)
+    }
     break
    case 'hook':
     air(0,.187,1.1,290,3560,.18);tick(.026,1.14,.75)

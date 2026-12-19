@@ -118,11 +118,20 @@ main.watching #act:after{border-color:#e6ffff88}
 <main id="app" data-phase="cast">
 <div id="sea"><canvas width="780" height="1688" aria-label="愛南の海・ウキが沈んだらタップ"></canvas></div>
 <header>
+<button type="button" id="drillExit" aria-label="練習を終えて港に戻る" hidden>×</button>
 <button type="button" id="menuToggle" aria-label="メニューを開く" title="メニュー" aria-haspopup="dialog" aria-controls="quickMenu" aria-expanded="false" disabled>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
 </button>
 </header>
 @scoutHtml@
+<section id="drillResult" hidden aria-live="polite">
+ <div class="drillCatch">
+  <span id="drillAjiArt" hidden><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-aji" width="160" height="90"/></svg></span>
+  <span id="drillTaiArt" hidden><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-tai" width="160" height="90"/></svg></span>
+  <div><strong id="drillTitle"></strong><p id="drillAdvice"></p></div>
+ </div>
+ <div class="drillActions"><button id="drillBack">港に戻る</button><button id="drillRetry">もう一度</button></div>
+</section>
 <footer>
 <div id="copy"><div id="brief"><span id="tag"></span><span id="step"></span></div>
 <div id="state" aria-live="polite">愛南の港</div><div id="meter"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="11" r="8"/><circle cx="10" cy="11" r="4"/><path d="m10 11 8 7"/><circle cx="19" cy="19" r="2"/></svg><div id="bar"></div></div><div id="escape"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12q-8-10-16-2L1 7v10l5-3q8 8 16-2Z"/><path d="M16 11h.2"/></svg><div id="runaway"></div></div><div id="note">海を準備しています…</div><div id="resultOffset" hidden></div><div id="milestone" hidden></div>
@@ -150,7 +159,8 @@ main.watching #act:after{border-color:#e6ffff88}
   <details open><summary>釣りの流れ</summary>
    <p>「投げる」を長押しし、狙う距離で離します。8〜12 mにアジ、69 m付近にマダイ。指を左右に動かすと方向が変わります。</p>
    <p>着水したら「巻く」を半秒ほど押して離します。Ⅱ は待つ、丸い矢印はちょい巻き。動きがなければもう一度。仕掛けはメニューの「回収」で戻せます。</p>
-   <p>ウキの赤い先が戻るうちは待ちます。赤が消え、竿がしなって白い引き波が走ったら、水面か右下の竿をタップ。音を出すと、短い「コツ、コツ」の後に深い水音と糸の鳴る音がします。</p>
+   <p>アジは軽く3回つつき、マダイは1回ゆっくり引きます。ウキの赤い先が残るうちは待ちましょう。赤が消え、竿がしなったら、水面か右下の竿をタップ。アジは横に走り、マダイは深い水音とともに潜ります。</p>
+   <p>港のメニューから「アタリの練習」で好きな魚を選べます。「おまかせ」はどちらが来るかを動きと音から予想してみてください。</p>
    <p>掛かったら「巻く」をタップするか下へスワイプ。STOPで手を離し、静まったら再開。青は巻き取り、赤は魚の逃走です。</p>
   </details>
   <details id="scopeGuide"><summary>双眼鏡で沖を見る</summary>

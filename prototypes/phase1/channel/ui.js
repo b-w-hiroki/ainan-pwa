@@ -1,5 +1,6 @@
-const $=id=>document.getElementById(id),g=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=$('guide')
+const $=id=>document.getElementById(id),voyage=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=$('guide')
 const act=$('act'),mode=$('mode')
+let g=voyage
 let viewHeight=810,H=660,ptr=null,from=0,fromX=0,swiped=false,kind='',last=performance.now(),audio,prev='',ready=false
 const art={}
 const tank=document.createElement('canvas');tank.width=480;tank.height=360
@@ -36,6 +37,11 @@ function end(e,cause){
 }
 act.onpointerdown=e=>{
  if(scout.open||ptr!==null||e.button!==0||overlayOpen()||!ready)return
+ if(g.practice){
+  if(!g.done&&g.phase==='bite')g.early=true
+  if(!g.done&&g.phase==='hit')g.hook()
+  return
+ }
  e.preventDefault();ptr=e.pointerId;kind=g.phase;from=e.clientY;fromX=e.clientX;swiped=false;act.setPointerCapture(ptr);act.classList.add('pressed')
  audioStart()
  if(kind==='cast')g.charge()
@@ -66,14 +72,18 @@ $('again').onclick=()=>{if(g.phase==='retrieve'){end(null,'cancel');g.finish(fal
 mode.onclick=()=>{if(g.phase==='cast'&&!g.held)g.mode=g.mode==='A'?'B':'A'}
 $('help').onclick=()=>{end(null,'cancel');$('close').textContent='釣りに戻る';dialog.showModal();dialog.querySelector('.guideBody').scrollTop=0}
 $('close').onclick=()=>dialog.close()
-canvas.onpointerdown=()=>{if(!overlayOpen()&&g.phase==='hit')g.hook()}
+canvas.onpointerdown=e=>{
+ if(overlayOpen()||g.done||(e&&e.button!==0))return
+ if(g.practice&&g.phase==='bite')g.early=true
+ if(g.phase==='hit')g.hook()
+}
 let lastClick=-1,wasRaging=false,lastTug=0,rageCycle=-1,turnSlot=-1
 function soundEvents(p,age,angry){
  if(prev!==p){
   if(p==='flight'){lastClick=-1;sfx('cast')}
   if(p==='retrieve'){turnSlot=-1;sfx('splash')}
   if(p==='bite')lastTug=0
-  if(p==='hit')sfx('hit')
+  if(p==='hit')sfx('hit',biteProfile().hitSlot)
   if(p==='fight')sfx('hook')
   if(p==='result')sfx(g.win?'win':'lose')
   prev=p
@@ -86,7 +96,10 @@ function soundEvents(p,age,angry){
   const turn=Math.floor((g.time.now-g.retrieveState.lastMoveDecisionAt)/230)
   if(turnSlot!==turn){turnSlot=turn;sfx('reel',turn)}
  }else turnSlot=-1
- if(p==='bite')while(lastTug<taps.length&&age>=taps[lastTug])sfx('nibble',lastTug++*3)
+ if(p==='bite'){
+  const {taps}=biteProfile()
+  while(lastTug<taps.length&&age>=taps[lastTug].ms)sfx('nibble',taps[lastTug++].slot)
+ }
  if(angry){
   const slot=Math.floor((g.time.now-g.b.nextRageAt)/732)
   if(!wasRaging||slot!==rageCycle){rageCycle=slot;sfx('rage',slot)}
@@ -134,7 +147,7 @@ function render(){
   }
   btn='巻く';verb='長押し'
  }else if(bite){
-  tag=zone(m.dist);step=m.dist.toFixed(1)+' m';title='コツ、コツ…';sub='赤い先が消えたら水面をタップ';btn='合わせる'
+  tag=zone(m.dist);step=m.dist.toFixed(1)+' m';title='ウキに注目';sub='赤い先が消えたら水面をタップ';btn='合わせる'
  }else if(hit){
   tag='本アタリ';title='竿を上げよう';sub='糸が張っている間に水面をタップ'
   btn='合わせる';verb='タップ';value=100-age*f.fishDef.stamina/12
@@ -185,6 +198,7 @@ function render(){
  app.classList.toggle('reading',bite||hit)
  $('patience').hidden=!bite||!detailed()
  act.hidden=air||bite&&detailed();act.disabled=air||bite||ret&&age<240||res&&age<950
+ showDrill(show)
  return paint()
 }
 function frame(t){let dt=Math.min(100,t-last);last=t;if(!overlayOpen()&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}

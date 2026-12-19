@@ -45,25 +45,26 @@ window.paused=true
   }
   for(const [i,id,limit] of [[0,'aji',1200],[4,'tai',923]])for(const late of [false,true]){
    g.reset()
-   $('gentle').checked=i===4
+   $('gentle').checked=late
    const target=atFish(g.fishies[i])
    g.plan={...target,rate:Growth.stats(g.score,g.kit,target.d).rate}
    g.charge();advance(500);g.launch();advance(g.duration+350)
    g.slow();advance(500);g.stop('up')
    for(let n=0;n<1000&&g.phase==='retrieve';n++)g.step(10)
    check(g.phase==='bite'&&g.age===0&&g.target.fishDef.id===id,'wrong approach')
-   advance(196)
+   render()
    const before=dial()
-   check(stemPixels()>4,'red stem missing at first dip')
-   canvas.onpointerdown(pointer(canvas))
-   check(g.phase==='bite','first tap hooked early')
-   advance(742-196)
-   check(stemPixels()>4,'red stem missing at second dip')
-   check(act.disabled&&dial()===before,'dial changed at second tug')
+   for(const peak of id==='aji'?[184,443,772]:[554,700]){
+    advance(peak-g.age)
+    check(stemPixels()>4,'red stem missing at '+peak)
+    canvas.onpointerdown(pointer(canvas))
+    check(g.phase==='bite','tap hooked early')
+    check(act.disabled&&dial()===before,'dial changed on a tug')
+   }
    $('menuToggle').click();$('detailToggle').click()
    check(visible('patience')&&!visible('act'),'detailed wait cue')
    $('detailToggle').click();$('resume').click()
-   advance(1249-742)
+   advance(1249-g.age)
    const unloaded=tip()
    const held=pointer(act)
    act.onpointerdown(held)

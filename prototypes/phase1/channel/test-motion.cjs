@@ -1,12 +1,12 @@
 'use strict'
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict')
 const noop=()=>{},nodes={}
-let el=id=>nodes[id]??={dataset:{},style:{},classList:{toggle:noop,add:noop,remove:noop},getContext:()=>new Proxy({},{get:(_,k)=>k==='createLinearGradient'?()=>({addColorStop:noop}):k==='measureText'?()=>({width:40}):noop}),setPointerCapture:noop,getBoundingClientRect:()=>({left:0,right:400,top:0,bottom:800})}
+let el=id=>nodes[id]??={dataset:{},style:{},classList:{toggle:noop,add:noop,remove:noop},getContext:()=>new Proxy({},{get:(_,k)=>k==='createRadialGradient'||k==='createLinearGradient'?()=>({addColorStop:noop}):k==='measureText'?()=>({width:40}):noop}),setPointerCapture:noop,getBoundingClientRect:()=>({left:0,right:400,top:0,bottom:800})}
 const source=fs.readFileSync('AINAN-Channel.html','utf8').split('<script>')[1].split('</script>')[0]
 const context={document:{createElement:()=>el('buffer'),querySelector:el,getElementById:el},window:{},performance:{now:()=>0},Image:class{},requestAnimationFrame:noop}
-vm.runInNewContext(source+`;Math.random=()=>.34;ready=true;globalThis.api={g,camera,rodPose,biteMotion,battling,fightMotion,sounds,soundEvents,sfx,windReel,paint,render,
+vm.runInNewContext(source+`;Math.random=()=>.34;ready=true;globalThis.api={g,camera,rodPose,Bites,biteMotion,takeMotion,battling,fightMotion,sounds,soundEvents,sfx,windReel,paint,render,
  tapSfx:fn=>{sfx=fn}, useRealSfx:()=>{sfx=globalThis.api.sfx}, setAudio:v=>{audio=v}, setHeight:h=>{H=h;viewHeight=h/.82}}`,context)
-const {g,camera,rodPose,biteMotion,battling,fightMotion,sounds,soundEvents,windReel,paint,render}=context.api
+const {g,camera,rodPose,Bites,biteMotion,takeMotion,battling,fightMotion,sounds,soundEvents,windReel,paint,render}=context.api
 const launch=(d,aim=0)=>{g.reset();g.charge();g.aim=aim;g.power=.15+(d-8)/80;g.launch()}
 const advance=ms=>{while(ms>0){const s=Math.min(ms,10);g.step(s);ms-=s}}
 const ok=(...nums)=>{assert(nums.every(Number.isFinite))}
@@ -44,13 +44,18 @@ for(let h of [425,540,680,790])for(let still of [false,true])for(let ms of [0,1,
 }
 console.log('Short to full windup',bridges,'cases, release jump',maxJump,'max per 1 ms',maxStep)
 assert(maxJump<1e-8&&maxStep<4)
-let peaks=[]
-for(let i=1;i<1250;i++){
- const d=biteMotion(i).dip
- if(d>0&&d>biteMotion(i-1).dip&&d>=biteMotion(i+1).dip)peaks.push([i,d])
+for(const [fish,expected] of [['aji',[[184,10],[443,14],[772,18]]],['tai',[[554,28]]]]){
+ const profile=Bites[fish],peaks=[]
+ const dip=i=>biteMotion(i,profile).dip
+ for(let i=1;i<1250;i++)if(dip(i)>0&&dip(i)>dip(i-1)&&dip(i)>=dip(i+1))peaks.push([i,dip(i)])
+ assert.deepEqual(peaks,expected)
+ assert.equal(dip(1250),0)
+ const wake=takeMotion(912,false,profile)
+ assert(fish==='aji'?wake.dx>50:wake.dx<5)
+ assert.equal(takeMotion(912,true,profile).dx,0)
+ for(const still of [true,false])assert.equal(takeMotion(132,still,profile).dip,64)
+ console.log(fish,'dips [ms, logical px]',peaks,'wake offset',wake.dx)
 }
-assert.deepEqual(peaks,[[196,10],[742,22]]);assert.equal(biteMotion(1250).dip,0)
-console.log('Two dips during pre-bite [ms, logical px]',peaks)
 let n=0,largest=[0,0],bound=[390,0]
 for(let h of [425,540,680,790])for(let still of [false,true])for(let fish of [0,4])for(let d of [8,40,72]){
  launch(d);advance(g.duration+290)
@@ -75,11 +80,15 @@ for(let h of [425,540,680,790])for(let still of [false,true])for(let fish of [0,
  }
 }
 assert(largest[0]<11&&largest[1]<6);console.log('Fish motion',n,'samples, x bounds',bound,'max delta per 16ms [standard, reduced]',largest)
-let cues=[],voices=0,enabled=false
-context.api.tapSfx((name,d=0)=>cues.push(name))
-for(let u=0;u<1250;u+=97)soundEvents('bite',u,false)
-soundEvents('hit',12,false);soundEvents('hit',91,false);soundEvents('fight',0,false)
-assert.deepEqual(cues,['nibble','nibble','hit','hook'])
+let voices=0
+for(const [index,slots,hit] of [[0,[0,1,2],0],[4,[3],1]]){
+ g.target=g.fishies[index]
+ const cues=[]
+ context.api.tapSfx((name,d=0)=>cues.push([name,d]))
+ for(let u=-680;u<1250;u+=97){soundEvents('bite',u,false);soundEvents('bite',u,false)}
+ soundEvents('hit',12,false);soundEvents('hit',91,false);soundEvents('fight',0,false)
+ assert.deepEqual(cues,[...slots.map(d=>['nibble',d]),['hit',hit],['hook',0]])
+}
 context.api.useRealSfx()
 const names=['cast','click','splash','nibble','hit','hook','reel','rage','opening','win','lose']
 const fake={createBuffer:(_,n)=>({getChannelData:()=>new Float32Array(n)}),createBufferSource:()=>({connect:noop,start:()=>voices++}),close(){return Promise.resolve()}}

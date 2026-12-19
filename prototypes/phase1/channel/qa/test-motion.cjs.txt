@@ -1,6 +1,7 @@
 Release vs camera 72 paths, maximum discrepancy 6.355287432313019e-14
 Short to full windup 96 cases, release jump 0 max per 1 ms 2.711953377500685
-Two dips during pre-bite [ms, logical px] [ [ 196, 10 ], [ 742, 22 ] ]
+aji dips [ms, logical px] [ [ 184, 10 ], [ 443, 14 ], [ 772, 18 ] ] wake offset 57.987446095759125
+tai dips [ms, logical px] [ [ 554, 28 ] ] wake offset 3
 Fish motion 25872 samples, x bounds [ 139.7615230130724, 277.5986380175319 ] max delta per 16ms [standard, reduced] [ 9.54882394413447, 4.678923732625886 ]
 Audio: 11 deterministic signals, mock playback, mute, no duplicate pre-bite/hit on 97ms frames
 Winning transition: 8m and 72m, normal and reduced

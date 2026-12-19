@@ -26,14 +26,17 @@ window.seekFrame=n=>{
  if(n===2){use('port2');use('gearApply');use('scope');use('farWave');use('lens')}
  if(n===3){use('choose');g.charge();pass(490)}
  if(n===4){g.launch();pass(g.duration+310);g.slow();pass(500);g.stop('up');pass(650)}
- if(n===5){waitFor('bite');pass(740)}
- if(n===6){waitFor('hit');pass(205)}
+ if(n===5){waitFor('bite');pass(620)}
+ if(n===6){waitFor('hit');pass(290)}
  if(n===7){waitFor('hit');g.hook();for(let i=0;i<9;i++){if(!g.b.isRaging)g.reel();pass(250)}}
  if(n===8)catchNow()
  if(n===9){use('menuToggle');use('journalButton')}
- if(n===10){use('bookReturn');use('survey')}
- if(n===11){use('choose');g.charge();pass(150);g.launch();pass(1350)}
- if(n===12){pass(g.duration-1350+320)}
+ if(n===10){
+  use('bookClose');g.reset()
+  g.plan={...atFish(g.fishies[1]),rate:Growth.stats(g.score,g.kit,26).rate}
+  g.charge();pass(500);g.launch();pass(g.duration+350);g.slow();pass(500);g.stop('up');waitFor('bite');pass(770)
+ }
+ if(n===11){waitFor('hit');pass(405)}
  render()
  console.error('SHOT',n,g.phase,g.score,g.saveStatus)
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.title='frame:'+n))

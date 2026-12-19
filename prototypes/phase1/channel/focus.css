@@ -140,7 +140,7 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
 @supports(height:100dvh){
  #quickMenu,#guide{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 }
-/* Same thumb target throughout the two little dips and the sustained take.
+/* Same thumb target throughout the pre-bite and the sustained take.
    Only the water, tackle and sound should mark the instant to strike. */
 #app:not(.detailed).reading #act{
  opacity:1;appearance:none;-webkit-appearance:none;
@@ -152,3 +152,34 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
 #app:not(.detailed).reading #act #dialRing,#app:not(.detailed).reading #act #strikeIcon{display:none}
 #app:not(.detailed).reading #act #liftIcon{display:block;width:38px;height:34px;margin:0}
 #app:not(.detailed).reading #acttext{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The drill is opened from the port menu. Keep the same stretch of water,
+   rod and action target visible until the player has committed. */
+#quickMenu #drillChoices{border-bottom:1px solid #c8dbd6}
+#drillChoices summary{font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:46px}
+#drillChoices summary::-webkit-details-marker{display:none}
+#drillChoices summary:after{content:'';height:8px;width:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:7px}
+#drillChoices[open] summary:after{transform:rotate(225deg)}
+#drillChoices p{margin:0 0 10px;font-size:13px;color:#345864;line-height:1.6}
+.drillPick,.drillActions{display:grid;gap:7px}
+.drillPick{grid-template-columns:repeat(3,1fr);padding-bottom:12px}
+.drillPick button{display:flex;flex-direction:column;padding:5px 0 7px;background:#e1f0ef;border:1px solid #b9d3cd;border-radius:11px;font-size:14px}
+.drillPick svg{width:60px;height:34px}
+#drillMix{background:#ffdf78;border-color:#d4af54}
+#drillExit{font:400 27px var(--type);width:44px;height:44px;border-radius:50%;background:#032f4aaa;border:1px solid #e6fbff99}
+#drillResult{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:var(--base);width:min(91%,360px);border:1px solid #d7f4ee9c;border-radius:19px;padding:15px;background:#fffdf4f7;box-shadow:0 4px 18px #00283c52;color:#083448}
+.drillCatch{display:flex;align-items:center;margin-bottom:14px}
+.drillCatch svg{width:75px;height:46px;margin-right:12px;display:block}
+.drillCatch strong{font-size:16px}
+.drillCatch p{font:500 13px/1.5 var(--type);color:#315961;margin:4px 0 0}
+.drillActions{grid-template-columns:4fr 5fr}
+.drillActions button{min-height:46px;background:#deefec;border-radius:23px}
+#drillRetry{background:linear-gradient(#ffe798,#ffca4e)}
+@media(orientation:landscape) and (max-height:520px){
+ #drillResult{width:min(93%,620px);display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+ .drillCatch{margin:0 8px 0 0}
+ .drillCatch svg{width:60px;margin-right:8px}
+ .drillActions{flex:0 0 196px;font-size:14px}
+ #quickMenu #drillChoices summary{min-height:44px}
+}
+#app.practicing[data-phase=fight] footer,#app.practicing[data-phase=result] footer{display:none}

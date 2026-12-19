@@ -563,7 +563,7 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
 @supports(height:100dvh){
  #quickMenu,#guide{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 }
-/* Same thumb target throughout the two little dips and the sustained take.
+/* Same thumb target throughout the pre-bite and the sustained take.
    Only the water, tackle and sound should mark the instant to strike. */
 #app:not(.detailed).reading #act{
  opacity:1;appearance:none;-webkit-appearance:none;
@@ -575,6 +575,37 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
 #app:not(.detailed).reading #act #dialRing,#app:not(.detailed).reading #act #strikeIcon{display:none}
 #app:not(.detailed).reading #act #liftIcon{display:block;width:38px;height:34px;margin:0}
 #app:not(.detailed).reading #acttext{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The drill is opened from the port menu. Keep the same stretch of water,
+   rod and action target visible until the player has committed. */
+#quickMenu #drillChoices{border-bottom:1px solid #c8dbd6}
+#drillChoices summary{font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:46px}
+#drillChoices summary::-webkit-details-marker{display:none}
+#drillChoices summary:after{content:'';height:8px;width:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:7px}
+#drillChoices[open] summary:after{transform:rotate(225deg)}
+#drillChoices p{margin:0 0 10px;font-size:13px;color:#345864;line-height:1.6}
+.drillPick,.drillActions{display:grid;gap:7px}
+.drillPick{grid-template-columns:repeat(3,1fr);padding-bottom:12px}
+.drillPick button{display:flex;flex-direction:column;padding:5px 0 7px;background:#e1f0ef;border:1px solid #b9d3cd;border-radius:11px;font-size:14px}
+.drillPick svg{width:60px;height:34px}
+#drillMix{background:#ffdf78;border-color:#d4af54}
+#drillExit{font:400 27px var(--type);width:44px;height:44px;border-radius:50%;background:#032f4aaa;border:1px solid #e6fbff99}
+#drillResult{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:var(--base);width:min(91%,360px);border:1px solid #d7f4ee9c;border-radius:19px;padding:15px;background:#fffdf4f7;box-shadow:0 4px 18px #00283c52;color:#083448}
+.drillCatch{display:flex;align-items:center;margin-bottom:14px}
+.drillCatch svg{width:75px;height:46px;margin-right:12px;display:block}
+.drillCatch strong{font-size:16px}
+.drillCatch p{font:500 13px/1.5 var(--type);color:#315961;margin:4px 0 0}
+.drillActions{grid-template-columns:4fr 5fr}
+.drillActions button{min-height:46px;background:#deefec;border-radius:23px}
+#drillRetry{background:linear-gradient(#ffe798,#ffca4e)}
+@media(orientation:landscape) and (max-height:520px){
+ #drillResult{width:min(93%,620px);display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+ .drillCatch{margin:0 8px 0 0}
+ .drillCatch svg{width:60px;margin-right:8px}
+ .drillActions{flex:0 0 196px;font-size:14px}
+ #quickMenu #drillChoices summary{min-height:44px}
+}
+#app.practicing[data-phase=fight] footer,#app.practicing[data-phase=result] footer{display:none}
 
 </style>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -853,6 +884,7 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
 <main id="app" data-phase="cast">
 <div id="sea"><canvas width="780" height="1688" aria-label="愛南の海・ウキが沈んだらタップ"></canvas></div>
 <header>
+<button type="button" id="drillExit" aria-label="練習を終えて港に戻る" hidden>×</button>
 <button type="button" id="menuToggle" aria-label="メニューを開く" title="メニュー" aria-haspopup="dialog" aria-controls="quickMenu" aria-expanded="false" disabled>
 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
 </button>
@@ -889,6 +921,14 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
  </div>
 </section>
 
+<section id="drillResult" hidden aria-live="polite">
+ <div class="drillCatch">
+  <span id="drillAjiArt" hidden><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-aji" width="160" height="90"/></svg></span>
+  <span id="drillTaiArt" hidden><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-tai" width="160" height="90"/></svg></span>
+  <div><strong id="drillTitle"></strong><p id="drillAdvice"></p></div>
+ </div>
+ <div class="drillActions"><button id="drillBack">港に戻る</button><button id="drillRetry">もう一度</button></div>
+</section>
 <footer>
 <div id="copy"><div id="brief"><span id="tag"></span><span id="step"></span></div>
 <div id="state" aria-live="polite">愛南の港</div><div id="meter"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="11" r="8"/><circle cx="10" cy="11" r="4"/><path d="m10 11 8 7"/><circle cx="19" cy="19" r="2"/></svg><div id="bar"></div></div><div id="escape"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12q-8-10-16-2L1 7v10l5-3q8 8 16-2Z"/><path d="M16 11h.2"/></svg><div id="runaway"></div></div><div id="note">海を準備しています…</div><div id="resultOffset" hidden></div><div id="milestone" hidden></div>
@@ -916,7 +956,8 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
   <details open><summary>釣りの流れ</summary>
    <p>「投げる」を長押しし、狙う距離で離します。8〜12 mにアジ、69 m付近にマダイ。指を左右に動かすと方向が変わります。</p>
    <p>着水したら「巻く」を半秒ほど押して離します。Ⅱ は待つ、丸い矢印はちょい巻き。動きがなければもう一度。仕掛けはメニューの「回収」で戻せます。</p>
-   <p>ウキの赤い先が戻るうちは待ちます。赤が消え、竿がしなって白い引き波が走ったら、水面か右下の竿をタップ。音を出すと、短い「コツ、コツ」の後に深い水音と糸の鳴る音がします。</p>
+   <p>アジは軽く3回つつき、マダイは1回ゆっくり引きます。ウキの赤い先が残るうちは待ちましょう。赤が消え、竿がしなったら、水面か右下の竿をタップ。アジは横に走り、マダイは深い水音とともに潜ります。</p>
+   <p>港のメニューから「アタリの練習」で好きな魚を選べます。「おまかせ」はどちらが来るかを動きと音から予想してみてください。</p>
    <p>掛かったら「巻く」をタップするか下へスワイプ。STOPで手を離し、静まったら再開。青は巻き取り、赤は魚の逃走です。</p>
   </details>
   <details id="scopeGuide"><summary>双眼鏡で沖を見る</summary>
@@ -962,6 +1003,15 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
    <button id="again" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8a9 9 0 1 1 0 9M4 2v6h6"/></svg>回収</button>
   </div>
   <div id="pauseHint"></div>
+  <details id="drillChoices">
+   <summary>アタリの練習</summary>
+   <p>赤い先が消えたら水面をタップ。練習は釣果や投数に含まれません。</p>
+   <div class="drillPick">
+    <button id="drillAji"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-aji" width="160" height="90"/></svg>アジ</button>
+    <button id="drillTai"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-tai" width="160" height="90"/></svg>マダイ</button>
+    <button id="drillMix"><svg viewBox="0 0 64 36" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9h6c14 0 14 18 28 18h6m-6-6 6 6-6 6M12 27h6q6 0 10-6m8-6q5-6 10-6h6m-6-6 6 6-6 6"/></svg>おまかせ</button>
+   </div>
+  </details>
   <label class="detailsRow"><span>詳しい表示<small>距離・合わせの残り時間・操作のヒント</small></span><input type="checkbox" role="switch" id="detailToggle"></label>
   <button id="help">遊び方と設定<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <button id="resume">釣りに戻る</button>
@@ -1591,7 +1641,7 @@ const castM=p=>8+64*clamp((p-.15)/.8,0,1)
 const NOTICE_M=7.4
 const SHOALS=[[12,1,0],[26,-2,0],[40,3,1],[54,-3.8,0],[69,2,1]]
 class GameScene{
- constructor(){this.time={now:1};this.mode='B';this.plan=null;this.lastMark=null;const saved=Journal.load()
+ constructor(saved=Journal.load()){this.time={now:1};this.mode='B';this.plan=null;this.lastMark=null
   this.book=saved.book;this.kit=saved.kit;this.saveStatus=saved.status
   this.score=this.book.tai+this.book.aji;this.throws=this.book.throws;this.reset()}
  reset(){
@@ -1956,6 +2006,19 @@ const Aim6=(()=>{
  return {select,size,point,inputs,preview,sample,error}
 })()
 
+// Single source for the float, rod, surface, audio and the comparison guide.
+// ms is the sound/water contact; the tip reaches its low point at peak.
+const Bites={
+ aji:{hitSlot:0,taps:[
+  {ms:140,slot:0,start:102,peak:184,hold:0,end:322,depth:10,lean:.135,side:3,radius:27},
+  {ms:395,slot:1,start:350,peak:443,hold:0,end:592,depth:14,lean:-.173,side:-4,radius:34},
+  {ms:716,slot:2,start:661,peak:772,hold:0,end:954,depth:18,lean:.21,side:4,radius:42}
+ ]},
+ tai:{hitSlot:1,taps:[
+  {ms:282,slot:3,start:187,peak:554,hold:146,end:1060,depth:28,lean:-.085,side:-2,radius:65}
+ ]}
+}
+
 // The same 48 kHz mono instrument is used for the browser and the QA film.
 // All random values belong to an individual sound, independent of gameplay.
 const sounds=(()=>{
@@ -1965,11 +2028,14 @@ const sounds=(()=>{
   hit:[.285,.43],hook:[.25,.31],reel:[.155,.18],rage:[.68,.34],
   opening:[.41,.23],win:[1.02,.32],lose:[.61,.22]
  }
- const slot=(name,d)=>['click','nibble','reel','rage'].includes(name)?(d|0)&3:0
+ // The same slot chooses the instrument and the playback cache entry.
+ const slot=(name,d)=>name==='hit'?(d|0)&1:['click','nibble','reel','rage'].includes(name)?(d|0)&3:0
  function render(name,d=0){
   if(!Object.prototype.hasOwnProperty.call(specs,name))throw Error('Unknown SFX '+name)
-  const [duration,level]=specs[name],out=new Float32Array(Math.round(duration*rate))
   const v=slot(name,d), detune=1+v*.037
+  const [duration,level]=name==='nibble'&&v===3?[.22,.144]:
+   name==='hit'&&v===0?[.204,.42]:specs[name]
+  const out=new Float32Array(Math.round(duration*rate))
   let seed=142981+v*709+Object.keys(specs).indexOf(name)*991
   function random(){seed=(Math.imul(seed,1664525)+1013904223)>>>0;return seed/4294967296}
   // A pair of one-pole filters makes a short band-limited rustle or wash.
@@ -2030,25 +2096,49 @@ const sounds=(()=>{
    case 'click':tick(0,1,detune);break
    case 'splash':wash(0,1,1.07);air(.073,.51,.38,100,1800,.24);drops(.18,.28,15,.6,1.32);break
    case 'nibble':
-    // Hollow float taps. The deeper second dip (slot 3) carries a little more water.
-    air(0,.018,.31,1100,5200)
-    mode(0,.040,.15,926/detune,809/detune)
-    mode(0,.023,.073,1984/detune,1916/detune)
-    air(.004,.046,.18+.047*v,540,2600,.09)
-    mode(.013,.041+.011*v,.056+.011*v,638/detune,958/detune,.002)
+    if(v===3){
+     // Tai: one submerged knock with water still moving as the stem rises.
+     air(0,.047,.28,490,2600,.07)
+     mode(0,.103,.176,564,352,.002)
+     mode(.002,.071,.061,1100,784)
+     air(.009,.204,.36,130,1030,.12,2.7)
+     mode(.028,.156,.070,384,526,.008)
+     drops(.03,.077,5,.36,.78)
+    }else{
+     // Aji: three small, hollow pecks. Each is dry before the next one.
+     air(0,.018,.31,1100,5200)
+     mode(0,.040,.15,926/detune,809/detune)
+     mode(0,.023,.073,1984/detune,1916/detune)
+     air(.004,.046,.18+.047*v,540,2600,.09)
+     mode(.013,.041+.011*v,.056+.011*v,638/detune,958/detune,.002)
+    }
     break
    case 'hit':
-    // Immediate gulp, then a taut line. Keep an audible upper partial on small speakers.
-    air(0,.117,.71,370,3100,.025,2.8)
-    mode(0,.116,.32,318,106)
-    mode(.001,.084,.165,637,220)
-    air(.006,.215,1.12,135,1170,.125,2.7)
-    mode(.023,.072,.101,401,645,.004)
-    drops(.027,.092,9,.71,.92)
-    air(.038,.138,.30,1300,4700,.09)
-    mode(.039,.236,.131,486,563,.004)
-    mode(.039,.151,.080,975,1129,.003)
-    mode(.039,.098,.032,1483,1704,.002)
+    if(v===0){
+     // Aji skims sideways. A thin spray follows the first pluck.
+     air(0,.104,.66,650,4900,.022,2.6)
+     mode(0,.087,.30,398,159)
+     mode(.001,.065,.18,841,396)
+     air(.009,.134,.77,310,2400,.123,2.15)
+     drops(.012,.074,9,.8,1.26)
+     air(.04,.149,.34,1650,6600,.16,2.36)
+     mode(.039,.159,.142,794,977,.003)
+     mode(.039,.115,.082,1594,1972,.002)
+     mode(.039,.073,.041,2397,2973,.002)
+    }else{
+     // Tai pulls down. Keep upper partials of the longer line vibration
+     // so the bass cue also carries on a small speaker.
+     air(0,.117,.71,370,3100,.025,2.8)
+     mode(0,.139,.32,302,99)
+     mode(.001,.109,.165,604,202)
+     air(.006,.235,1.12,135,1070,.125,2.7)
+     mode(.023,.072,.101,401,645,.004)
+     drops(.027,.092,9,.71,.83)
+     air(.038,.138,.30,1300,4700,.09)
+     mode(.039,.236,.167,397,448,.004)
+     mode(.039,.194,.087,796,900,.003)
+     mode(.039,.098,.036,1197,1351,.002)
+    }
     break
    case 'hook':
     air(0,.187,1.1,290,3560,.18);tick(.026,1.14,.75)
@@ -2540,24 +2630,36 @@ const Wardrobe=(()=>{
 
 // Lift and release keep the existing 158 ms interval before line starts paying out.
 // All offsets are in the local plane of the angler. Camera projection happens last.
-const taps=[142,676]
-function biteMotion(age){
- function tug(start,attack,returnMs,amount){
-  const a=age-start
-  return amount*(smooth(a/attack)-smooth((a-attack)/returnMs))
- }
- const one=tug(taps[0]-54,108,220,10), two=tug(taps[1]-64,130,271,22)
- const rebound=tug(398,65,111,2.6)+tug(1031,75,126,3)
- return {dip:one+two-rebound,roll:.011*(one-two),pull:one/24+two/28}
+// Match the same fish the gameplay selected, including the first frame of
+// the fight. No new draw from the encounter or battle random streams.
+function biteProfile(){
+ return Bites[g.target?.fishDef.id]||Bites.aji
 }
-// All visible signs share the game's hit clock. The red stem clears the
-// surface even in the tallest view. The tip stays loaded until the player lifts.
-function takeMotion(age,still){
- const fall=smooth(age/132),set=smooth(age/116)
- const wobble=still?0:Math.exp(-age/320)*sin((age-82)*.032)
- const pull=set*(.91+.21*wobble)
- const drift=still?0:8*smooth(age/150)+23*smooth(age/960)
- return {dip:64*fall,roll:.31*set,dx:drift,dy:-drift*.20,pull,taut:smooth(age/98)}
+function biteMotion(age,profile=biteProfile()){
+ let dip=0,roll=0,pull=0,dx=0
+ for(const tap of profile.taps){
+  const release=tap.peak+tap.hold
+  const weight=smooth((age-tap.start)/(tap.peak-tap.start))-smooth((age-release)/(tap.end-release))
+  // Upward recovery is never a fourth downward peck.
+  const recovery=(age-tap.end)/(tap.hold?153:92)
+  const rebound=recovery>0&&recovery<1?sin(pi*recovery)**2:0
+  dip+=tap.depth*weight-(tap.hold?3:1.6)*rebound
+  roll+=tap.lean*weight
+  pull+=tap.depth*weight/32
+  dx+=tap.side*weight
+ }
+ return {dip,roll,pull,dx}
+}
+// Aji runs across the water, tai bears down in one spot. For both, the
+// red stem disappears within 132 ms and stays submerged up to the timeout.
+function takeMotion(age,still,profile=biteProfile()){
+ const deep=profile===Bites.tai
+ const fall=smooth(age/(deep?132:114)),set=smooth(age/(deep?116:95))
+ const wobble=still?0:Math.exp(-age/(deep?300:425))*sin((age-80)*(deep?.026:.038))
+ const pull=set*(deep?1.04+.16*wobble:.80+.19*wobble)
+ const dx=still?0:deep?3*set:17*smooth(age/137)+36*smooth(age/592)+9*smooth((age-660)/470)
+ const dy=still?0:deep?6*set:-.165*dx
+ return {dip:64*fall,roll:(deep?-.06:.46)*set,dx,dy,pull,taut:smooth(age/98),deep}
 }
 // Continue to project the bank-side tip at short range. Far offshore, as
 // the wrist leaves the frame, blend to the same rig in the left foreground.
@@ -2690,31 +2792,76 @@ function leader(po,x,y,p,t,m,mo){
  curve(po.tx,po.ty,mx,my,x,y,color,width)
 }
 function surfaceTug(x,y,age,still){
- for(let i=0;i<2;i++){
-  const u=(age-taps[i])/480
+ const profile=biteProfile(),heavy=profile===Bites.tai
+ for(const tap of profile.taps){
+  const u=(age-tap.ms)/(heavy?826:318)
   if(u<0||u>=1)continue
-  const r=8+Math.sqrt(u)*(i?55:35)
-  c.save();c.globalAlpha=(1-u)*.85
-  ellipse(x,y+1,r,r*.28,'#fffae9',2.48-u)
-  for(let s of [-1,1]){
-   const px=x+s*(8+r*.48)
-   curve(px,y-1,px+s*4,y-5-3*i,px+s*8,y-5,'#c4ffff',1.62)
-   if(!still)ellipse(px+s*7,y-2-4*u*(1-u)*(i?19:10),1.35,2,'white')
+  const r=8+(heavy?1-(1-u)**2:Math.sqrt(u))*tap.radius
+  c.save()
+  // Older water stays where it was displaced as the light rig skips.
+  if(!still)c.translate((tap.side-biteMotion(age,profile).dx)*smooth(u*3),0)
+  c.globalAlpha=(1-u)*.89
+  ellipse(x,y+1,r,r*(heavy?.32:.24),'#03425fa3',3.8-u)
+  ellipse(x,y,r,r*(heavy?.32:.24),'#fffde9',2.35-u)
+  if(heavy){
+   // A slow compression around the body of the float. The red tip remains clear.
+   const lip=13+13*sin(pi*u)
+   curve(-lip,0,-3,9,lip,0,'#d8ffff',2.9)
+   for(const s of [-1,1]){
+    curve(lip*s,0,lip*s*1.23,2,lip*s*1.61,0,'#8debf6',1.7)
+    if(!still)ellipse((lip+4)*s,5,1.6,1.2,'white')
+   }
+  }else{
+   const side=Math.sign(tap.side),px=x+side*(7+r*.34)
+   curve(px,y,px+side*5,y-6,px+side*10,y-5,'#c4ffff',1.7)
+   if(!still)ellipse(px+side*7,y-3-42*u*(1-u),1.35,2,'white')
   }
   c.restore()
  }
 }
+// Tai leaves a dark dimple with bright, broken foam around its edge.
+// The far side of each ring is thinner and the near edge catches the light.
+function deepWake(age,still,fade){
+ const breath=still?0:sin(age*.014)
+ c.save()
+ c.globalAlpha=fade
+ const pool=c.createRadialGradient(0,1,1,0,1,51)
+ pool.addColorStop(0,'#001931ed')
+ pool.addColorStop(.44,'#00395bbe')
+ pool.addColorStop(1,'#00527100')
+ c.save();c.scale(1,.38);ellipse(0,1,51,51,pool);c.restore()
+ for(let j=0;j<3;j++){
+  const u=still?.15+j*.29:(age/810+j/3)%1
+  const r=15+u*50
+  c.globalAlpha=fade*(1-u)*.85
+  for(let side of [-1,1]){
+   const shift=side*(.37+.17*breath)
+   c.beginPath();c.ellipse(0,0,r,.32*r,0,shift+(side<0?pi:0),shift+2.66+(side<0?pi:0))
+   c.lineWidth=1.3+(1-u)*1.6;c.strokeStyle=side>0?'#fff9dd':'#8feefd';c.stroke()
+  }
+ }
+ c.globalAlpha=fade
+ const r=15+breath*2
+ ellipse(0,0,r,5,'#00213bc4')
+ curve(-r-5,-1,-3,13,r+5,0,'#a5f8ff',3.2)
+ curve(-r,-2,0,6,r,0,'#ffffec',1.75)
+ for(let i=0;i<12;i++){
+  const a=i*2.4+breath*.13,d=19+(i*13)%22
+  ellipse(d*cos(a),d*.30*sin(a),i%3===0?2.4:1.15,1.05,'#e8ffffdc')
+ }
+ c.restore()
+}
 // A wake trails behind the moving point where line enters water. Unlike
-// the two short round ripples, it persists for the entire open window.
+// the brief pre-bite ripples, it persists for the entire open window.
 function takeWake(a,still,motion){
- const {dx,dy}=motion
+ const {dx,dy,deep}=motion
  const fade=smooth(a/92),k=still?.76:1
  c.save()
  c.translate(-dx,-dy)
- for(let j=0;j<3;j++){
+ for(let j=0;j<(deep?3:2);j++){
   const u=(a-j*79)/(still?520:694)
   if(u<0||u>=1)continue
-  const r=9+(j?75:95)*k*(1-(1-u)**2)
+  const r=9+(deep?(j?82:109):(j?42:58))*k*(1-(1-u)**2)
   c.globalAlpha=(1-u)*.94
   ellipse(0,0,r,r*.29,'#00395399',3.8-u)
   ellipse(0,-1,r,r*.29,'#eaffff',2.3-u)
@@ -2727,12 +2874,13 @@ function takeWake(a,still,motion){
   for(let j=0;j<16;j++){
    const u=cap((a-j%4*18)/318)
    const side=j%2?1:-1,px=side*(4+u*(13+(j*11)%38))
-   const py=-4*u*(1-u)*(10+(j*17)%23)+8*u*sin(j*5)
+   const py=-4*u*(1-u)*((deep?19:6)+(j*17)%(deep?25:15))+8*u*sin(j*5)
    c.globalAlpha=(1-u*u)*.96
    ellipse(px,py,1.2+j%3*.60,1.7+j%4*.57,'#ebffff')
   }
  }
  c.translate(dx,dy)
+ if(deep){deepWake(a,still,fade);c.restore();return}
  c.globalAlpha=fade
  ellipse(-2,2,15,5,'#00324fd9')
  ellipse(-2,1,13,3.4,'#7eeaf8',2)
@@ -2740,9 +2888,9 @@ function takeWake(a,still,motion){
  for(const side of [-1,1]){
   for(let i=0;i<3;i++){
    const u=still?i/3:(i/3+a/560)%1
-   const len=(23+56*u)*k
+   const len=(28+66*u)*k
    c.globalAlpha=fade*(1-u*u)*.98
-   const y=side*(4+11*u)
+   const y=side*(4+8*u)
    curve(6,y,-len*.27,2+y*1.4,-len,7+y*1.9,'#003f6999',4.4)
    curve(6,y-1,-len*.27,1+y*1.4,-len,6+y*1.9,i?'#a1fbff':'#fffbea',2.7-u)
    if(!still){
@@ -3123,8 +3271,9 @@ function paint(){
  const po=rodPose(m,h,motionPhase,motionAge,t,angry,mo)
  c.save();c.lineCap='round';c.lineJoin='round'
  sea(m,t,h)
+ const tug=p==='bite'?biteMotion(a):null
  const take=p==='hit'?takeMotion(a,m.still):null
- let x=m.fx+(take?take.dx:0),y=m.fy+(take?take.dy:0)
+ let x=m.fx+(take?take.dx:tug&&!m.still?tug.dx:0),y=m.fy+(take?take.dy:0)
  if(air&&a<158){x=po.floatX;y=po.floatY}
  if(mo){x=mo.x;y=mo.y}
  const focus=g.fishies.reduce((a,b)=>a.interest>=b.interest?a:b)
@@ -3138,10 +3287,12 @@ function paint(){
   let tilt=interested?Math.atan2(y-fy,Math.abs(x-fx))*dir*.7:.18*sin(t+i)
   let w=(large?88:70)*cap(.86*m.z,.52,1.2)
   if(p==='bite'||p==='hit'){
-   const u=p==='hit'?1:smooth(a/312),peck=p==='hit'?1:biteMotion(a).pull
+   const u=take?1:smooth(a/(large?362:153)),peck=take?take.taut:tug.pull
    fx=mix(fx,x-dir*(37-peck*8),u);fy=mix(fy,y+12-peck*6,u)
    tilt=mix(tilt,-.21*dir,u)
-   if(take){fy+=take.pull*10;tilt+=.38*dir*take.pull}
+   if(take){
+    fy+=take.pull*(large?15:5);tilt+=(large?.58:.16)*dir*take.pull
+   }
   }
   c.save()
   fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt)
@@ -3163,7 +3314,7 @@ function paint(){
   floatBody(po.floatX,po.floatY,t,m,0,true,false,po)
  }
  else if(!res){
-  const dip=air?0:take?take.dip:p==='bite'?biteMotion(a).dip:
+  const dip=air?0:take?take.dip:tug?tug.dip:
       ret?1.5*sin(t*3)+13*Math.exp(-a/205)*sin(a*.023):0
   const opponent=fight?battling(x,y,t,a,h,angry,f.fishDef,mo):null
   // As the fish breaks the surface, move the line from its last contact
@@ -3176,7 +3327,10 @@ function paint(){
   leader(po,attachX,attachY,p,t,m,mo)
   if(fight){
    opponent.draw()
-   if(a<380)spray(x,y,a/380,m.still?39:74)
+   if(a<380){
+    const entry=takeMotion(g.strikeAge,m.still)
+    spray(m.fx+entry.dx,m.fy+entry.dy,a/380,m.still?39:74)
+   }
   }
   else{
    if(air&&a>=158){
@@ -3821,8 +3975,90 @@ function pursuitWake(x,y,w,dir,tilt,t,intensity){
  c.restore()
 }
 
+// Run a separate round on the ordinary fishing canvas. Never reload the
+// journal here: loading would also reset its concurrent-write guard.
+class PracticeRound extends GameScene {
+ constructor(port,choice){
+  super({book:{...port.book,recent:port.book.recent.slice()},kit:{...port.kit,levels:[...port.kit.levels]},status:port.saveStatus})
+  this.practice=choice
+  this.early=false
+  this.done=false
+  const id=choice==='mix'?(Math.random()<.5?'aji':'tai'):choice
+  const fish=this.fishies.find(f=>f.fishDef.id===id)
+  // Both fish use the same patch of water and approach, hiding distance clues.
+  this.castDist=38;this.angle=0
+  this.x=this.drawX=0;this.y=this.drawY=-this.castDist*UNIT
+  fish.x=-1.4*UNIT;fish.y=this.y+.32*UNIT;fish.interest=92
+  this._enterRetrieve()
+  this.retrieveState.decisionCount=2
+  this._beginRetrieveBite(fish)
+  // Vary only the quiet lead-in for blind practice. Keep fishing rules intact.
+  this.age=choice==='mix'?-(550+Math.round(Math.random()*1000)):-680
+ }
+ step(ms){
+  if(this.done)return
+  if(this.phase==='fight'){
+   // Show the actual hook and lift. Do not enter a scored fight.
+   this.time.now+=ms;this.age+=ms
+   if(this.age>=560)this.done=true
+  }else super.step(ms)
+ }
+ finish(){
+  this.fromPhase=this.phase;this.endAge=this.age
+  this.phase='result';this.age=0;this.done=true
+ }
+}
+function showDrill(show){
+ const active=!!g.practice,done=active&&g.done
+ $('app').classList.toggle('practicing',active)
+ $('drillExit').hidden=!active
+ $('drillChoices').hidden=active||g.phase!=='cast'
+ $('drillResult').hidden=!done
+ if(!active)return
+ $('menuToggle').hidden=true
+ if(!done){
+  if(g.phase==='fight')act.hidden=true
+  else if(g.phase==='bite')act.disabled=false
+  return
+ }
+ act.hidden=true
+ const fish=g.target.fishDef,ok=g.phase==='fight',aji=fish.id==='aji'
+ $('drillAjiArt').hidden=!aji;$('drillTaiArt').hidden=aji
+ show($('drillTitle'),fish.name+'　'+(ok?'合わせ成功':g.early?'少し早め':'合わせが遅め'))
+ show($('drillAdvice'),ok
+   ?(g.early?'赤い先が残るうちは、もう少し待とう。':aji?'3回つついた後、V字の引き波。':'ひと押しの後、深く潜る。')
+   :g.early?'小さな引きは見送り、赤い先が消えたらタップ。':'赤い先が消えたら、水面をタップ。')
+ show($('drillRetry'),g.practice==='mix'?'次の魚へ':'もう一度')
+}
+function wirePractice(closeMenu){
+ function start(choice){
+  if(!ready||scout.open||ptr!==null)return
+  if(g===voyage&&(!rightMenu.open||g.phase!=='cast'||g.held))return
+  if(g!==voyage&&!g.done)return
+  audioStart()
+  closeMenu()
+  $('drillChoices').open=false
+  g=new PracticeRound(voyage,choice)
+  prev='';last=performance.now();render()
+  fit();render()
+ }
+ function leave(){
+  if(!g.practice)return
+  end(null,'cancel')
+  g=voyage;prev='';last=performance.now();render()
+  fit();render()
+ }
+ const rightMenu=$('quickMenu')
+ $('drillAji').onclick=()=>start('aji')
+ $('drillTai').onclick=()=>start('tai')
+ $('drillMix').onclick=()=>start('mix')
+ $('drillRetry').onclick=()=>{if(g.practice&&g.done)start(g.practice)}
+ $('drillExit').onclick=$('drillBack').onclick=leave
+ window.addEventListener?.('keydown',e=>{if(g.practice&&e.key==='Escape'){e.preventDefault();leave()}})
+}
+
 // Only the explicit detail switch affects the fishing HUD. It never enters the journal.
-function detailed(){return !!$('detailToggle').checked}
+function detailed(){return !g.practice&&!!$('detailToggle').checked}
 function overlayOpen(){
  return dialog.open||$('quickMenu').open||$('gearDialog').open||$('logbook').open
 }
@@ -3852,7 +4088,7 @@ function wireMenu(){
   trigger.setAttribute('aria-expanded','false')
  }
  trigger.onclick=()=>{
-  if(!ready||scout.open||ptr!==null||g.held||overlayOpen())return
+  if(!ready||g.practice||scout.open||ptr!==null||g.held||overlayOpen())return
   render()
   const status=Growth.stats(g.score,g.kit,60)
   $('menuLevel').textContent=(status.trial?'体験 ':'')+'Lv.'+status.level
@@ -3884,12 +4120,14 @@ function wireMenu(){
   const button=$(id),action=button.onclick
   button.onclick=()=>{close();action();if(id==='again')render()}
  }
+ wirePractice(close)
  $('guideClose').onclick=()=>dialog.close()
  $('survey').title='沖を見る'
 }
 
-const $=id=>document.getElementById(id),g=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=$('guide')
+const $=id=>document.getElementById(id),voyage=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=$('guide')
 const act=$('act'),mode=$('mode')
+let g=voyage
 let viewHeight=810,H=660,ptr=null,from=0,fromX=0,swiped=false,kind='',last=performance.now(),audio,prev='',ready=false
 const art={}
 const tank=document.createElement('canvas');tank.width=480;tank.height=360
@@ -3926,6 +4164,11 @@ function end(e,cause){
 }
 act.onpointerdown=e=>{
  if(scout.open||ptr!==null||e.button!==0||overlayOpen()||!ready)return
+ if(g.practice){
+  if(!g.done&&g.phase==='bite')g.early=true
+  if(!g.done&&g.phase==='hit')g.hook()
+  return
+ }
  e.preventDefault();ptr=e.pointerId;kind=g.phase;from=e.clientY;fromX=e.clientX;swiped=false;act.setPointerCapture(ptr);act.classList.add('pressed')
  audioStart()
  if(kind==='cast')g.charge()
@@ -3956,14 +4199,18 @@ $('again').onclick=()=>{if(g.phase==='retrieve'){end(null,'cancel');g.finish(fal
 mode.onclick=()=>{if(g.phase==='cast'&&!g.held)g.mode=g.mode==='A'?'B':'A'}
 $('help').onclick=()=>{end(null,'cancel');$('close').textContent='釣りに戻る';dialog.showModal();dialog.querySelector('.guideBody').scrollTop=0}
 $('close').onclick=()=>dialog.close()
-canvas.onpointerdown=()=>{if(!overlayOpen()&&g.phase==='hit')g.hook()}
+canvas.onpointerdown=e=>{
+ if(overlayOpen()||g.done||(e&&e.button!==0))return
+ if(g.practice&&g.phase==='bite')g.early=true
+ if(g.phase==='hit')g.hook()
+}
 let lastClick=-1,wasRaging=false,lastTug=0,rageCycle=-1,turnSlot=-1
 function soundEvents(p,age,angry){
  if(prev!==p){
   if(p==='flight'){lastClick=-1;sfx('cast')}
   if(p==='retrieve'){turnSlot=-1;sfx('splash')}
   if(p==='bite')lastTug=0
-  if(p==='hit')sfx('hit')
+  if(p==='hit')sfx('hit',biteProfile().hitSlot)
   if(p==='fight')sfx('hook')
   if(p==='result')sfx(g.win?'win':'lose')
   prev=p
@@ -3976,7 +4223,10 @@ function soundEvents(p,age,angry){
   const turn=Math.floor((g.time.now-g.retrieveState.lastMoveDecisionAt)/230)
   if(turnSlot!==turn){turnSlot=turn;sfx('reel',turn)}
  }else turnSlot=-1
- if(p==='bite')while(lastTug<taps.length&&age>=taps[lastTug])sfx('nibble',lastTug++*3)
+ if(p==='bite'){
+  const {taps}=biteProfile()
+  while(lastTug<taps.length&&age>=taps[lastTug].ms)sfx('nibble',taps[lastTug++].slot)
+ }
  if(angry){
   const slot=Math.floor((g.time.now-g.b.nextRageAt)/732)
   if(!wasRaging||slot!==rageCycle){rageCycle=slot;sfx('rage',slot)}
@@ -4024,7 +4274,7 @@ function render(){
   }
   btn='巻く';verb='長押し'
  }else if(bite){
-  tag=zone(m.dist);step=m.dist.toFixed(1)+' m';title='コツ、コツ…';sub='赤い先が消えたら水面をタップ';btn='合わせる'
+  tag=zone(m.dist);step=m.dist.toFixed(1)+' m';title='ウキに注目';sub='赤い先が消えたら水面をタップ';btn='合わせる'
  }else if(hit){
   tag='本アタリ';title='竿を上げよう';sub='糸が張っている間に水面をタップ'
   btn='合わせる';verb='タップ';value=100-age*f.fishDef.stamina/12
@@ -4075,6 +4325,7 @@ function render(){
  app.classList.toggle('reading',bite||hit)
  $('patience').hidden=!bite||!detailed()
  act.hidden=air||bite&&detailed();act.disabled=air||bite||ret&&age<240||res&&age<950
+ showDrill(show)
  return paint()
 }
 function frame(t){let dt=Math.min(100,t-last);last=t;if(!overlayOpen()&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}

@@ -21,7 +21,7 @@
               Math.min(a.bottom,b.bottom)-Math.max(a.y,b.y)<1,'control overlap '+i)
       }
     }
-    for(const el of list('.vals,.settings,.headline,.compare,.setting,.gallery,.chapter,.spread,.indexLinks,.directions,table')){
+    for(const el of list('.vals,.settings,.headline,.compare,.setting,.gallery,.chapter,.spread,.indexLinks,.directions,.listen,.listen button,.fishChoice,table')){
       check(el.scrollWidth<=el.clientWidth+1,'overflow '+el.className)
     }
   }
@@ -122,21 +122,55 @@
   await Promise.all(shots.map(decode))
   await Promise.all(list('#listen img').map(decode))
   check(list('#listen img').length===2&&q('#takeImage').src===shots[5].src,'take samples')
-  const played=[]
+  const played=[],photos={},clips=[]
+  let unlock,locked=true
   window.AudioContext=class {
-    get state(){return 'running'}
+    get state(){return locked?'suspended':'running'}
+    resume(){return new Promise(ok=>{unlock=()=>{locked=false;ok()}})}
     createBuffer(ch,n,hz){
       const data=new Float32Array(n)
       return {data,hz,getChannelData:()=>data}
     }
-    createBufferSource(){return {connect(){},stop(){},start(){played.push(this.buffer)}}}
+    createBufferSource(){return {connect(){},stop(){this.stopped=true},start(){played.push(this.buffer);clips.push(this)}}}
   }
-  tap('#listenNibble');tap('#listenHit')
-  check(played.length===2&&played[0].hz===48000&&played[1].hz===48000,'guide playback')
-  for(const [buf,name,slot,offset] of [[0,'nibble',0,0],[0,'nibble',3,25632],[1,'hit',0,0]]){
-    check(sounds.render(name,slot).every((v,i)=>played[buf].data[offset+i]===v),'guide sound mismatch')
+  const sample=async(id,label)=>{
+    const images=list('#listen img')
+    await Promise.all(images.map(decode))
+    check(images.every(img=>img.alt.startsWith(label)),'descriptions for '+id)
+    check(pressed('[data-bite="'+id+'"]')&&list('[data-bite][aria-pressed=true]').length===1,'fish choice '+id)
+    check(read('nibbleLabel').includes(id==='aji'?'3回':'1回')&&read('takeLabel').includes(id==='aji'?'横':'深'),'fish cue '+id)
+    checkLayout()
+    return images.map(img=>img.src)
   }
-  checkLayout()
+  photos.tai=await sample('tai','マダイ')
+  // Changing fish while audio is unlocking must not play the previous call.
+  tap('#listenNibble');tap('[data-bite="aji"]');unlock();await Promise.resolve()
+  check(played.length===0,'previous fish played after unlock')
+  photos.aji=await sample('aji','アジ')
+  check(new Set([...photos.tai,...photos.aji]).size===4,'fish photos did not change')
+  for(const [id,label] of [['aji','アジ'],['tai','マダイ']]){
+    if(id==='tai')tap('[data-bite="tai"]')
+    check((await sample(id,label)).every((src,i)=>src===photos[id][i]),'photo restore '+id)
+    const before=played.length
+    tap('#listenNibble');tap('#listenHit')
+    check(played.length===before+2&&clips[before].stopped,'exclusive playback '+id)
+    const taps=Bites[id].taps
+    check(taps.length===(id==='aji'?3:1),'tap count '+id)
+    // Compare the complete buffers, including silence between taps.
+    for(const [i,name,events] of [[0,'nibble',taps],[1,'hit',[{ms:0,slot:Bites[id].hitSlot}]]]){
+      const buf=played[before+i]
+      check(buf.hz===48000,'sample rate')
+      const expected=new Float32Array(buf.data.length)
+      let end=0
+      for(const {ms,slot} of events){
+        const off=Math.round((ms-events[0].ms)*buf.hz/1000)
+        const data=sounds.render(name,slot)
+        expected.set(data,off);end=off+data.length
+      }
+      check(end===expected.length&&expected.every((v,j)=>buf.data[j]===v),id+' '+name+' sample mismatch')
+    }
+  }
+  check(clips[1].stopped,'sound left playing across fish change')
   for(const name of ['retrieve','success','journal']){
     tap('[data-focus="'+name+'"]')
     check(pressed('[data-focus="'+name+'"]')&&list('.focusTabs button[aria-pressed=true]').length===1,'topic selection '+name)
@@ -163,5 +197,5 @@
   tap('#close')
   check(!q('#viewer').open,'dialog did not close')
   window.scrollTo(0,0)
-  console.error('BOOK-OK',innerWidth,innerHeight,'layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 steps, matched audio, viewer')
+  console.error('BOOK-OK',innerWidth,innerHeight,'layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 steps, 2 fish, 4 photos, matched audio, viewer')
 })().catch(e=>console.error('BOOK-FAIL',innerWidth,innerHeight,e.message))

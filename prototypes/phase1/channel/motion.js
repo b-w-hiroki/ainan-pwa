@@ -1,23 +1,35 @@
 // Lift and release keep the existing 158 ms interval before line starts paying out.
 // All offsets are in the local plane of the angler. Camera projection happens last.
-const taps=[142,676]
-function biteMotion(age){
- function tug(start,attack,returnMs,amount){
-  const a=age-start
-  return amount*(smooth(a/attack)-smooth((a-attack)/returnMs))
- }
- const one=tug(taps[0]-54,108,220,10), two=tug(taps[1]-64,130,271,22)
- const rebound=tug(398,65,111,2.6)+tug(1031,75,126,3)
- return {dip:one+two-rebound,roll:.011*(one-two),pull:one/24+two/28}
+// Match the same fish the gameplay selected, including the first frame of
+// the fight. No new draw from the encounter or battle random streams.
+function biteProfile(){
+ return Bites[g.target?.fishDef.id]||Bites.aji
 }
-// All visible signs share the game's hit clock. The red stem clears the
-// surface even in the tallest view. The tip stays loaded until the player lifts.
-function takeMotion(age,still){
- const fall=smooth(age/132),set=smooth(age/116)
- const wobble=still?0:Math.exp(-age/320)*sin((age-82)*.032)
- const pull=set*(.91+.21*wobble)
- const drift=still?0:8*smooth(age/150)+23*smooth(age/960)
- return {dip:64*fall,roll:.31*set,dx:drift,dy:-drift*.20,pull,taut:smooth(age/98)}
+function biteMotion(age,profile=biteProfile()){
+ let dip=0,roll=0,pull=0,dx=0
+ for(const tap of profile.taps){
+  const release=tap.peak+tap.hold
+  const weight=smooth((age-tap.start)/(tap.peak-tap.start))-smooth((age-release)/(tap.end-release))
+  // Upward recovery is never a fourth downward peck.
+  const recovery=(age-tap.end)/(tap.hold?153:92)
+  const rebound=recovery>0&&recovery<1?sin(pi*recovery)**2:0
+  dip+=tap.depth*weight-(tap.hold?3:1.6)*rebound
+  roll+=tap.lean*weight
+  pull+=tap.depth*weight/32
+  dx+=tap.side*weight
+ }
+ return {dip,roll,pull,dx}
+}
+// Aji runs across the water, tai bears down in one spot. For both, the
+// red stem disappears within 132 ms and stays submerged up to the timeout.
+function takeMotion(age,still,profile=biteProfile()){
+ const deep=profile===Bites.tai
+ const fall=smooth(age/(deep?132:114)),set=smooth(age/(deep?116:95))
+ const wobble=still?0:Math.exp(-age/(deep?300:425))*sin((age-80)*(deep?.026:.038))
+ const pull=set*(deep?1.04+.16*wobble:.80+.19*wobble)
+ const dx=still?0:deep?3*set:17*smooth(age/137)+36*smooth(age/592)+9*smooth((age-660)/470)
+ const dy=still?0:deep?6*set:-.165*dx
+ return {dip:64*fall,roll:(deep?-.06:.46)*set,dx,dy,pull,taut:smooth(age/98),deep}
 }
 // Continue to project the bank-side tip at short range. Far offshore, as
 // the wrist leaves the frame, blend to the same rig in the left foreground.
@@ -150,31 +162,76 @@ function leader(po,x,y,p,t,m,mo){
  curve(po.tx,po.ty,mx,my,x,y,color,width)
 }
 function surfaceTug(x,y,age,still){
- for(let i=0;i<2;i++){
-  const u=(age-taps[i])/480
+ const profile=biteProfile(),heavy=profile===Bites.tai
+ for(const tap of profile.taps){
+  const u=(age-tap.ms)/(heavy?826:318)
   if(u<0||u>=1)continue
-  const r=8+Math.sqrt(u)*(i?55:35)
-  c.save();c.globalAlpha=(1-u)*.85
-  ellipse(x,y+1,r,r*.28,'#fffae9',2.48-u)
-  for(let s of [-1,1]){
-   const px=x+s*(8+r*.48)
-   curve(px,y-1,px+s*4,y-5-3*i,px+s*8,y-5,'#c4ffff',1.62)
-   if(!still)ellipse(px+s*7,y-2-4*u*(1-u)*(i?19:10),1.35,2,'white')
+  const r=8+(heavy?1-(1-u)**2:Math.sqrt(u))*tap.radius
+  c.save()
+  // Older water stays where it was displaced as the light rig skips.
+  if(!still)c.translate((tap.side-biteMotion(age,profile).dx)*smooth(u*3),0)
+  c.globalAlpha=(1-u)*.89
+  ellipse(x,y+1,r,r*(heavy?.32:.24),'#03425fa3',3.8-u)
+  ellipse(x,y,r,r*(heavy?.32:.24),'#fffde9',2.35-u)
+  if(heavy){
+   // A slow compression around the body of the float. The red tip remains clear.
+   const lip=13+13*sin(pi*u)
+   curve(-lip,0,-3,9,lip,0,'#d8ffff',2.9)
+   for(const s of [-1,1]){
+    curve(lip*s,0,lip*s*1.23,2,lip*s*1.61,0,'#8debf6',1.7)
+    if(!still)ellipse((lip+4)*s,5,1.6,1.2,'white')
+   }
+  }else{
+   const side=Math.sign(tap.side),px=x+side*(7+r*.34)
+   curve(px,y,px+side*5,y-6,px+side*10,y-5,'#c4ffff',1.7)
+   if(!still)ellipse(px+side*7,y-3-42*u*(1-u),1.35,2,'white')
   }
   c.restore()
  }
 }
+// Tai leaves a dark dimple with bright, broken foam around its edge.
+// The far side of each ring is thinner and the near edge catches the light.
+function deepWake(age,still,fade){
+ const breath=still?0:sin(age*.014)
+ c.save()
+ c.globalAlpha=fade
+ const pool=c.createRadialGradient(0,1,1,0,1,51)
+ pool.addColorStop(0,'#001931ed')
+ pool.addColorStop(.44,'#00395bbe')
+ pool.addColorStop(1,'#00527100')
+ c.save();c.scale(1,.38);ellipse(0,1,51,51,pool);c.restore()
+ for(let j=0;j<3;j++){
+  const u=still?.15+j*.29:(age/810+j/3)%1
+  const r=15+u*50
+  c.globalAlpha=fade*(1-u)*.85
+  for(let side of [-1,1]){
+   const shift=side*(.37+.17*breath)
+   c.beginPath();c.ellipse(0,0,r,.32*r,0,shift+(side<0?pi:0),shift+2.66+(side<0?pi:0))
+   c.lineWidth=1.3+(1-u)*1.6;c.strokeStyle=side>0?'#fff9dd':'#8feefd';c.stroke()
+  }
+ }
+ c.globalAlpha=fade
+ const r=15+breath*2
+ ellipse(0,0,r,5,'#00213bc4')
+ curve(-r-5,-1,-3,13,r+5,0,'#a5f8ff',3.2)
+ curve(-r,-2,0,6,r,0,'#ffffec',1.75)
+ for(let i=0;i<12;i++){
+  const a=i*2.4+breath*.13,d=19+(i*13)%22
+  ellipse(d*cos(a),d*.30*sin(a),i%3===0?2.4:1.15,1.05,'#e8ffffdc')
+ }
+ c.restore()
+}
 // A wake trails behind the moving point where line enters water. Unlike
-// the two short round ripples, it persists for the entire open window.
+// the brief pre-bite ripples, it persists for the entire open window.
 function takeWake(a,still,motion){
- const {dx,dy}=motion
+ const {dx,dy,deep}=motion
  const fade=smooth(a/92),k=still?.76:1
  c.save()
  c.translate(-dx,-dy)
- for(let j=0;j<3;j++){
+ for(let j=0;j<(deep?3:2);j++){
   const u=(a-j*79)/(still?520:694)
   if(u<0||u>=1)continue
-  const r=9+(j?75:95)*k*(1-(1-u)**2)
+  const r=9+(deep?(j?82:109):(j?42:58))*k*(1-(1-u)**2)
   c.globalAlpha=(1-u)*.94
   ellipse(0,0,r,r*.29,'#00395399',3.8-u)
   ellipse(0,-1,r,r*.29,'#eaffff',2.3-u)
@@ -187,12 +244,13 @@ function takeWake(a,still,motion){
   for(let j=0;j<16;j++){
    const u=cap((a-j%4*18)/318)
    const side=j%2?1:-1,px=side*(4+u*(13+(j*11)%38))
-   const py=-4*u*(1-u)*(10+(j*17)%23)+8*u*sin(j*5)
+   const py=-4*u*(1-u)*((deep?19:6)+(j*17)%(deep?25:15))+8*u*sin(j*5)
    c.globalAlpha=(1-u*u)*.96
    ellipse(px,py,1.2+j%3*.60,1.7+j%4*.57,'#ebffff')
   }
  }
  c.translate(dx,dy)
+ if(deep){deepWake(a,still,fade);c.restore();return}
  c.globalAlpha=fade
  ellipse(-2,2,15,5,'#00324fd9')
  ellipse(-2,1,13,3.4,'#7eeaf8',2)
@@ -200,9 +258,9 @@ function takeWake(a,still,motion){
  for(const side of [-1,1]){
   for(let i=0;i<3;i++){
    const u=still?i/3:(i/3+a/560)%1
-   const len=(23+56*u)*k
+   const len=(28+66*u)*k
    c.globalAlpha=fade*(1-u*u)*.98
-   const y=side*(4+11*u)
+   const y=side*(4+8*u)
    curve(6,y,-len*.27,2+y*1.4,-len,7+y*1.9,'#003f6999',4.4)
    curve(6,y-1,-len*.27,1+y*1.4,-len,6+y*1.9,i?'#a1fbff':'#fffbea',2.7-u)
    if(!still){

@@ -1,4 +1,4 @@
-"""Build the self-contained channel guide from the game and nine screenshots.
+"""Build the self-contained channel guide and species-specific bite comparisons.
 
 python build-guide.py
 Pass --preview to use clearly marked placeholders while waiting for captures.
@@ -24,7 +24,7 @@ SHOTS = [
     ('watch', '沖に狙いを定める', '「手前」「沖へ」で波紋を選び、「ここを狙う」で港に戻る。', '右上の調整ボタンで距離、ブレ、装備を確認。'),
     ('cast', '中央で指を離す', '「投げる」を長押し。左右に指を動かし、目安が中央に来たら離す。', '狙いを外すには港で「解除」。'),
     ('retrieve', '巻いてから止める', '「巻く」を半秒ほど押して離す。魚が寄ったら、そのまま待つ。', '縦線2本は「待つ」、回転矢印は「ちょい巻き」。'),
-    ('bite', '赤い先が消えたら', '小さな引きは2回見送る。竿がしなり、白い引き波が残ったら水面か右下の竿をタップ。', '短い音が2回、続いて深い水音と糸鳴り。'),
+    ('bite', '赤い先が消えたら', 'ウキの赤い先が見える間は待つ。先まで沈んで糸が張ったら、水面か右下の竿をタップ。', 'アジは横へ走り、マダイは深く引き込む。'),
     ('fight', '暴れたら手を止める', '「巻く」をタップし、STOPで手を離す。静まったらすぐに一巻き。', '青は巻き取り、赤は魚の逃走。'),
     ('success', '結果を確かめる', '釣果を確認する。記念写真の衣装と背景は固定。', '「もう一投」で同じ狙いを引き継げる。'),
     ('journal', '手帖をひらく', '港か結果画面のメニューで「手帖」を開き、投げ直したい一投を選ぶ。', '「この狙いで港へ」で同じ地点を狙える。')
@@ -75,12 +75,22 @@ def figures(folder, preview, standalone):
   </figure>''')
         markup.append('\n </div>')
         if anchor == 'read' and not preview:
+            # Reuse the sixth step for the sea bream's full take.
             first = photo(folder/'nibble.jpg', standalone)
+            aji_first = photo(folder/'aji-nibble.jpg', standalone)
+            aji_take = photo(folder/'aji-bite.jpg', standalone)
             markup.append(f'''
- <div class="listen" id="listen">
-  <div><h3>音を聞き分ける</h3><p id="listenHelp" role="status">写真を押すと、ゲームと同じ音が鳴ります。</p></div>
-  <button id="listenNibble" type="button"><img alt="赤い先が残る" src="{first}"><span>▶　前アタリ</span>まだ待つ</button>
-  <button id="listenHit" type="button"><img id="takeImage" alt="竿がしなり白い波が広がる"><span>▶　本アタリ</span>水面をタップ</button>
+ <div class="listen" id="listen" aria-labelledby="listenTitle">
+  <div>
+   <h3 id="listenTitle">アタリを聞き比べる</h3>
+   <div class="fishChoice" role="group" aria-label="魚を選ぶ">
+    <button type="button" data-bite="aji" aria-pressed="false"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-aji" width="160" height="90"/></svg>アジ</button>
+    <button type="button" data-bite="tai" aria-pressed="true"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-tai" width="160" height="90"/></svg>マダイ</button>
+   </div>
+   <p id="listenHelp" role="status">写真を押すとゲームと同じ音が鳴ります。</p>
+  </div>
+  <button id="listenNibble" type="button"><img id="nibbleImage" alt="" src="{first}" data-aji="{aji_first}"><span>▶　前アタリ</span><b id="nibbleLabel"></b></button>
+  <button id="listenHit" type="button"><img id="takeImage" alt="" data-aji="{aji_take}"><span>▶　本アタリ</span><b id="takeLabel"></b></button>
  </div>''')
         chapters.append(''.join(markup) + '\n</article>')
     return ''.join(chapters)
@@ -92,6 +102,8 @@ def build(folder, preview=False, standalone=True):
     return (HTML
             .replace('@LOGO@', logo)
             .replace('@BADGES@', (BASE/'badges.html').read_text(encoding='utf-8'))
+            .replace('@FISH@', (BASE/'specimens.html').read_text(encoding='utf-8'))
+            .replace('@BITES@', (BASE/'bites.js').read_text(encoding='utf-8'))
             .replace('@SOUND@', (BASE/'sound5.js').read_text(encoding='utf-8'))
             .replace('@GROWTH@', (BASE/'growth.js').read_text(encoding='utf-8'))
             .replace('@AIM@', (BASE/'aim.js').read_text(encoding='utf-8'))
@@ -478,16 +490,22 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  .rules{grid-template-columns:1fr 1fr}
 }
 .listen{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:16px;margin-top:26px;padding:22px;background:#05314a;border-radius:18px;color:white;align-items:center}
-.listen p{font-size:14px;margin-top:9px;color:#cff4f3}
+.listen p{font-size:14px;margin-top:9px;color:#cff4f3;min-height:3.3em}
 .listen button{background:#fffdf6;border-radius:12px;overflow:hidden;color:var(--ink);font-size:14px;padding-bottom:10px}
 .listen button:active{opacity:.8}
 .listen img{display:block;width:100%;height:130px;object-fit:cover;object-position:center 39%;margin-bottom:10px}
 .listen span{display:block;font-size:15px;color:var(--sea);margin-bottom:4px}
 .listen button:focus-visible{outline:3px solid #ffdc7b}
+.fishChoice{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;margin-top:15px;background:#001f33;border:1px solid #5d8391;border-radius:13px}
+.fishChoice button{display:flex;justify-content:center;align-items:center;background:transparent;color:white;padding:0;border-radius:9px}
+.fishChoice button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
+.fishChoice svg{width:42px;height:28px;margin-right:5px}
+.listen button.playing{box-shadow:0 0 0 3px var(--gold)}
 #read{row-gap:0}
 @media(max-width:760px){
  .listen{grid-template-columns:1fr 1fr;gap:12px;padding:16px}
  .listen>div{grid-column:1/-1}
+ .listen p{min-height:0;font-size:13px}
  .listen img{height:clamp(80px,24vw,135px)}
  .listen span{font-size:14px}
  .listen button{font-size:13px}
@@ -496,6 +514,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
 </head>
 <body id="top">
 @BADGES@
+@FISH@
 <header>
  <div class="wrap">
   <nav aria-label="目次">
@@ -504,7 +523,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
   </nav>
   <div class="spread">
    <div class="cover">
-    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 10</span>
+    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 12</span>
     <h1>潮目の手帖</h1>
     <p>釣果を重ねると、釣り師の装いも港の景色も変わっていく。</p>
    </div>
@@ -702,7 +721,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 11</span><a href="#top">先頭へ ↑</a></div></footer>
+<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 12</span><a href="#top">先頭へ ↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="caption">
  <div class="dialogBar"><button id="prev" type="button" aria-label="前の画面">‹</button><div id="caption" aria-live="polite"></div><button id="forward" type="button" aria-label="次の画面">›</button><button type="button" id="close" aria-label="閉じる" autofocus>×</button></div>
  <img id="large" alt="">
@@ -710,6 +729,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
 <script>
 @GROWTH@
 @SOUND@
+@BITES@
 ;(()=>{
 'use strict'
 const {PI:pi,cos,sin}=Math,cap=(value,a=0,b=1)=>Math.min(b,Math.max(a,value))
@@ -717,27 +737,55 @@ const {PI:pi,cos,sin}=Math,cap=(value,a=0,b=1)=>Math.min(b,Math.max(a,value))
 const by=id=>document.getElementById(id), all=selector=>[...document.querySelectorAll(selector)]
 const out=(id,text)=>{by(id).textContent=text}
 const active=(node,flag)=>node.setAttribute('aria-pressed',String(flag))
-// Render directly from the in-game samples, including the 534 ms gap.
-// Replacing the source prevents overlapping cues during rapid comparison.
+// Remove only the silence before the first tap. Preserve in-game intervals
+// and cancel a pending AudioContext unlock when the comparison changes.
 if(by('listen')){
- by('takeImage').src=by('step-bite').querySelector('img').src
- let ctx,voice
+ const nibble=by('nibbleImage'),take=by('takeImage'),tip=by('listenHelp')
+ const photos={tai:[nibble.src,by('step-bite').querySelector('img').src],aji:[nibble.dataset.aji,take.dataset.aji]}
+ const cues={aji:['アジ','小さく3回つつく','横へ走る'],tai:['マダイ','ゆっくり1回沈む','深く引き込む']}
+ let ctx,voice,fish,request=0
+ const cancel=()=>{
+  request++
+  if(voice){voice.stop();voice=null}
+  for(const b of [by('listenNibble'),by('listenHit')])b.classList.remove('playing')
+ }
+ const options=all('[data-bite]')
+ const choose=id=>{
+  cancel()
+  fish=id
+  for(const b of options)active(b,b.dataset.bite===id)
+  const [label,early,full]=cues[id]
+  nibble.src=photos[id][0];take.src=photos[id][1]
+  nibble.alt=label+'のウキに赤が残る';take.alt=label+'が引き、赤い先が消える'
+  out('nibbleLabel',early);out('takeLabel',full)
+  tip.textContent='写真を押すとゲームと同じ音が鳴ります。'
+ }
+ options.forEach(b=>b.onclick=()=>choose(b.dataset.bite))
+ choose('tai')
  const listen=async early=>{
-  const tip=by('listenHelp')
+  cancel()
+  const pending=request
   try{
    if(!ctx)ctx=new AudioContext()
    if(ctx.state!=='running')await ctx.resume()
-   if(voice)voice.stop()
-   const samples=early?sounds.render('nibble',0):sounds.render('hit')
-   const second=early?sounds.render('nibble',3):null
-   const offset=Math.round(.534*sounds.rate)
-   const b=ctx.createBuffer(1,early?offset+second.length:samples.length,sounds.rate)
-   b.getChannelData(0).set(samples)
-   if(early)b.getChannelData(0).set(second,offset)
+   if(pending!==request)return
+   const profile=Bites[fish]
+   const events=early?profile.taps:[{ms:0,slot:profile.hitSlot}]
+   const clips=events.map(({ms,slot})=>({
+    offset:Math.round((ms-events[0].ms)*sounds.rate/1000),
+    samples:sounds.render(early?'nibble':'hit',slot)
+   }))
+   const n=Math.max(...clips.map(c=>c.offset+c.samples.length))
+   const b=ctx.createBuffer(1,n,sounds.rate)
+   for(const clip of clips)b.getChannelData(0).set(clip.samples,clip.offset)
+   const control=by(early?'listenNibble':'listenHit')
    voice=ctx.createBufferSource()
+   voice.onended=()=>{if(pending===request){voice=null;control.classList.remove('playing')}}
    voice.buffer=b;voice.connect(ctx.destination);voice.start()
-   tip.textContent=early?'軽い音が2回。赤い先は水面に残ります。':'深い水音の直後に糸が鳴ります。水面をタップ。'
-  }catch{tip.textContent='音が再生できません。赤い先が消えたら水面をタップ。'}
+   control.classList.add('playing')
+   const before=fish==='aji'?'小さく3回つつく間は待ちます。':'ゆっくり沈んで戻る間は待ちます。'
+   tip.textContent=early?before:'赤い先が消えたら、水面をタップ。'
+  }catch{if(pending===request)tip.textContent='音が再生できません。赤い先が消えたら水面をタップ。'}
  }
  by('listenNibble').onclick=()=>listen(true)
  by('listenHit').onclick=()=>listen(false)

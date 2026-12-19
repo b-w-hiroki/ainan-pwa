@@ -1,5 +1,5 @@
 // Only the explicit detail switch affects the fishing HUD. It never enters the journal.
-function detailed(){return !!$('detailToggle').checked}
+function detailed(){return !g.practice&&!!$('detailToggle').checked}
 function overlayOpen(){
  return dialog.open||$('quickMenu').open||$('gearDialog').open||$('logbook').open
 }
@@ -29,7 +29,7 @@ function wireMenu(){
   trigger.setAttribute('aria-expanded','false')
  }
  trigger.onclick=()=>{
-  if(!ready||scout.open||ptr!==null||g.held||overlayOpen())return
+  if(!ready||g.practice||scout.open||ptr!==null||g.held||overlayOpen())return
   render()
   const status=Growth.stats(g.score,g.kit,60)
   $('menuLevel').textContent=(status.trial?'体験 ':'')+'Lv.'+status.level
@@ -61,6 +61,7 @@ function wireMenu(){
   const button=$(id),action=button.onclick
   button.onclick=()=>{close();action();if(id==='again')render()}
  }
+ wirePractice(close)
  $('guideClose').onclick=()=>dialog.close()
  $('survey').title='沖を見る'
 }
