@@ -9,7 +9,7 @@ BASE = Path(__file__).resolve().parent
 RULES = ('fish.js', 'cast.js', 'fishInterest.js', 'battle.js',
          'installVerticalSliceAgency.js', 'variant.mjs')
 DRAW = ('camera.js', 'loading.js', 'layers.js', 'pier.js', 'growth.js', 'journal-data.js', 'aim.js',
-        'spots.js', 'bites.js', 'lure13.js', 'fight13.js', 'sound5.js', 'harbor.js', 'wardrobe.js', 'motion.js', 'fish5.js', 'draw.js', 'scout.js',
+        'spots.js', 'bites.js', 'lure13.js', 'fight13.js', 'sound5.js', 'harbor.js', 'wardrobe.js', 'motion.js', 'fish5.js', 'water16.js', 'draw.js', 'scout.js',
         'gear.js', 'channel.js', 'practice.js', 'focus.js', 'gesture.js', 'escape.js', 'return.js')
 # PNG derivatives are verified lossless. Existing WebPs are used byte for byte.
 POSES = ('CastMid', 'Windup', 'Release', 'Idle', 'FightMid', 'SadSlump')

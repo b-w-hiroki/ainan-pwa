@@ -50,10 +50,10 @@ function sea(m,t,h){
   c.fillStyle=tone;c.fillRect(0,coast,390,vh-coast)
  },()=>{
   Harbor.movement(c,scene,src,dst,t,m.still,g.spot)
-  surface(m,t,h,vh,coast,scene,q)
+  surface(m,t,h,vh,coast,scene,q,src,dst)
  })
 }
-function surface(m,t,h,vh,coast,scene,q){
+function surface(m,t,h,vh,coast,scene,q,src,dst){
  if(scene===3){
   const opacity=g.phase==='cast'?1:g.phase==='flight'?1-smooth(m.flight/.2):g.phase==='result'?1-m.fade:0
   Harbor.festival(c,390,Math.min(68,vh*.093),cap(vh/825,.64,1),t,m.still,opacity)
@@ -64,16 +64,8 @@ function surface(m,t,h,vh,coast,scene,q){
   if(x<-11||x>401||y<-10)continue
   for(let j of [-1,1])curve(x,y,x+j*2,y-4,x+j*(7+i),y-1+sin(t*3+i)*2,'#ffffffed',1.45)
  }
- // Only a few glints crest at a time. Keep the central zone quiet.
- for(let i=0;i<83;i++){
-  const fx=(i*71.47+19)%390,fy=coast+(h-coast)*(.06+((i*41.83)%79)/75)
-  const a=sin(i*5.7+t*(1.4+i%4*.27))
-  if(a<(scene>=2?.74:.54)||Math.hypot(fx-m.fx,fy-m.fy)<86)continue
-  const s=(a-.54)*1.8
-  c.globalAlpha=s*(m.still?.47:.84);line(fx-s*(i%7+1),fy,fx+s*(i%7+1),fy-.4,'#eeffff',1.25)
-  if(i%4===3&&s>.52)poly([fx-4*s,fy,fx-.7,fy-.7,fx,fy-6*s,fx+.7,fy-.8,fx+4*s,fy,fx+.7,fy+.7,fx,fy+5*s,fx-.7,fy+.7],'#ffffea')
- }
- c.globalAlpha=1
+ // The moving wave field shares the exact source crop with the bay.
+ Water16.paint(c,src,dst,t,m.still,g.spot,scene,[m.fx,m.fy])
  for(let j=0;j<8;j++){
   const d=5+10*j,side=j%2===0?-4.8:4.5
   let [x,y]=m.project(side,d)
@@ -83,18 +75,7 @@ function surface(m,t,h,vh,coast,scene,q){
    poly([-9,0,-4,-1.7,5,0,8,-2,8,2,4,0,-4,1.6],'#0238534f');c.restore()
   }
  }
- // Small foam streaks anchored in world space, distinct from the distant painted waves.
- const start=Math.floor((m.dep-28)/2)*2
- for(let j=start;j<start+56;j+=2)for(let k=-4;k<=4;k++){
-  const i=j*61+k*11
-  let [x,y]=m.project(k*4+3.2*sin(i*7.31)+.24*sin(t*.5+i),j+1.6*cos(i*4.03))
-  if(x<-20||x>410||y<coast+22||y>vh||Math.hypot(x-m.fx,y-m.fy)<66)continue
-  let v=.5+.5*sin(i*2.6+t*(1.1+Math.abs(i)%5*.4)),sz=cap(y/h+.37,.45,1.2)
-  let len=(3+12*Math.abs(i%8)/7)*v*sz
-  c.globalAlpha=v*(m.still?.19:.41)*(1-.51*m.arc)
-  curve(x-len,y,x,y-1.6,x+len,y-.7,'#dbffff',.7+v)
- }
- c.globalAlpha=1
+
 }
 function floatBody(x,y,t,m,dip,air,hit,po){
  const waiting=g.phase==="cast"||air&&g.age<158,tug=g.phase==="bite"?biteMotion(g.age):hit?takeMotion(g.age,m.still):null
