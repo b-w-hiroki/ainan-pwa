@@ -18,8 +18,9 @@ all target depths reachable [
   [ 26, 'aji' ],
   [ 40, 'tai' ],
   [ 54, 'aji' ],
-  [ 69, 'tai' ]
+  [ 69, 'tai' ],
+  [ 33, 'saba' ]
 ]
-325 casts, 500 ms reel, 10 s wait { bite: 273, noBite: 52, extraReelBites: 52, offscreenCueSamples: 330 }
+325 casts, 500 ms reel, 10 s wait { bite: 278, noBite: 47, extraReelBites: 47, offscreenCueSamples: 195 }
 pointer direction and twitch tracking passed
 example offscreen { d: 70, a: -9, elapsed: 110, cue: '右から接近 ▶' }

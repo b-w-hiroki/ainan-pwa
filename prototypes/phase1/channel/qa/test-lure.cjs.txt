@@ -1,0 +1,3 @@
+No passive or cancelled hook, single aji burst, tai waits for 600 ms of stillness
+Same world path at both stances, lead and return, 8/10/16 ms frames, 1199/1200 ms deadline
+Blind practice preserves position, three fish, ten distinct cached sounds including drag slip

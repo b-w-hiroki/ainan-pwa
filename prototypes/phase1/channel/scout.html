@@ -5,6 +5,12 @@
 <section id="surveyUI" aria-label="釣り場を観察" hidden>
  <div id="viewHead">
   <button id="leave" aria-label="変更せず港に戻る"><svg viewBox="0 0 22 22"><path d="M13 4 6 11 13 18M7 11H20"/></svg></button>
+  <button id="stance" aria-label="立ち位置を桟橋から灯台前へ切り替える">
+   <svg class="stanceIcon" id="jettyIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 10h20v3H2zM5 10V5h3v5m8 0V5h3v5m-1 3v3M6 13v3M2 19q2-3 5 0t5 0 5 0 5 0"/></svg>
+   <svg class="stanceIcon" id="beaconIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 22h14M7 22l1.5-11h7L17 22M6 11h12M9 11V6h6v5M8 6l4-4 4 4M5 6 2 4m17 2 3-2M8 16h8"/></svg>
+   <span id="stanceName">桟橋</span>
+   <svg class="swap" viewBox="0 0 20 20" aria-hidden="true"><path d="M2 7h16l-4-4M18 13H2l4 4"/></svg>
+  </button>
   <div class="viewModes">
   <button id="drone" title="ドローン" aria-label="ドローン" aria-pressed="true"><svg viewBox="0 0 28 26"><circle cx="6" cy="5" r="4"/><circle cx="22" cy="5" r="4"/><circle cx="6" cy="21" r="4"/><circle cx="22" cy="21" r="4"/><path d="M6 5 22 21M22 5 6 21"/><rect x="10" y="8" width="8" height="10" rx="2" fill="currentColor"/></svg></button>
   <button id="scope" title="望遠鏡" aria-label="望遠鏡" aria-pressed="false"><svg viewBox="0 0 28 26"><path d="m4 13 17-10 4 10-19 5zM15 15l-6 9m6-9 5 9M17 6l3 8M4 14l-2 1 1 3 2-1"/></svg></button>
@@ -23,7 +29,7 @@
   </div>
   <div id="quickWaves">
    <button id="nearWave" aria-label="手前の波紋"><svg aria-hidden="true" viewBox="0 0 22 22"><path d="M5 8 11 14 17 8"/></svg>手前</button>
-   <button id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/><circle cx="12" cy="12" r="1"/></svg>ここを狙う</button>
+   <button id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/><circle cx="12" cy="12" r="1"/></svg><span id="chooseText">ここを狙う</span></button>
    <button id="farWave" aria-label="沖の波紋">沖へ<svg aria-hidden="true" viewBox="0 0 22 22"><path d="M5 14 11 8 17 14"/></svg></button>
   </div>
   <span id="tip" aria-live="polite"></span>

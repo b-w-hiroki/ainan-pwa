@@ -12,7 +12,8 @@ function pier(m,h){
  const timber=['#e6b37a','#d99a63','#e2ac73','#eab982','#cd905d','#dfa16a','#e5b47b']
  // Shear the grain and fastenings together, leaving the nail heads in relief.
  const first=Math.max(0,Math.floor((-y0/z-24)/20))
- for(let i=first;i<33&&i*20<end+15;i++){
+ if(g.spot===1)breakwater(end,first)
+ else for(let i=first;i<33&&i*20<end+15;i++){
   const x=121+i*7,y=-11+i*20,r=(i*43+17)%71,w=x+380
   c.save();c.translate(x,y);c.transform(1,.096,0,1,0,0)
   poly([-w,0,-1,0,1,1.3,6.2,17.1,5,18.5,-w,18.5],timber[(i*3+Math.floor(i/5))%7])
@@ -49,7 +50,7 @@ function pier(m,h){
  poly([-18,-10,22,-16,63,-12,99,-6,113,2,98,9,66,13,23,10,-18,4],'#50313b7d')
  ellipse(74,3,35,6.5,'#422b32a6')
  // Short mooring post at the landward edge, with a loose turn of rope.
- if(x0+34*z>0&&x0-85*z<390&&bottom>3){
+ if(!g.spot&&x0+34*z>0&&x0-85*z<390&&bottom>3){
   ellipse(3,41,29,7,'#4b323c98')
   box(2,33,26,8,3,'#443034');ellipse(15,34,13,5,'#755344')
   box(5,9,20,26,3,'#573d39')
@@ -70,4 +71,52 @@ function pier(m,h){
   line(17,10,22,12,'#704031',1)
  }
  c.restore()
+}
+// The lighthouse wall follows the same wrist and water projection as the
+// wooden pier. Its salt-stained edges stay fixed to the world on the way out.
+function breakwater(end,first){
+ const dusk=Harbor.view(g)>=2
+ const stone=dusk?['#947379','#886d76','#926c6c','#aa7b6b']:['#a0afb6','#b4bcbd','#a4b5bb','#b5bfc2']
+ const light=dusk?'#ffc496':'#fff0d5',cold=dusk?'#453b56':'#44576a'
+ for(let i=Math.floor(first/3);i*60<end+16;i++){
+  c.save()
+  c.translate(121+21*i,-11+60*i);c.transform(1,.096,0,1,0,0)
+  poly([-570,0,-2,0,2,2,20,54,18,56,-570,56],stone[(i+2)%4])
+  poly([-570,0,-2,0,2,2,-71,3,-188,1,-460,2],light)
+  poly([-570,52,17,53,18,56,-570,56],cold+'50')
+  poly([-11,3,-3,2,13,53,4,51],cold+'55')
+  line(0,2,18,53,light,1.7)
+  const start=91+((i*113)%85)
+  for(let j=start;j<500;j+=157){
+   line(-j,1,17-j,54,cold,2.1);line(2-j,4,19-j,54,light,.9)
+  }
+  for(let j=0;j<66;j++){
+   const x=-((i*67+j*89)%312),y=(j*j*29+i*91)%49+3
+   const ink=j%3?cold+'57':light+'a3'
+   poly([x,y,x+2+(j%4),y-.5,x+j%4,y+1.1],ink)
+  }
+  // Weathered yellow safety paint, broken at each slab.
+  poly([-7,4,-2,3,5,22,0,21],dusk?'#f6ac51':'#f9c456')
+  line(-6,4,-2,4,'#fff1af',1.5)
+  if(i%2===0){
+   line(-21,36,-14,34,cold,3);line(-21,38,-14,36,light,1)
+   curve(-21,36,-27,31,-30,28,cold+'94',.9)
+  }
+  c.restore()
+ }
+ // Short cast-iron cleat with a cream rope, clear of the seated angler.
+ ellipse(21,41,27,6,'#16253e7d')
+ ellipse(24,38,22,5,'#1d354b')
+ box(12,20,23,18,4,'#30405b')
+ poly([26,22,34,22,34,36,28,38],'#5f6875')
+ for(let j=0;j<2;j++){
+  const y=29+5*j
+  curve(11,y,23,y+4,36,y-2,'#533e41',5)
+  curve(11,y,23,y+3.5,36,y-2.8,'#f8d491',3.2)
+ }
+ curve(-48,77,-2,52,21,32,'#543d42',6)
+ curve(-48,76,-2,51,21,31,'#ffdfaa',3.5)
+ box(3,16,41,8,4,'#22354e')
+ ellipse(23,16,20,4.3,'#56687a')
+ curve(7,15,27,10,42,16,light,1.7)
 }

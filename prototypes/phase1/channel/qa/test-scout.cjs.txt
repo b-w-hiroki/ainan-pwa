@@ -1,3 +1,4 @@
+Stance round trips 5330 reachable 4351 out of reach 979
 Area bounds at 8..72 m, including both bearing limits { outlines: 18720, previews: 16380, samples: 49140 }
 Matched throw sets 3024 rates [ 0.17, 0.15, 0.1, 0.04 ] RMS in polar chart metres [ 2.354, 2.0771, 1.3847, 0.5539 ]
 60 m, spread rate 0.17 diameter 10.2 m, distinct outcomes 256 of 256

@@ -16,7 +16,9 @@ CHAPTERS = [
     ('read', '魚の反応を読む', '魚が寄ったら巻くのを止め、ウキの赤い先に注目します。右下の竿のマークは、前アタリも本アタリも同じです。',
      [('魚が遠い', '巻いて移動'), ('魚が寄る', '指を離す'), ('赤が戻る', 'まだ待つ'), ('赤が消える', '水面をタップ')]),
     ('record', '釣果を残す', '狙いを決めて投げた回数と、そのうちの好投数を手帖で比べます。釣れなくても好投は記録されます。',
-     [('釣果', 'アジとマダイの数'), ('好投', '狙いから1 m以内'), ('最小ずれ', '狙いに最も近い一投'), ('履歴', '直近5投の着水')])
+     [('釣果', '3魚種の内訳'), ('好投', '狙いから1 m以内'), ('最小ずれ', '狙いに最も近い一投'), ('履歴', '直近5投の着水')]),
+    ('crossing', '灯台前からサバを狙う', '双眼鏡で「桟橋」を押すと、灯台前から見た海に切り替わります。横切る銀色の筋を探しましょう。',
+     [('立ち位置', '桟橋と灯台前'), ('目印', '銀の筋の少し先'), ('誘い', '短く引いて止める'), ('アタリ', '左右に2回')])
 ]
 SHOTS = [
     ('port', '港で準備する', '右上の三本線でメニューを開き、「装備」を選ぶ。', '操作に迷ったら「遊び方と設定」へ。'),
@@ -24,10 +26,13 @@ SHOTS = [
     ('watch', '沖に狙いを定める', '「手前」「沖へ」で波紋を選び、「ここを狙う」で港に戻る。', '右上の調整ボタンで距離、ブレ、装備を確認。'),
     ('cast', '中央で指を離す', '「投げる」を長押し。左右に指を動かし、目安が中央に来たら離す。', '狙いを外すには港で「解除」。'),
     ('retrieve', '巻いてから止める', '「巻く」を半秒ほど押して離す。魚が寄ったら、そのまま待つ。', '縦線2本は「待つ」、回転矢印は「ちょい巻き」。'),
-    ('bite', '赤い先が消えたら', 'ウキの赤い先が見える間は待つ。先まで沈んで糸が張ったら、水面か右下の竿をタップ。', 'アジは横へ走り、マダイは深く引き込む。'),
-    ('fight', '暴れたら手を止める', '「巻く」をタップし、STOPで手を離す。静まったらすぐに一巻き。', '青は巻き取り、赤は魚の逃走。'),
-    ('success', '結果を確かめる', '釣果を確認する。記念写真の衣装と背景は固定。', '「もう一投」で同じ狙いを引き継げる。'),
-    ('journal', '手帖をひらく', '港か結果画面のメニューで「手帖」を開き、投げ直したい一投を選ぶ。', '「この狙いで港へ」で同じ地点を狙える。')
+    ('bite', '赤い先が消えたら', 'ウキの赤い先が見える間は待つ。先まで沈んで糸が張ったら、水面か右下の竿をタップ。', 'アジは横へ走り、マダイは潜り、サバは急に反転する。'),
+    ('fight', '暴れたら手を止める', '竿が曲がり、STOPが出たら早めに指を離す。静まった直後は一巻きで多く寄せられる。', '青は巻き取り、赤は魚の逃走。'),
+    ('success', '結果を確かめる', '魚の名前、投げた場所と着水距離を確認。', '「もう一投」で同じ狙いを引き継げる。'),
+    ('journal', '手帖をひらく', '港か結果画面のメニューで「手帖」を開き、投げ直したい一投を選ぶ。', '記録の足場と狙いに戻って投げ直せる。'),
+    ('beacon', '灯台を目印に', '最初の60 mから灯台前に切り替え、「手前」を3回。31.8 mの銀の筋の先で「ここを狙う」。', '投げる前に、同じ魚までの距離と角度が変わる。'),
+    ('landing', '走りを受け止める', '少し巻いて止め、銀の筋を待つ。ウキの赤い先が消えたら合わせる。', '急な切り返しが収まったら巻き、最後に竿をしならせて引き上げる。'),
+    ('saba', '夕映えの記念画', 'Lv.5以上で潮風キャップを着けると、夕景の記念画に。名人体験でも試せる。', '絵は3魚種に各2枚。実際の装備や景色のすべては反映しない。')
 ]
 
 def photo(path, standalone):
@@ -78,6 +83,8 @@ def figures(folder, preview, standalone):
             # Reuse the sixth step for the sea bream's full take.
             first = photo(folder/'nibble.jpg', standalone)
             aji_first = photo(folder/'aji-nibble.jpg', standalone)
+            saba_first = photo(folder/'saba-nibble.jpg', standalone)
+            saba_take = photo(folder/'saba-bite.jpg', standalone)
             aji_take = photo(folder/'aji-bite.jpg', standalone)
             markup.append(f'''
  <div class="listen" id="listen" aria-labelledby="listenTitle">
@@ -85,12 +92,13 @@ def figures(folder, preview, standalone):
    <h3 id="listenTitle">アタリを聞き比べる</h3>
    <div class="fishChoice" role="group" aria-label="魚を選ぶ">
     <button type="button" data-bite="aji" aria-pressed="false"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-aji" width="160" height="90"/></svg>アジ</button>
+    <button type="button" data-bite="saba" aria-pressed="false"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-saba" width="160" height="90"/></svg>サバ</button>
     <button type="button" data-bite="tai" aria-pressed="true"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-tai" width="160" height="90"/></svg>マダイ</button>
    </div>
    <p id="listenHelp" role="status">写真を押すとゲームと同じ音が鳴ります。</p>
   </div>
-  <button id="listenNibble" type="button"><img id="nibbleImage" alt="" src="{first}" data-aji="{aji_first}"><span>▶　前アタリ</span><b id="nibbleLabel"></b></button>
-  <button id="listenHit" type="button"><img id="takeImage" alt="" data-aji="{aji_take}"><span>▶　本アタリ</span><b id="takeLabel"></b></button>
+  <button id="listenNibble" type="button"><img id="nibbleImage" alt="" src="{first}" data-aji="{aji_first}" data-saba="{saba_first}"><span>▶　前アタリ</span><b id="nibbleLabel"></b></button>
+  <button id="listenHit" type="button"><img id="takeImage" alt="" data-aji="{aji_take}" data-saba="{saba_take}"><span>▶　本アタリ</span><b id="takeLabel"></b></button>
  </div>''')
         chapters.append(''.join(markup) + '\n</article>')
     return ''.join(chapters)
@@ -380,7 +388,7 @@ footer a{color:var(--gold)}
 .focusText a{display:inline-block;margin-top:8px;line-height:44px;color:var(--gold);font-size:14px;font-weight:700}
 .focusText a:hover{text-decoration:underline;text-underline-offset:5px}
 #screens,.calcIntro{padding-top:45px}
-.indexLinks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:540px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);font-weight:bold;font-size:14px;color:var(--sea)}
+.indexLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);font-weight:bold;font-size:14px;color:var(--sea)}
 .indexLinks a{display:grid;place-items:center;text-align:center;min-height:46px}
 .indexLinks a+a{border-left:1px solid var(--line)}
 .indexLinks a:hover{background:#eff6ee}
@@ -496,10 +504,10 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
 .listen img{display:block;width:100%;height:130px;object-fit:cover;object-position:center 39%;margin-bottom:10px}
 .listen span{display:block;font-size:15px;color:var(--sea);margin-bottom:4px}
 .listen button:focus-visible{outline:3px solid #ffdc7b}
-.fishChoice{display:grid;grid-template-columns:1fr 1fr;gap:4px;padding:3px;margin-top:15px;background:#001f33;border:1px solid #5d8391;border-radius:13px}
-.fishChoice button{display:flex;justify-content:center;align-items:center;background:transparent;color:white;padding:0;border-radius:9px}
+.fishChoice{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;padding:3px;margin-top:15px;background:#001f33;border:1px solid #5d8391;border-radius:13px}
+.fishChoice button{display:flex;flex-direction:column;min-height:57px;justify-content:center;align-items:center;background:transparent;color:white;padding:0;border-radius:9px}
 .fishChoice button[aria-pressed=true]{background:var(--gold);color:var(--ink)}
-.fishChoice svg{width:42px;height:28px;margin-right:5px}
+.fishChoice svg{width:42px;height:28px}
 .listen button.playing{box-shadow:0 0 0 3px var(--gold)}
 #read{row-gap:0}
 @media(max-width:760px){
@@ -543,7 +551,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     </div>
     <div id="note-journal">
      <h2>手帖に残る、直近5投。</h2>
-     <p>番号を選んで着水のずれを確認。「この狙いで港へ」で同じ地点に投げ直せます。</p>
+     <p>番号を選んで着水のずれを確認。指定投なら、元の足場から同じ地点へ投げ直せます。</p>
      <a href="#step-journal">手帖の見方へ ↓</a>
     </div>
     <div id="note-success" hidden>
@@ -560,7 +568,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  <section id="screens">
   <div class="sectionTitle"><i>01</i><h2>港から手帖まで</h2></div>
   <p class="lead">各画面をタップすると拡大できます。釣りを一時停止するには指を離して右上の三本線を押します。メニューの「詳しい表示」はゲームを開き直すとオフに戻ります。</p>
-  <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">誘いと合わせ</a><a href="#record">取り込みと手帖</a></div>
+  <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">合わせ</a><a href="#record">釣果と手帖</a><a href="#crossing">灯台前</a></div>
   @SHOTS@
  </section>
  <aside id="retry">
@@ -741,8 +749,8 @@ const active=(node,flag)=>node.setAttribute('aria-pressed',String(flag))
 // and cancel a pending AudioContext unlock when the comparison changes.
 if(by('listen')){
  const nibble=by('nibbleImage'),take=by('takeImage'),tip=by('listenHelp')
- const photos={tai:[nibble.src,by('step-bite').querySelector('img').src],aji:[nibble.dataset.aji,take.dataset.aji]}
- const cues={aji:['アジ','小さく3回つつく','横へ走る'],tai:['マダイ','ゆっくり1回沈む','深く引き込む']}
+ const photos={tai:[nibble.src,by('step-bite').querySelector('img').src],aji:[nibble.dataset.aji,take.dataset.aji],saba:[nibble.dataset.saba,take.dataset.saba]}
+ const cues={saba:['サバ','左右へ2回','急に反転する'],aji:['アジ','小さく3回つつく','横へ走る'],tai:['マダイ','ゆっくり1回沈む','深く引き込む']}
  let ctx,voice,fish,request=0
  const cancel=()=>{
   request++
@@ -783,7 +791,7 @@ if(by('listen')){
    voice.onended=()=>{if(pending===request){voice=null;control.classList.remove('playing')}}
    voice.buffer=b;voice.connect(ctx.destination);voice.start()
    control.classList.add('playing')
-   const before=fish==='aji'?'小さく3回つつく間は待ちます。':'ゆっくり沈んで戻る間は待ちます。'
+   const before=fish==='saba'?'左右に2回引いても、赤が見えていれば待ちます。':fish==='aji'?'小さく3回つつく間は待ちます。':'ゆっくり沈んで戻る間は待ちます。'
    tip.textContent=early?before:'赤い先が消えたら、水面をタップ。'
   }catch{if(pending===request)tip.textContent='音が再生できません。赤い先が消えたら水面をタップ。'}
  }

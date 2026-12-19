@@ -18,6 +18,13 @@ window.paused=true
   el.click();render()
   if(action)assert(!$('quickMenu').open,'menu still open after '+el.id)
  }
+ function catchTarget(){
+  g.slow();pass(500);g.stop('up')
+  for(let j=0;j<1200&&g.phase!=='hit';j++)pass(10)
+  g.hook()
+  for(let j=0;j<100&&g.phase==='fight';j++){if(!g.b.isRaging)g.reel();pass(250)}
+  assert(g.win,'no catch at '+g.plan.d)
+ }
  function test(){
   assert(g.score===0&&g.book.recent.length===0,'not fresh')
   Math.random=()=>.34
@@ -31,13 +38,8 @@ window.paused=true
    g.reset()
    g.plan=i>=0?{...atFish(g.fishies[i]),rate:Growth.stats(g.score,g.kit,60).rate}:null
    g.charge();pass(500);g.launch();pass(g.duration+300)
-   if(i>=0){
-    g.slow();pass(500);g.stop('up')
-    for(let j=0;j<1200&&g.phase!=='hit';j++)pass(10)
-    g.hook()
-    for(let j=0;j<100&&g.phase==='fight';j++){if(!g.b.isRaging)g.reel();pass(250)}
-    assert(g.win,'fish '+i)
-   }else g.finish(false,'回収')
+   if(i>=0)catchTarget()
+   else g.finish(false,'回収')
    pass(1100);render()
   }
   assert(g.book.throws===6&&g.book.guided===5&&g.score===5&&g.book.recent.length===5&&g.saveStatus==='saved','book totals')
@@ -53,6 +55,7 @@ window.paused=true
    assert(el.getAttribute('aria-pressed')==='true'&&$('logResult').textContent.includes('第'+(6-i)+'投'),'selection')
    assert(el.scrollHeight<=el.clientHeight+1&&el.scrollWidth<=el.clientWidth+1,'entry wrap')
   }
+  assert(!$('nextCast').hidden&&$('nextCast').textContent.includes('巻いて'),'retrieve advice')
   tap('bookReturn')
   assert(g.phase==='result'&&!g.plan,'free should not replay')
   tap('journalButton')
@@ -65,7 +68,31 @@ window.paused=true
   assert(resumed.score===5&&resumed.throws===6&&resumed.kit.bag&&resumed.kit.rod===2&&!resumed.kit.trial&&resumed.book.tai===2&&resumed.book.aji===3,'resume')
   assert(missText(1.001)==='1 m超'&&missText(1)==='1.00 m','1m boundary')
   assert($('step').textContent.includes('±'),'cast display')
-  console.error('LOG-OK',innerWidth,innerHeight,'5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary')
+  // Land a mackerel from the lighthouse, then revisit the target from the pier.
+  g.spot=1;g.reset()
+  const fish=g.fishies.find(f=>f.fishDef.id==='saba'),goal=atFish(fish)
+  g.plan={...goal,rate:Growth.stats(g.score,g.kit,goal.d).rate}
+  g.charge();pass(500);g.launch();pass(g.duration+300)
+  catchTarget()
+  assert(g.target.fishDef.id==='saba','lighthouse saba')
+  pass(1100);render()
+  const updated=new GameScene()
+  assert(updated.score===6&&updated.book.saba===1&&updated.book.recent[0].spot===1,'saba or spot after reload')
+  g.spot=0;g.plan=null;g.reset();render()
+  tap('journalButton')
+  assert($('sabaCount').textContent==='1 尾'&&$('logResult').textContent.includes('サバ')&&$('logResult').textContent.includes('灯台前'),'saba and lighthouse')
+  assert($('bookReturn').textContent.includes('灯台前')&&$('nextCast').hidden,'right location and no stale hint')
+  for(const el of document.querySelectorAll('#bookBody,.species,.species>div,#bookReturn')){
+   assert(el.scrollWidth<=el.clientWidth+1,'species overflow')
+  }
+  tap('bookReturn')
+  assert(g.phase==='cast'&&g.spot===1&&!g.lastMark&&close(g.plan.d,goal.d)&&close(g.plan.theta,goal.theta),'other spot')
+  assert(close(atFish(g.fishies[fish.id]).d,goal.d),'did not move back to lighthouse')
+  tap('journalButton');tap($('records').children[2])
+  assert($('bookReturn').textContent.includes('桟橋'),'pier replay button')
+  tap('bookReturn')
+  assert(g.spot===0,'did not return to pier')
+  console.error('LOG-OK',innerWidth,innerHeight,'6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary')
  }
  const start=()=>{if(!ready)return setTimeout(start,30);try{test()}catch(e){console.error('LOG-FAIL',innerWidth,innerHeight,e.message)}}
  setTimeout(start,260)

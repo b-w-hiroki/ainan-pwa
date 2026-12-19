@@ -112,9 +112,9 @@
     check(img.naturalWidth>0&&Math.abs(img.naturalWidth/img.naturalHeight-390/844)<.002,'image '+img.alt)
   }
   const shots=list('.shot img')
-  check(shots.length===9,'nine screenshots')
-  check(list('.chapter').length===3&&list('.gallery').every(group=>group.querySelectorAll('.shot').length===3),'three chapters of three')
-  check(list('.shot').map(x=>x.dataset.scene).join(',')==='port,equip,watch,cast,retrieve,bite,fight,success,journal','chapter order')
+  check(shots.length===12,'twelve screenshots')
+  check(list('.chapter').length===4&&list('.gallery').every(group=>group.querySelectorAll('.shot').length===3),'four chapters of three')
+  check(list('.shot').map(x=>x.dataset.scene).join(',')==='port,equip,watch,cast,retrieve,bite,fight,success,journal,beacon,landing,saba','chapter order')
   for(const link of list('a[href^="#"]')){
     check(document.getElementById(link.hash.slice(1)),'unknown anchor '+link.hash)
   }
@@ -138,7 +138,7 @@
     await Promise.all(images.map(decode))
     check(images.every(img=>img.alt.startsWith(label)),'descriptions for '+id)
     check(pressed('[data-bite="'+id+'"]')&&list('[data-bite][aria-pressed=true]').length===1,'fish choice '+id)
-    check(read('nibbleLabel').includes(id==='aji'?'3回':'1回')&&read('takeLabel').includes(id==='aji'?'横':'深'),'fish cue '+id)
+    check(read('nibbleLabel').includes(id==='aji'?'3回':id==='saba'?'2回':'1回')&&read('takeLabel').includes(id==='aji'?'横':id==='saba'?'反転':'深'),'fish cue '+id)
     checkLayout()
     return images.map(img=>img.src)
   }
@@ -147,15 +147,17 @@
   tap('#listenNibble');tap('[data-bite="aji"]');unlock();await Promise.resolve()
   check(played.length===0,'previous fish played after unlock')
   photos.aji=await sample('aji','アジ')
-  check(new Set([...photos.tai,...photos.aji]).size===4,'fish photos did not change')
-  for(const [id,label] of [['aji','アジ'],['tai','マダイ']]){
-    if(id==='tai')tap('[data-bite="tai"]')
+  tap('[data-bite="saba"]')
+  photos.saba=await sample('saba','サバ')
+  check(new Set([...photos.tai,...photos.aji,...photos.saba]).size===6,'fish photos did not change')
+  for(const [id,label] of [['aji','アジ'],['saba','サバ'],['tai','マダイ']]){
+    tap('[data-bite="'+id+'"]')
     check((await sample(id,label)).every((src,i)=>src===photos[id][i]),'photo restore '+id)
     const before=played.length
     tap('#listenNibble');tap('#listenHit')
     check(played.length===before+2&&clips[before].stopped,'exclusive playback '+id)
     const taps=Bites[id].taps
-    check(taps.length===(id==='aji'?3:1),'tap count '+id)
+    check(taps.length===(id==='aji'?3:id==='saba'?2:1),'tap count '+id)
     // Compare the complete buffers, including silence between taps.
     for(const [i,name,events] of [[0,'nibble',taps],[1,'hit',[{ms:0,slot:Bites[id].hitSlot}]]]){
       const buf=played[before+i]
@@ -193,9 +195,9 @@
     tap('#forward')
   }
   tap('#prev')
-  check(q('#large').alt===shots[8].alt,'previous slide')
+  check(q('#large').alt===shots[11].alt,'previous slide')
   tap('#close')
   check(!q('#viewer').open,'dialog did not close')
   window.scrollTo(0,0)
-  console.error('BOOK-OK',innerWidth,innerHeight,'layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 steps, 2 fish, 4 photos, matched audio, viewer')
+  console.error('BOOK-OK',innerWidth,innerHeight,'layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 4 chapters, 12 steps, 3 fish, 6 photos, matched audio, viewer')
 })().catch(e=>console.error('BOOK-FAIL',innerWidth,innerHeight,e.message))

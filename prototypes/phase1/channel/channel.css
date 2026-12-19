@@ -27,11 +27,12 @@ main[data-phase=cast].aligned #bar:after{background:#fffbd9;box-shadow:0 0 10px 
 .exp{height:4px;overflow:hidden;background:#c2fcfc42;border-radius:4px}
 #expLine{display:block;background:#ffdb74;height:100%;border-radius:4px}
 #bookBody{flex:auto;overflow-y:auto;min-height:0;overscroll-behavior:contain;padding:0 var(--p);scrollbar-width:thin;background:repeating-linear-gradient(0deg,transparent 0,transparent 23px,#19394e08 23px,#19394e08 24px)}
-.species{margin:16px 0}
-.species>div{width:49%;font-size:13px;justify-content:center}
+.species{margin:12px 0;text-align:center}
+.species>div{width:33.33%;font-size:13px;justify-content:center;flex-direction:column}
 .species>div+div{border-left:1px solid #19566623}
-.species svg{width:58%;margin-right:7px;filter:drop-shadow(0 2px 1px #11344718)}
+.species svg{display:block;width:82%;max-width:96px;filter:drop-shadow(0 2px 1px #11344718)}
 .species strong,.stats strong{display:block;font-size:16px;line-height:1.6;white-space:nowrap}
+.species strong{display:inline;margin-left:5px;font-size:14px;color:#075362}
 .stats{padding:10px 0;text-align:center;font-size:11px;background:#e4eee6;color:#34616c;border-radius:12px}
 .stats>div{width:33%}.stats>div+div{border-left:1px solid #4f757332}
 .stats strong{font-size:15px;color:#103d4b;font-variant-numeric:tabular-nums}
@@ -46,10 +47,13 @@ main[data-phase=cast].aligned #bar:after{background:#fffbd9;box-shadow:0 0 10px 
 #records button[aria-pressed=true]{color:#074657;background:#fff0b8;border-color:#e4b449}
 #records i{font:700 12px var(--type);margin-right:6px;border-radius:50%;width:20px;line-height:20px;background:#17596a;color:#fff}
 #records [aria-pressed=true] i{background:#f7c956;color:#153341}
-#records b{margin-left:auto;font-size:12px;color:#08675d}
+#records button span{flex:1;text-align:left;line-height:1.4;font-variant-numeric:tabular-nums}
+#records b{float:right;font-size:12px;color:#08675d}
+#records small{display:block;clear:both;color:#3f5e66;font-size:11px;font-weight:500}
 #reading{margin:9px 0 7px;line-height:1.7}
 #reading b{font-size:14px}
 #logHint,#persistence{display:block;font-size:12px}
+#nextCast{color:#046656;font-size:12px;font-weight:bold}
 #persistence{color:#486976;font-size:11px}
 #bookFoot{flex:none;padding:13px var(--p) 18px}
 #bookReturn{background:linear-gradient(#ffe186,#ffc856);box-shadow:0 3px 0 #c4892f;letter-spacing:1px;font-size:16px;border-radius:26px;min-height:48px}

@@ -2,21 +2,21 @@
 const UNIT=14
 const castM=p=>8+64*clamp((p-.15)/.8,0,1)
 const NOTICE_M=7.4
-const SHOALS=[[12,1,0],[26,-2,0],[40,3,1],[54,-3.8,0],[69,2,1]]
+const SHOALS=[[12,1,0],[26,-2,0],[40,3,1],[54,-3.8,0],[69,2,1],[33,0,2]]
 class GameScene{
  constructor(saved=Journal.load()){this.time={now:1};this.mode='B';this.plan=null;this.lastMark=null
   this.book=saved.book;this.kit=saved.kit;this.saveStatus=saved.status
-  this.score=this.book.tai+this.book.aji;this.throws=this.book.throws;this.reset()}
+  this.spot=0;this.score=Journal.total(this.book);this.throws=this.book.throws;this.reset()}
  reset(){
   this.grew=false;this.report=null;this.deviation=null;this.castDist=0;this.warnUntil=0
   if(this.score>=21)this.kit.trial=false
   if(this.plan)this.plan.rate=Growth.stats(this.score,this.kit,this.plan.d).rate
   this.aim=0;this.b=null;this.drawReel=48;this.drawX=this.drawY=undefined
   this.phase='cast';this.power=.55;this.age=0;this.held=false;this.blocked=false;this.win=false;this.reason='';this.bonus=false;this.target=null;this.retrieveState=null;this.reaction='';this.flightAge=0
-  this.fishies=SHOALS.map(([d,x,i],id)=>({id,fishDef:FISH_LIST[i],x:x*UNIT,y:-d*UNIT,interest:0,state:'cruise'}))
+  this.fishies=Spots.fish(this.spot)
  }
  _setRetrievePlayerPose(){}
- _enterRetrieve(){this.phase='retrieve';this.age=0;this.tick=0;this.retrieveState={action:'idle',slowHeld:false,appeal:.35,twitchUntil:0}}
+ _enterRetrieve(){this.phase='retrieve';this.age=0;this.tick=0;this.retrieveState={action:'idle',slowHeld:false,appeal:.35,twitchUntil:0};Lure13.enter(this)}
  _twitchRetrieve(){
   const s=this.retrieveState;if(this.time.now<s.twitchUntil)return
   s.action='twitch';s.twitchUntil=this.time.now+320;s.appeal=Math.min(1,s.appeal+.18)
@@ -53,14 +53,15 @@ class GameScene{
   this.sinA=Math.sin(this.angle);this.cosA=Math.cos(this.angle)
   this.x=this.sinA*this.castDist*UNIT;this.y=-this.cosA*this.castDist*UNIT
   this.landedClose=this.fishies.some(f=>Math.hypot(this.x-f.x,this.y-f.y)<=3.8*UNIT)
+  Lure13.position(this)
   this.drawX=this.launchX=this.x;this.drawY=this.launchY=this.y
   this.duration=158+Math.round(640+175*Math.sqrt(this.castDist))
   this.swirlAt=-10000
  }
  stop(cause){if(this.phase!=='retrieve')return;if(this.mode==='A')this._stopSlowRetrieve();else release(this,{cause,owner:true,moved:this.y>this.startY})}
  slow(){if(this.phase==='retrieve'&&this.age>=240){this.startY=this.y;this._startSlowRetrieve()}}
- hook(){if(this.phase!=='hit')return;this.strikeAge=this.age;this.phase='fight';this.age=0;this.tick=0;this.last=-500;this.b=createBattleState(this.target.fishDef,{pullPower:1});this.b.nextRageAt=this.time.now+1800}
- reel(){if(this.phase!=='fight'||this.age-this.last<220)return false;this.last=this.age;let v=applySwipe(this.b,this.b.isRaging,this.time.now);if(v===8)this.bonus=true;this.out(v===0);return true}
+ hook(){if(this.phase!=='hit')return;this.strikeAge=this.age;this.phase='fight';this.age=0;this.tick=0;this.last=-500;Fight13.start(this)}
+ reel(){return Fight13.reel(this)}
  out(bad){let o=battleOutcome(this.b);if(o)this.finish(o==='caught',o==='caught'?(this.bonus?'暴れた直後の一巻きが効いた！':'最後まで巻き切った！'):bad?'暴れている間に巻いた。次は待とう':'魚に走られた。静かな間に巻こう')}
  step(ms){
   if(this.drawX!==undefined){
@@ -76,24 +77,20 @@ class GameScene{
    if(s.slowHeld){this.move(ms*.054);s.appeal+=(.55-s.appeal)*ms*.0035}
    else s.appeal=Math.max(.12,s.appeal-ms*.000025)
    if(this.phase!=='retrieve')return
-   for(let f of this.fishies){
-    let d=Math.hypot(this.x-f.x,this.y-f.y)
-    if(d>14&&f.interest>=20&&!f.spooked){let v=Math.min(1,f.fishDef.retrieve.followSpeed*ms/1000/d);f.x+=(this.x-f.x)*v;f.y+=(this.y-f.y)*v}
-   }
+   Lure13.move(this,ms)
    this.tick+=ms;if(this.tick>=150){this.tick-=150;this.blocked=false
     for(let f of this.fishies){
      let d=Math.hypot(this.x-f.x,this.y-f.y)
      // A cruising fish needs a nearby lure before the inherited follow logic takes over.
      const visible=d<=NOTICE_M*UNIT||f.interest>=20
-     updateFishInterest(f,{distance:visible?d:Infinity,action:s.action,appeal:s.appeal,baitType:'worm',env:{}})
+     Lure13.respond(this,f,d,visible)
      if(f.spooked&&visible)this.warnUntil=now+1050
      if(f.state==='biteReady'&&d<=48){this.blocked=s.decisionCount<2;this._beginRetrieveBite(f);break}
     }}
   }else if(this.phase==='bite'&&this.age>=1250){this.phase='hit';this.age=0}
   else if(this.phase==='hit'&&this.age>=Math.round(1200/this.target.fishDef.stamina))this.finish(false,'合わせが遅れた。次はウキが沈んだらタップ')
   else if(this.phase==='fight'){
-   let f=this.target.fishDef;tryExitRage(this.b,f,now);tryEnterRage(this.b,f,now)
-   this.tick+=ms;if(this.tick>=200){this.tick-=200;tickBattle(this.b,f);this.out(false)}
+   Fight13.step(this,ms)
   }
  }
 }

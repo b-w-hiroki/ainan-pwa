@@ -51,14 +51,14 @@ const ctx={
  },
  createBufferSource(){return {connect(){},start(){buffers.add(this.buffer)}}}
 }
-for(let pass=0;pass<2;pass++)for(const [name,count] of [['nibble',4],['hit',2]]){
+for(let pass=0;pass<2;pass++)for(const [name,count] of [['nibble',6],['hit',3],['strain',1]]){
  for(let i=0;i<count;i++)play(ctx,name,i)
 }
-assert.equal(creates,6)
-assert.equal(buffers.size,6)
+assert.equal(creates,10)
+assert.equal(buffers.size,10)
 ctx.state='closed'
 for(const name of ['nibble','hit','hook']){play(undefined,name);play(ctx,name)}
-assert.equal(creates,6)
+assert.equal(creates,10)
 const db=(a,b)=>(20*Math.log10(a/b)).toFixed(1)
 console.log('Filtered first 25 ms: strike over pecks (aji dB)',...taps.map(t=>db(aji.attack,t.attack)),
- '· over tug (tai dB)',db(tai.attack,tug.attack),'· 6 cached variants and mute OK')
+ '· over tug (tai dB)',db(tai.attack,tug.attack),'· 10 cached variants and mute OK')

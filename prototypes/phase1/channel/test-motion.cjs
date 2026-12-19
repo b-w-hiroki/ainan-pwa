@@ -44,14 +44,14 @@ for(let h of [425,540,680,790])for(let still of [false,true])for(let ms of [0,1,
 }
 console.log('Short to full windup',bridges,'cases, release jump',maxJump,'max per 1 ms',maxStep)
 assert(maxJump<1e-8&&maxStep<4)
-for(const [fish,expected] of [['aji',[[184,10],[443,14],[772,18]]],['tai',[[554,28]]]]){
+for(const [fish,expected] of [['aji',[[184,10],[443,14],[772,18]]],['tai',[[554,28]]],['saba',[[267,12],[555,20]]]]){
  const profile=Bites[fish],peaks=[]
  const dip=i=>biteMotion(i,profile).dip
  for(let i=1;i<1250;i++)if(dip(i)>0&&dip(i)>dip(i-1)&&dip(i)>=dip(i+1))peaks.push([i,dip(i)])
  assert.deepEqual(peaks,expected)
  assert.equal(dip(1250),0)
  const wake=takeMotion(912,false,profile)
- assert(fish==='aji'?wake.dx>50:wake.dx<5)
+ assert(fish==='aji'?wake.dx>50:fish==='saba'?wake.dx>15:wake.dx<5)
  assert.equal(takeMotion(912,true,profile).dx,0)
  for(const still of [true,false])assert.equal(takeMotion(132,still,profile).dip,64)
  console.log(fish,'dips [ms, logical px]',peaks,'wake offset',wake.dx)
@@ -81,7 +81,7 @@ for(let h of [425,540,680,790])for(let still of [false,true])for(let fish of [0,
 }
 assert(largest[0]<11&&largest[1]<6);console.log('Fish motion',n,'samples, x bounds',bound,'max delta per 16ms [standard, reduced]',largest)
 let voices=0
-for(const [index,slots,hit] of [[0,[0,1,2],0],[4,[3],1]]){
+for(const [index,slots,hit] of [[0,[0,1,2],0],[4,[3],1],[5,[4,5],2]]){
  g.target=g.fishies[index]
  const cues=[]
  context.api.tapSfx((name,d=0)=>cues.push([name,d]))

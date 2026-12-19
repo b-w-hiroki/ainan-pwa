@@ -3,12 +3,14 @@
 class PracticeRound extends GameScene {
  constructor(port,choice){
   super({book:{...port.book,recent:port.book.recent.slice()},kit:{...port.kit,levels:[...port.kit.levels]},status:port.saveStatus})
+  this.spot=port.spot
+  this.fishies=Spots.fish(this.spot)
   this.practice=choice
   this.early=false
   this.done=false
-  const id=choice==='mix'?(Math.random()<.5?'aji':'tai'):choice
+  const id=choice==='mix'?['aji','saba','tai'][Math.floor(Math.random()*3)]:choice
   const fish=this.fishies.find(f=>f.fishDef.id===id)
-  // Both fish use the same patch of water and approach, hiding distance clues.
+  // All fish use the same patch of water and approach, hiding distance clues.
   this.castDist=38;this.angle=0
   this.x=this.drawX=0;this.y=this.drawY=-this.castDist*UNIT
   fish.x=-1.4*UNIT;fish.y=this.y+.32*UNIT;fish.interest=92
@@ -45,11 +47,13 @@ function showDrill(show){
   return
  }
  act.hidden=true
- const fish=g.target.fishDef,ok=g.phase==='fight',aji=fish.id==='aji'
- $('drillAjiArt').hidden=!aji;$('drillTaiArt').hidden=aji
+ const fish=g.target.fishDef,ok=g.phase==='fight'
+ $('drillAjiArt').hidden=fish.id!=='aji'
+ $('drillTaiArt').hidden=fish.id!=='tai'
+ $('drillSabaArt').hidden=fish.id!=='saba'
  show($('drillTitle'),fish.name+'　'+(ok?'合わせ成功':g.early?'少し早め':'合わせが遅め'))
  show($('drillAdvice'),ok
-   ?(g.early?'赤い先が残るうちは、もう少し待とう。':aji?'3回つついた後、V字の引き波。':'ひと押しの後、深く潜る。')
+   ?(g.early?'赤い先が残るうちは、もう少し待とう。':fish.id==='aji'?'3回つついた後、V字の引き波。':fish.id==='saba'?'左右に2回引いてから、急に反転。':'ひと押しの後、深く潜る。')
    :g.early?'小さな引きは見送り、赤い先が消えたらタップ。':'赤い先が消えたら、水面をタップ。')
  show($('drillRetry'),g.practice==='mix'?'次の魚へ':'もう一度')
 }
@@ -73,6 +77,7 @@ function wirePractice(closeMenu){
  }
  const rightMenu=$('quickMenu')
  $('drillAji').onclick=()=>start('aji')
+ $('drillSaba').onclick=()=>start('saba')
  $('drillTai').onclick=()=>start('tai')
  $('drillMix').onclick=()=>start('mix')
  $('drillRetry').onclick=()=>{if(g.practice&&g.done)start(g.practice)}
