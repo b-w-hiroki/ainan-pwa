@@ -64,8 +64,8 @@ function rodPose(m,h,p,age,t,angry,mo){
    sway,spin,trail,zoom:sz*m.z}
 }
 function drawActor(m,po,p,angry){
- const {pose,ox,oy,k,hx,hy,tx,ty,bx,by,zoom:z,angle}=po
- c.drawImage(art[pose],m.X(ox),m.Y(oy),320*k*m.z,420*k*m.z)
+ const {pose,ox,oy,k,tx,ty,zoom:z}=po
+ Wardrobe.draw(c,art,pose,m.X(ox),m.Y(oy),k*m.z,g.kit,Growth.stats(g.score,g.kit,60).level)
  if(p==='result')return
  c.save()
  if(po.trail>.1&&!m.still){
@@ -76,26 +76,7 @@ function drawActor(m,po,p,angry){
   }
   c.globalAlpha=1
  }
- const xy=u=>[(1-u)**2*hx+2*u*(1-u)*bx+u*u*tx,(1-u)**2*hy+2*u*(1-u)*by+u*u*ty]
- for(let i=0;i<18;i++){
-  const [x,y]=xy(i/18),[X,Y]=xy((i+1)/18)
-  line(x,y,X,Y,'#07293d',(4-i*.12)*z)
-  line(x-.55*z,y,X-.55*z,Y,i%6===2?'#f8733a':'#ffe6a7',(1.45-i*.051)*z)
- }
- for(let u of [.28,.58,.81,1]){
-  const [x,y]=xy(u)
-  ellipse(x+1.26*z,y+.68*z,(2.05-.75*u)*z,(2.12-.8*u)*z,'#102f3e',1.1*z)
-  ellipse(x+1.25*z,y+.69*z,.75*z,.75*z,'#fff9c8')
- }
- const [x,y]=xy(.042),[X,Y]=xy(.157)
- line(x,y,X,Y,'#2a2025',5.6*z)
- line(x-z,y,X-z,Y,'#ac6241',2.25*z)
- c.translate(x,y);c.rotate(angle);c.scale(z,z)
- line(7,0,2,8,'#092639',3.3)
- ellipse(2,9,5.3,5.4,'#0d2638');ellipse(2,9,3.6,3.6,'#ffca76')
- ellipse(2,9,2.5,2.5,'#35627a')
- line(2,9,2+cos(po.spin)*6,9+sin(po.spin)*6,'#faf3d8',1.35)
- ellipse(2+cos(po.spin)*6,9+sin(po.spin)*6,1.8,1.8,'#162c38')
+ Wardrobe.rod(c,g.kit,po)
  c.restore()
 }
 // One span follows the tip all the way to the mouth. Keep curvature perceptible in long shots.

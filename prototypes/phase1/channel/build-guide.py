@@ -11,7 +11,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 CHAPTERS = [
-    ('prepare', '波紋を探す', '道具を決めたら、魚のいる場所に狙いを合わせます。',
+    ('prepare', '波紋を探す', '「装備」で「名人を体験」を押してLv.8の服と灯まつりを試し、夕映えの海で波紋を探します。',
      [('ドローン', '広く見渡す'), ('望遠鏡', '魚影を確かめる'), ('黄色い輪', '着水する範囲')]),
     ('read', '魚の反応を読む', '着水したら、魚が寄っているかを見て、巻くか待つかを決めます。',
      [('魚が遠い', '巻いて移動'), ('反応なし', '少し巻く'), ('魚が寄る', '指を離す'), ('警戒', '動かさずに待つ')]),
@@ -20,13 +20,13 @@ CHAPTERS = [
 ]
 SHOTS = [
     ('port', '港で準備する', '「装備」で竿を選ぶ。「沖を見る」を押すと、波紋の位置を確かめられる。', '狙いを決めずに自由に投げても遊べる。'),
-    ('equip', 'ブレを比べる', '竿の種類とレベルを変え、帽子とバッグを試着する。最大ブレの変化を見てから反映する。', '「名人を体験」で育成後の腕前も試せる。'),
+    ('equip', '装備を試す', '帽子とバッグを試着し、竿を強化。金の帯と最大ブレの変化を確かめる。', '下の「港の景色」で夕映えを選んで反映。×で変更を取り消せる。'),
     ('watch', '沖に狙いを定める', '「手前」「沖へ」で波紋を選ぶか、水面をなぞって位置を調整する。', '「ここを狙う」で港に戻る。'),
     ('cast', '中央で指を離す', '「投げる」を長押し。指を左右に動かして向きを合わせ、前後の目安が中央に来たら離す。', '「狙いどき」が中央の合図。カメラがウキを追う。'),
     ('retrieve', '巻いてから止める', '着水したら「巻く」を半秒ほど押し、指を離す。魚が寄ったら、止めたまま待つ。', '「待つ」を区別する操作Aでは、離した後に「待つ」を押す。'),
     ('bite', '深い沈みを待つ', '小さな引きが2回。まだ押さず、ウキが大きく沈むのを待つ。', '沈んだ瞬間に「合わせる」か水面をタップ。'),
     ('fight', '暴れたら手を止める', '静かな間は「巻く」をタップ。暴れる予告で手を止め、STOPの間は巻かない。', '静まった直後の一巻きで巻き取りが＋8%。'),
-    ('success', '結果を確かめる', '狙いを決めた一投では、着水が左右のどちらに寄り、手前か沖かを確認する。', '「もう一投」で同じ狙いを引き継げる。'),
+    ('success', '結果を確かめる', '着水が左右のどちらに寄り、手前か沖かを確認する。記念写真の衣装と背景は固定。', '「もう一投」で同じ狙いを引き継げる。'),
     ('journal', '手帖をひらく', '港か結果画面の上にある「手帖」を開き、直近の一投を選ぶ。「この狙いで港へ」で同じ地点を狙えます。', '番号は新しい順。自由投げは一覧に表示。金の輪の半径は1 m。')
 ]
 
@@ -175,6 +175,12 @@ nav div a{padding:11px 0;display:grid;place-items:center;min-height:44px;min-wid
 .mini svg{width:28px;height:28px}
 #meters,#total{font-size:19px;font-family:Georgia,serif;font-variant-numeric:lining-nums tabular-nums}
 #grade{font-size:14px;letter-spacing:.02em}
+.harbors{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0 7px}
+.harbors button{padding:7px 1px;font-size:13px}
+.harbors button span{display:block;font-size:11px;font-weight:500;margin-bottom:2px}
+.harbors button[aria-pressed=true]{background:var(--navy);color:white;border-color:var(--navy);box-shadow:none}
+.harbors button[aria-pressed=true] span{color:var(--gold)}
+#uniform{color:var(--ink);font-size:13px}
 input[type=range]{-webkit-appearance:none;appearance:none;margin:0;display:block;width:100%;height:35px;background:transparent}
 input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:6px;background:linear-gradient(to right,var(--sea) var(--pos),#dce5df var(--pos))}
 input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:23px;height:23px;border-radius:50%;margin-top:-8.5px;background:var(--sea);border:3px solid #fff;box-shadow:0 0 0 1px var(--sea),0 2px 4px #00354433}
@@ -473,9 +479,9 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
   </nav>
   <div class="spread">
    <div class="cover">
-    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 08</span>
+    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 09</span>
     <h1>潮目の手帖</h1>
-    <p>魚の動きを読んで誘い、着水の記録を次の一投に生かす。</p>
+    <p>釣果を重ねると、釣り師の装いも港の景色も変わっていく。</p>
    </div>
    <div class="focusTabs" role="group" aria-label="見どころ">
     <button type="button" data-focus="retrieve" aria-pressed="false">魚の反応</button>
@@ -522,12 +528,12 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
   <div class="save">
    <h3>続きから遊ぶには</h3>
    <p>ゲームの釣果と装備、直近5投は使用中のブラウザに保存します。同じブラウザで同じゲームファイルを開いてください。</p>
-   <p>保存が使えないときの記録は今回限りです。「名人を体験」は一時的な効果で、再開時は実際の釣果に応じた腕前に戻ります。</p>
+   <p>保存できないときの記録は今回限りです。「名人を体験」中に釣った魚も成長に数えます。「体験を終了」を反映するか、ゲームを開き直すと実際の腕前に戻ります。</p>
   </div>
  </aside>
  <div class="calcIntro">
   <div class="sectionTitle"><i>02</i><h2>一投の精度を比べる</h2></div>
-  <p class="lead">同じ狙いと投げ方で、腕前と道具だけを変えます。下の操作はゲーム内の手帖や装備には反映されません。</p>
+  <p class="lead">下の「累計釣果」で景色の名前を押すと、その景色が開く尾数に移ります。釣り師の服と着水のブレがどう変わるか、同じ距離で比べてみましょう。ここでの操作はゲームに反映されません。</p>
  </div>
  <section class="lab" id="compare" aria-label="着水のブレを比較">
   <div class="left">
@@ -601,6 +607,13 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <div class="row"><label class="mini" for="catchCount"><svg aria-hidden="true"><use href="#b-skill"/></svg>累計釣果</label><output for="catchCount"><span id="total"></span> 尾</output></div>
     <input type="range" id="catchCount" min="0" max="24" step="1" value="12">
     <div class="row fine"><strong id="grade" class="accent"></strong><span id="next"></span></div>
+    <div class="harbors" role="group" aria-label="港の景色が開く尾数に合わせる">
+     <button type="button" data-catch="0"><span>0 尾</span>昼の港</button>
+     <button type="button" data-catch="6"><span>6 尾</span>帰り船</button>
+     <button type="button" data-catch="12"><span>12 尾</span>夕映え</button>
+     <button type="button" data-catch="21"><span>21 尾</span>灯まつり</button>
+    </div>
+    <p id="uniform" aria-live="polite"></p>
    </div>
    <div class="setting">
     <div class="row"><span class="label" id="rodLabel">釣り竿</span><span class="fine">竿を替えても強化は維持</span></div>
@@ -651,6 +664,8 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <p class="lead">計算には丸める前の値を使います。最大ブレの改善率は、初期のカーボン竿 Lv1と同じ距離で比べています。</p>
    </div>
    <div class="notes">
+    <h3>前の景色でも釣るには</h3>
+    <p>釣果が節目に届くと、港に戻ったときに新しい景色が開きます。「装備」の下段から、開いた景色を選び直せます。次の景色が開くかゲームを開き直すと、最新の景色に戻ります。景色は演出で、魚の種類や反応、ブレは変わりません。</p>
     <h3>どこまで腕で寄せられるか</h3>
     <p>狙いを決めて投げるとき、前後の目安が中央にとどまるのは約0.16秒です。左右も中央に合わせてその間に離すと、ブレは最大の36%以内に収まります。合図を外すほど手前や沖に外れやすくなります。自由投げにはこの円を適用しません。</p>
     <h3>測っているのは片側の距離</h3>
@@ -662,7 +677,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 08</span><a href="#top">先頭へ ↑</a></div></footer>
+<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 09</span><a href="#top">先頭へ ↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="caption">
  <div class="dialogBar"><button id="prev" type="button" aria-label="前の画面">‹</button><div id="caption" aria-live="polite"></div><button id="forward" type="button" aria-label="次の画面">›</button><button type="button" id="close" aria-label="閉じる" autofocus>×</button></div>
  <img id="large" alt="">
@@ -682,6 +697,8 @@ const presets=[
  {count:21,rod:2,level:5,cap:true,bag:true}
 ]
 let kit=Growth.fresh(),centered=false
+const milestones=all('[data-catch]')
+const outfits=['オレンジの上着','白い縁と水色のフード','青いジャケット','濃い藍色の上着に金の魚の刺繍']
 const SCALE=29, N=32
 const ticks=[]
 for(let i=-7;i<=7;i++){
@@ -736,6 +753,9 @@ function render(){
  out('meters',d)
  out('total',c)
  out('grade','Lv'+b.level+'　'+b.rank)
+ const stage=milestones.filter(e=>c>=+e.dataset.catch).length-1
+ milestones.forEach((e,i)=>active(e,i===stage))
+ out('uniform',outfits[stage])
  out('next',b.next?'次のLvまで '+b.next+' 尾':'腕前の効果は最大')
  for(const e of [by('distance'),by('catchCount')]){
   e.style.setProperty('--pos',100*(+e.value-e.min)/(+e.max-e.min)+'%')
@@ -766,6 +786,7 @@ function selectPreset(i){
  render()
 }
 all('[data-set]').forEach(e=>e.onclick=()=>selectPreset(+e.dataset.set))
+milestones.forEach(e=>e.onclick=()=>{by('catchCount').value=e.dataset.catch;render()})
 all('[data-rod]').forEach(e=>e.onclick=()=>{kit.rod=+e.dataset.rod;render()})
 all('[data-level]').forEach(e=>e.onclick=()=>{kit.levels[kit.rod]=+e.dataset.level;render()})
 for(const field of ['cap','bag'])by(field).onclick=()=>{kit[field]=!kit[field];render()}

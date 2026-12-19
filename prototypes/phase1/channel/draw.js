@@ -34,7 +34,12 @@ function sea(m,t,h){
  const sw=cap(1024*390/vh*(1.13+.22*m.arc*glide-.1*zoom),492,1120)
  const sy=cap(307-horizon*1024,0,260)
  const sx=cap(30+(1536-sw-42)*smooth(q)*(.98+m.lat*.002)*glide,0,1536-sw)
- c.drawImage(art.bay,sx,sy,sw,1024-sy,0,0,390,vh)
+ const scene=Harbor.view(g)
+ Harbor.paint(c,art,scene,[sx,sy,sw,1024-sy],[0,0,390,vh],t,m.still)
+ if(scene===3){
+  const opacity=g.phase==='cast'?1:g.phase==='flight'?1-smooth(m.flight/.2):g.phase==='result'?1-m.fade:0
+  Harbor.festival(c,390,Math.min(68,vh*.093),cap(vh/825,.64,1),t,m.still,opacity)
+ }
  const coast=(307-sy)/(1024-sy)*vh
  // Wake pinpricks outside the float's reading area.
  for(let i=0;i<3;i++){
@@ -49,7 +54,7 @@ function sea(m,t,h){
  for(let i=0;i<83;i++){
   const fx=(i*71.47+19)%390,fy=coast+(h-coast)*(.06+((i*41.83)%79)/75)
   const a=sin(i*5.7+t*(1.4+i%4*.27))
-  if(a<.54||Math.hypot(fx-m.fx,fy-m.fy)<86)continue
+  if(a<(scene>=2?.74:.54)||Math.hypot(fx-m.fx,fy-m.fy)<86)continue
   const s=(a-.54)*1.8
   c.globalAlpha=s*(m.still?.47:.84);line(fx-s*(i%7+1),fy,fx+s*(i%7+1),fy-.4,'#eeffff',1.25)
   if(i%4===3&&s>.52)poly([fx-4*s,fy,fx-.7,fy-.7,fx,fy-6*s,fx+.7,fy-.8,fx+4*s,fy,fx+.7,fy+.7,fx,fy+5*s,fx-.7,fy+.7],'#ffffea')
@@ -106,6 +111,7 @@ function floatBody(x,y,t,m,dip,air,hit,po){
  line(0,-3,0,-34,'#0b263d',4.6)
  line(0,-32,0,-17,'#ffffe7',2.45);line(0,-34,0,-27,'#ff3d1a',3.5)
  line(0,-25,0,-24,'#142b3c',2.5)
+ if(Harbor.view(g)>=2)ellipse(0,-8,8.2,14,'#fff9ce')
  ellipse(0,-8,6.8,12.7,'#082f43')
  let shine=c.createLinearGradient(-6,0,6,0)
  shine.addColorStop(0,'#a92c24');shine.addColorStop(.24,'#ff9260');shine.addColorStop(.52,'#ff4822');shine.addColorStop(1,'#ab211b')

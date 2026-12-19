@@ -1,6 +1,6 @@
 # AINAN 潮目の手帖 ｜ 操作マニュアル
 
-2026-12-18　フェーズ1　港の一投 v8
+2026-12-19　フェーズ1　港の一投 v9
 
 [ゲームの入口](index.html)　／　[実画面9枚と各32投の比較](guide.html)　／　[画面・挙動仕様](SCREEN-DESIGN.md)　／　[検証記録](QA.md)　／　[試遊票](playtest.csv)
 
@@ -9,6 +9,20 @@
 リポジトリをクローンするかZIPを展開し、このフォルダの `index.html` をブラウザで開きます。画面設計書は `guide.html` です。画像は隣の `assets/` と `qa/` から読み込みます。ファイルを移動するときはフォルダごとコピーしてください。GitHubのファイル表示ではゲームは動きません。
 
 単体で持ち運ぶ場合は[開発者向け](#開発者向け)の手順で生成した `AINAN-Channel.html` または `AINAN-Channel-Design.html` を使います。どちらも通信不要です。釣果と装備はブラウザ内の試作専用の記録です。
+
+## 着替えと港の成長をすぐに見る
+
+港で「装備」を開き、「名人を体験」を押します。キャップとバッグを着け、竿を替えて＋を押すと、上の試着に身につけたものが映ります。下の「港の景色」から昼、帰り船、夕映え、灯まつりを切り替えられます。短い画面では装備欄の中を上にスワイプしてください。
+
+- 「反映して沖を見る」のあと左上の矢印で港へ戻ると、変更後の姿が見えます。確定前に×で閉じるとすべて元どおりです。
+- 実際の釣果が6・12・21尾になると、次の一投から新しい景色が開きます。開いた景色は選び直せます。手動の選択は次の解放またはページを開き直すまで。名人体験で一時的に開いた景色は体験終了で実績に戻ります。
+- 装備と釣果は保存対象です。景色に魚の出現やブレを変える効果はありません。釣果画面の記念イラストは固定です。
+
+## 次の釣り場を設計する
+
+[釣り場と魚の手帖](atlas/index.html) を開き、「魚から探す」からクエを選びます。「比較元にする」で条件と魚を一時記録し、餌を標準に替えると候補からクエが外れます。「この条件に戻す」で復元します。季節や時刻だけを変えても比較できます。ページを閉じると比較は消えます。
+
+[拡張設計書](EXPANSION-DESIGN.md) は各足場で何が見え、誘いやファイトをどう変えるかをまとめたものです。手帖は3釣り場・9魚種の設計比較用。釣りが遊べるv9は港1か所でアジとマダイを狙う試作です。
 
 ## 目当ての魚を狙う
 
@@ -80,10 +94,16 @@ node test-motion.cjs
 node test-scout.cjs
 node test-growth.cjs
 node test-journal.cjs
+node test-harbor.cjs
+node atlas/build.cjs
+node atlas/build.cjs --check
+node atlas/test.cjs
 ```
 
 `build.py` はゲームと設計書をまとめて生成します。変更後は `index.html` と `guide.html` をソースと一緒にコミットします。配布用の大きな単体HTMLはGitの対象外です。`--check` はファイルを書き換えず、登録済みのページとソースが一致するかを調べます。実行時画像は `assets/`、設計書の写真は `qa/` にあります。画面写真を差し替える場合は390×844と同じ縦横比のJPEGを使います。
 
-保存処理は journal-data.js、魚の反応に沿った助言・手帖は channel.js、journal.html、channel.css、魚種の挿絵は specimens.html にあります。育成の計算は growth.js、試着と装備は gear.js、gear.html、gear.css、アイコンは badges.html にあります。観察の見た目と入力は scout.html、scout.css、scout.js に、投げる範囲は aim.js に分けました。進行と判定は play.js と rules/、港の操作は ui.js、カメラは camera.js、描画は draw.js、pier.js、motion.js、fish5.js、音は sound5.js です。生成済みの大きなHTMLは直接編集せず、元ファイルから再生成します。
+`node atlas/build.cjs` は本編の `fishing-game/js/game/fish.js` を参照し、フォルダ用 `atlas/index.html` と配布用 `AINAN-Field-Atlas.html` を生成します。生成後はブラウザだけで開けます。手帖の地図は `atlas/chart.js`、足場・予兆案は `atlas/rules.js`、操作は `atlas/ui.js` です。v9の夕景と手帖の魚の挿絵には試作用の生成画像を使用しています。
+
+港と衣装の描画は harbor.js と wardrobe.js、保存処理は journal-data.js、魚の反応に沿った助言・手帖は channel.js、journal.html、channel.css、魚種の挿絵は specimens.html にあります。育成の計算は growth.js、試着と装備は gear.js、gear.html、gear.css、アイコンは badges.html にあります。観察の見た目と入力は scout.html、scout.css、scout.js に、投げる範囲は aim.js に分けました。進行と判定は play.js と rules/、港の操作は ui.js、カメラは camera.js、描画は draw.js、pier.js、motion.js、fish5.js、音は sound5.js です。生成済みの大きなHTMLは直接編集せず、元ファイルから再生成します。
 
 v5の元になった [ainan-pwa の基準版](https://github.com/b-w-hiroki/ainan-pwa/tree/32ec214cbbaf87d200f793a5a4ef48db7d7dd8f0) のキャラクター素材と、単体版の海景、魚、釣果画、ルールを継承。上空の海景はv6を再利用しました。実在の愛南をイメージした架空の港です。試遊用にすべての装備と強化段階を開放しました。購入、素材消費、クラウド同期、Phaser本体とのデータ連携はありません。

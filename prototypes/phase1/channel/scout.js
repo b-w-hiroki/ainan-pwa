@@ -218,6 +218,7 @@ function droneWater(L,p,t,still){
  const {s,sx,base,y1,y2,high}=L,loc=q=>aerialPos(q,L)
  c.fillStyle='#042947';c.fillRect(0,0,390,viewHeight)
  c.drawImage(art.aerial,0,0,390,y2+86)
+ Harbor.aerial(c,Harbor.view(g),y2+86)
  glimmer(t,L,still)
  const [xx,yy]=loc(p)
  // Depth arcs are drawn at real ranges, not at equal positions in the UI.
@@ -276,7 +277,7 @@ function lensWater(L,p,t,still){
  const sx=cap(30+(1536-sw-56)*(.55*p.d/72+.21+p.theta*1.1),0,1536-sw)
  const sh=sw*.97,sy=cap(307-sh*.201+(.62-p.d/100)*59,0,1024-sh)
  c.fillStyle='#001525';c.fillRect(0,0,390,viewHeight)
- c.drawImage(art.bay,sx,sy,sw,sh,195-r,cy-r,2*r,2*r)
+ Harbor.paint(c,art,Harbor.view(g),[sx,sy,sw,sh],[195-r,cy-r,2*r,2*r],t,still)
  c.save();c.beginPath();c.arc(195,cy,r,0,2*pi);c.clip()
  glimmer(t,L,still)
  // A double scale in the eyepiece. Distant silhouettes fade into the horizon.

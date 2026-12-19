@@ -81,6 +81,16 @@
     check(read('grade')==='Lv'+lvl+'　'+rank,'rank '+count)
     checkValues(4.5,30*(.15-.06*Math.min(lvl-1,7)/7))
   }
+  for(const [cnt,stage] of [[0,0],[5,0],[6,1],[11,1],[12,2],[20,2],[21,3],[24,3]]) {
+    slider('catchCount',cnt)
+    check(list('.harbors [aria-pressed=true]').length===1&&list('.harbors button')[stage].getAttribute('aria-pressed')==='true','milestone '+cnt)
+    checkLayout()
+  }
+  for(const t of [0,6,12,21]){
+    tap('[data-catch="'+t+'"]')
+    check(read('total')==String(t)&&read('uniform').length>0,'count '+t)
+    checkLayout()
+  }
   tap('[data-set="2"]')
   check(pressed('[data-rod="2"]')&&pressed('[data-level="5"]')&&pressed('#cap')&&pressed('#bag'),'max kit')
   checkValues(4.5,1.2)

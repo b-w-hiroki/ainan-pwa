@@ -1,0 +1,63 @@
+2026-12-19 · Qt WebEngine · isolated test storage · desktop renderer
+Game & guide: 6 checks x 8 sizes + 1 isolated reload
+appearance-test 1280 800 PASS
+appearance-test 320 480 PASS
+appearance-test 360 640 PASS
+appearance-test 390 844 PASS
+appearance-test 430 932 PASS
+appearance-test 568 320 PASS
+appearance-test 844 390 PASS
+appearance-test 932 430 PASS
+book-test 1280 800 PASS
+book-test 320 480 PASS
+book-test 360 640 PASS
+book-test 390 844 PASS
+book-test 430 932 PASS
+book-test 568 320 PASS
+book-test 844 390 PASS
+book-test 932 430 PASS
+extra 1280 800 PASS
+extra 320 480 PASS
+extra 360 640 PASS
+extra 390 844 PASS
+extra 430 932 PASS
+extra 568 320 PASS
+extra 844 390 PASS
+extra 932 430 PASS
+log-test 1280 800 PASS
+log-test 320 480 PASS
+log-test 360 640 PASS
+log-test 390 844 PASS
+log-test 430 932 PASS
+log-test 568 320 PASS
+log-test 844 390 PASS
+log-test 932 430 PASS
+pageqa 1280 800 PASS
+pageqa 320 480 PASS
+pageqa 360 640 PASS
+pageqa 390 844 PASS
+pageqa 430 932 PASS
+pageqa 568 320 PASS
+pageqa 844 390 PASS
+pageqa 932 430 PASS
+reload 390 844 PASS
+survey-test 1280 800 PASS
+survey-test 320 480 PASS
+survey-test 360 640 PASS
+survey-test 390 844 PASS
+survey-test 430 932 PASS
+survey-test 568 320 PASS
+survey-test 844 390 PASS
+survey-test 932 430 PASS
+Passed 49 / 49
+
+Field atlas (portable HTML)
+1280 800 PASS ['js: ATLAS-OK 1280 800 all 9 positions, all 9 fish, compare/restore, bait lock and reset']
+320 480 PASS ['js: ATLAS-OK 320 480 all 9 positions, all 9 fish, compare/restore, bait lock and reset']
+360 640 PASS ['js: ATLAS-OK 360 640 all 9 positions, all 9 fish, compare/restore, bait lock and reset']
+390 844 PASS ['js: ATLAS-OK 390 844 all 9 positions, all 9 fish, compare/restore, bait lock and reset']
+430 932 PASS ['js: ATLAS-OK 430 932 all 9 positions, all 9 fish, compare/restore, bait lock and reset']
+568 320 PASS ['js: ATLAS-OK 568 320 all 9 positions, all 9 fish, compare/restore, bait lock and reset']
+844 390 PASS ['js: ATLAS-OK 844 390 all 9 positions, all 9 fish, compare/restore, bait lock and reset']
+932 430 PASS ['js: ATLAS-OK 932 430 all 9 positions, all 9 fish, compare/restore, bait lock and reset']
+Passed 8 / 8

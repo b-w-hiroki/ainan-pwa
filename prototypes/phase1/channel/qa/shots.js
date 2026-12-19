@@ -22,8 +22,8 @@ window.seekFrame=n=>{
  const use=id=>$(id).click()
  $('sounding').checked=false
  if(n===0){past();pass(400)}
- if(n===1){use('gearPort');use('rod2');use('stronger');use('stronger');use('equipCap');use('equipBag')}
- if(n===2){use('gearApply');use('scope');use('farWave');use('lens')}
+ if(n===1){use('gearPort');use('tryMaster');use('rod2');use('stronger');use('stronger');use('equipCap');use('equipBag')}
+ if(n===2){use('port2');use('gearApply');use('scope');use('farWave');use('lens')}
  if(n===3){use('choose');g.charge();pass(490)}
  if(n===4){g.launch();pass(g.duration+310);g.slow();pass(500);g.stop('up');pass(650)}
  if(n===5){waitFor('bite');pass(740)}

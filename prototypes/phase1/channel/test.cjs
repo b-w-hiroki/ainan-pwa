@@ -1,7 +1,7 @@
 const fs=require('fs'),vm=require('vm'),assert=require('assert/strict')
 let drawn=0,subject=null
 const source=fs.readFileSync('AINAN-Channel.html','utf8').split('<script>')[1].split('</script>')[0]
-let noop=()=>{},els={},el=id=>els[id]??=( {dataset:{},style:{},classList:{toggle:noop,add:noop,remove:noop},getContext:()=>new Proxy({},{get:(_,k)=>k==='createLinearGradient'?()=>({addColorStop:noop}):k==='drawImage'?img=>{if(subject&&img===subject)drawn++}:k==='measureText'?()=>({width:40}):noop}),setPointerCapture:noop,getBoundingClientRect:()=>({left:0,right:400,top:0,bottom:800})} )
+let noop=()=>{},els={},el=id=>els[id]??=( {dataset:{},style:{},classList:{toggle:noop,add:noop,remove:noop},getContext:()=>new Proxy({},{get:(_,k)=>(k==='createLinearGradient'||k==='createRadialGradient')?()=>({addColorStop:noop}):k==='drawImage'?img=>{if(subject&&img===subject)drawn++}:k==='measureText'?()=>({width:40}):noop}),setPointerCapture:noop,getBoundingClientRect:()=>({left:0,right:400,top:0,bottom:800})} )
 let context={document:{createElement:()=>el("buffer"),querySelector:el,getElementById:el},window:{},performance:{now:()=>0},Image:class{},requestAnimationFrame:noop}
 vm.runInNewContext(source+';Math.random=()=>.34;ready=true;globalThis.api={g,render,act,art,paint,camera,fishCue,SHOALS,size:h=>{H=h;viewHeight=h/.82}}',context)
 let {g,render,act}=context.api

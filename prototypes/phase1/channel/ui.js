@@ -144,7 +144,9 @@ function render(){
   sub=g.reason;btn='もう一投'
   if(g.win){
    const s=Growth.stats(g.score,g.kit,60)
-   if(g.grew&&s.earned===8)sub='釣り師 Lv.8　港の名人に到達！'
+   const nextPort=Harbor.stage(g.score,g.kit)
+   if(nextPort>Harbor.stage(g.score-1,g.kit))sub='Lv.'+s.earned+'　次の一投は「'+Harbor.names[nextPort]+'」'
+   else if(g.grew&&s.earned===8)sub='釣り師 Lv.8　港の名人に到達！'
    else if(g.grew)sub='釣り師 Lv.'+s.earned+' に成長！'+(s.trial?'（体験中）':s.earned<=8?'　精度アップ':'')
    else if(s.next)sub='釣り師 Lv.'+s.earned+'　次のLvまであと'+s.next+'尾'
   }
@@ -166,6 +168,8 @@ function render(){
  $('journalButton').disabled=!journalOK
  $('resultOffset').hidden=!(res&&g.plan&&g.report)
  if(res&&g.plan&&g.report)show($('resultOffset'),directionText(g.report))
+ const scene=Harbor.view(g)
+ show($('sceneName'),scene?Harbor.names[scene]:'愛南の港')
  show($('score'),String(g.score));show($('tag'),tag);show($('step'),step)
  $('again').hidden=$('alt').hidden=$('wait').hidden=$('twitch').hidden=!ret
  $('wait').disabled=$('twitch').disabled=ret&&age<240
