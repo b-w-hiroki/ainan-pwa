@@ -1,0 +1,104 @@
+
+/* The game keeps one primary dial. The catch counter opens the field log at rest. */
+#journalButton{padding:0 14px;border:1px solid #ddf7ff9c;background:#032b46b3;border-radius:24px;min-height:44px;box-shadow:0 3px 12px #06233922;font-size:20px}
+#journalButton b{font:700 13px var(--type);margin-right:8px}
+#journalButton svg{width:23px;margin-right:5px}
+#journalButton:disabled{padding:0 4px;background:transparent;border-color:transparent;box-shadow:none;text-shadow:0 1px 4px #00253b}
+#journalButton:disabled b{display:none}
+#resultOffset{color:#ffdf88;font-size:13px;margin-top:3px;white-space:nowrap}
+main[data-phase=retrieve] #bar{background:linear-gradient(90deg,#69dbeb,#80f4be)}
+main[data-phase=retrieve].watching #meter{box-shadow:0 0 9px #6affc999}
+main[data-phase=retrieve] #tag,main[data-phase=bite] #tag{letter-spacing:0}
+main[data-phase=bite] #state{color:#ffea9d}
+main[data-phase=cast].locked #meter{height:7px;box-shadow:0 0 0 1px #00233944}
+main[data-phase=cast].locked #bar:after{width:12px;height:12px}
+main[data-phase=cast].aligned #bar:after{background:#fffbd9;box-shadow:0 0 10px #81f8cf;border-color:#006950}
+#logbook{position:fixed;left:0;top:0;bottom:0;right:0;margin:auto;width:min(94vw,420px);padding:0;background:#faf7ea;border-radius:21px;max-height:94vh;overflow:hidden;line-height:1.4;--p:18px;color:#113d53;color-scheme:light}
+@supports(height:100dvh){#logbook{top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);max-height:calc(100dvh - env(safe-area-inset-top) - env(safe-area-inset-bottom) - 22px)}}
+#logbook[open]{display:flex;flex-direction:column}
+#logbook::backdrop{background:#001c2db0;backdrop-filter:blur(5px)}
+#bookHead{background-size:cover;background-position:center 39%;padding:15px var(--p) 16px;color:#f9faed;flex:none}
+.bookTitleLine,.progressLine,.species,.species>div,.stats,#bookBody h3{display:flex;align-items:center;justify-content:space-between}
+#bookHead small{display:block;color:#ffe298;font:700 10px/1.4 var(--serif);letter-spacing:2px}
+#bookTitle{font-size:25px;letter-spacing:.1em;line-height:1.4;outline:none;margin-top:1px}
+#bookClose{font-size:26px;background:none;width:44px;border:1px solid #e5f5f842;border-radius:50%;margin-right:-5px}
+.progressLine{margin:15px 0 7px;font-size:14px}
+#bookNext{font-size:12px;color:#d9faff}
+.exp{height:4px;overflow:hidden;background:#c2fcfc42;border-radius:4px}
+#expLine{display:block;background:#ffdb74;height:100%;border-radius:4px}
+#bookBody{flex:auto;overflow-y:auto;min-height:0;overscroll-behavior:contain;padding:0 var(--p);scrollbar-width:thin;background:repeating-linear-gradient(0deg,transparent 0,transparent 23px,#19394e08 23px,#19394e08 24px)}
+.species{margin:16px 0}
+.species>div{width:49%;font-size:13px;justify-content:center}
+.species>div+div{border-left:1px solid #19566623}
+.species svg{width:58%;margin-right:7px;filter:drop-shadow(0 2px 1px #11344718)}
+.species strong,.stats strong{display:block;font-size:16px;line-height:1.6;white-space:nowrap}
+.stats{padding:10px 0;text-align:center;font-size:11px;background:#e4eee6;color:#34616c;border-radius:12px}
+.stats>div{width:33%}.stats>div+div{border-left:1px solid #4f757332}
+.stats strong{font-size:15px;color:#103d4b;font-variant-numeric:tabular-nums}
+#bookBody h3{font-size:16px;margin:17px 0 7px;letter-spacing:.08em}
+#bookBody h3 span{font-size:11px;color:#496477;letter-spacing:0}
+#analysisGrid{display:grid;grid-template-columns:1fr 1fr;grid-gap:10px}
+#plotWrap{background:radial-gradient(circle at 60% 60%,#096775,#032a48);border-radius:13px;display:flex;align-items:center;justify-content:center;flex-direction:column;min-height:198px}
+#chart{width:100%;display:block}
+#plotWrap small{font-size:11px;color:#ffedb3;margin:0 0 7px}
+#records{font-size:13px;line-height:1.8;align-self:center}
+#records button{min-height:44px;background:transparent;font-size:13px;border-radius:9px;justify-content:flex-start;border:1px solid transparent;padding:0 6px}
+#records button[aria-pressed=true]{color:#074657;background:#fff0b8;border-color:#e4b449}
+#records i{font:700 12px var(--type);margin-right:6px;border-radius:50%;width:20px;line-height:20px;background:#17596a;color:#fff}
+#records [aria-pressed=true] i{background:#f7c956;color:#153341}
+#records b{margin-left:auto;font-size:12px;color:#08675d}
+#reading{margin:9px 0 7px;line-height:1.7}
+#reading b{font-size:14px}
+#logHint,#persistence{display:block;font-size:12px}
+#persistence{color:#486976;font-size:11px}
+#bookFoot{flex:none;padding:13px var(--p) 18px}
+#bookReturn{background:linear-gradient(#ffe186,#ffc856);box-shadow:0 3px 0 #c4892f;letter-spacing:1px;font-size:16px;border-radius:26px;min-height:48px}
+@media(max-width:370px),(max-height:680px){
+ #journalButton{font-size:17px;padding:0 9px}
+ #journalButton b{font-size:12px;margin-right:6px}
+ #journalButton svg{width:20px}
+ #logbook{--p:11px}
+ #bookHead{padding-top:9px;padding-bottom:10px}
+ #bookHead small{font-size:9px}
+ #bookTitle{font-size:20px}
+ .progressLine{margin:5px 0;font-size:13px}
+ .species{margin:9px 0}
+ .stats{padding:6px 0}
+ #bookBody h3{margin-top:10px}
+ #analysisGrid{grid-template-columns:46% 1fr;grid-gap:5px}
+ #records button{font-size:12px;padding:0 3px}
+ #records b,#plotWrap small{font-size:11px}
+ #records i{margin-right:4px}
+ #bookFoot{padding:8px var(--p) 12px}
+ #bookReturn{min-height:44px}
+ #resultOffset{font-size:11px}
+ main.locked[data-phase=result] #step{font-size:11px}
+ main[data-phase=retrieve] #state{letter-spacing:0}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #logbook{width:min(94vw,635px)}
+ #logbook[open]{display:grid;grid-template-columns:35% 65%;grid-template-rows:minmax(0,1fr) auto;height:94vh}
+ #bookHead{grid-row:1/2;grid-column:1/2;padding-top:21px}
+ #bookBody{grid-column:2/3;grid-row:1/3}
+ #bookTitle{font-size:17px}
+ #bookHead small{letter-spacing:1px;font-size:8px}
+ #bookClose{border:none;font-size:23px}
+ .progressLine{margin:30px 0 12px;display:block}
+ #bookNext{display:block;margin-top:9px}
+ #bookFoot{grid-column:1;grid-row:2;background:#093849}
+}
+#patience{position:absolute;right:0;bottom:0;width:var(--dial);height:var(--dial);border-radius:50%;border:1.6px dashed #cceef5ba;color:#ebffff;background:radial-gradient(#0c4e67cf,#022942c4);display:flex;flex-direction:column;align-items:center;justify-content:center;text-shadow:none}
+#patience svg{width:46%;margin-bottom:3px}
+#patience span{font-size:14px}
+@media(orientation:landscape) and (max-height:520px){
+ #patience{right:calc(50% - var(--dial) / 2)}
+ #bookHead small{font-size:7px;white-space:nowrap}
+}
+main[data-phase=bite] #copy{width:calc(100% - var(--dial) - 14px)}
+main[data-phase=bite] footer{min-height:var(--dial)}
+@media(orientation:landscape) and (max-height:520px){
+ main[data-phase=bite] #copy{width:100%}
+}
+#bookBody{padding-bottom:2px}
+#plotWrap{overflow:hidden}
+#logbook{max-width:96vw}

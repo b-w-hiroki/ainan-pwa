@@ -1,0 +1,185 @@
+/* The bay is the resting screen. Only a menu, binoculars and the main dial stay on it. */
+main:before{background:none}
+header{justify-content:flex-end;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right))}
+#menuToggle,#app:not(.detailed) #survey,#app:not(.detailed) .sub{
+ background:#022d45a6;border:1px solid #ecffff99;border-radius:50%;
+ box-shadow:0 2px 6px #002c4138,inset 0 1px 3px #a7ebff22;
+ color:#fff;backdrop-filter:blur(5px)
+}
+#menuToggle{height:44px;width:44px}
+#menuToggle svg{height:23px;width:23px}
+#menuToggle:active,#app:not(.detailed) #survey:active,#app:not(.detailed) .sub:active{background:#0c5978}
+main:not(.detailed){--dial:92px;--pad:22px;--base:calc(27px + env(safe-area-inset-bottom))}
+#app.ready:not(.detailed):after{height:calc(var(--base) + 96px);background:linear-gradient(transparent,#031f3338)}
+#app.ready:not(.detailed)[data-phase=flight]:after,#app.ready:not(.detailed)[data-phase=cast]:not(.charging):after{background:none}
+main.ready:not(.detailed) #brief,main.ready:not(.detailed) #note,main:not(.detailed) #resultOffset,
+main.ready:not(.detailed) #state,main.ready:not(.detailed) #meter,main:not(.detailed) #verb,
+main:not(.detailed) .sub span,main:not(.detailed) #patience span{display:none}
+main.ready:not(.detailed)[data-phase=cast]:not(.charging) #copy,
+main.ready:not(.detailed)[data-phase=flight] #copy,
+main.ready:not(.detailed)[data-phase=bite] #copy,
+main.ready:not(.detailed)[data-phase=hit] #copy{display:none}
+main:not(.detailed) #act{border-width:2px}
+main:not(.detailed) #act:after{top:-6px;bottom:-6px;left:-6px;right:-6px}
+main:not(.detailed) #act svg:not(#dialRing){height:29px;width:35px;margin-bottom:3px}
+main:not(.detailed) #acttext{font-size:16px}
+main:not(.detailed)[data-phase=hit] #acttext,main:not(.detailed)[data-phase=result] #acttext{font-size:14px}
+main:not(.detailed) #surveyTools{
+ top:auto;bottom:calc(var(--base) + var(--dial) / 2 - 26px);
+ right:calc(var(--pad) + var(--dial) + 21px)
+}
+#app:not(.detailed) #survey{padding:0;width:52px;height:52px;font-size:0}
+#app:not(.detailed) #survey svg{margin:0;color:white;width:28px}
+#app:not(.detailed) #unset{padding:0 13px;margin-right:10px;font-size:12px;background:#022d45ad}
+main:not(.detailed)[data-phase=retrieve] #alt{margin:0;justify-content:flex-end}
+#app:not(.detailed) .sub{flex:0 0 50px;height:50px;padding:0}
+#app:not(.detailed) .sub svg{color:white;width:23px;height:23px;margin:0}
+#app:not(.detailed) #twitch{margin-left:10px}
+main:not(.detailed) #patience{width:68px;height:68px;right:calc(var(--dial) / 2 - 34px);bottom:calc(var(--dial) / 2 - 34px);background:#022d4575}
+main:not(.detailed) #patience svg{width:68%;margin:0}
+main:not(.detailed) #milestone{font:700 19px var(--serif);text-align:center;color:#fff3bc;text-shadow:0 1px 6px #00192f}
+main.ready:not(.detailed).charging #state,main.ready:not(.detailed).charging #meter,main.ready:not(.detailed)[data-phase=fight] #meter{display:block}
+main.ready:not(.detailed).charging #state{font-size:24px;text-shadow:0 1px 4px #001e3d;text-align:center}
+main.ready:not(.detailed).charging #copy,
+main.ready:not(.detailed)[data-phase=fight] #copy{padding:6px 15px 8px;max-width:215px;background:#032c44b8;border-radius:20px;box-shadow:0 2px 6px #01274424}
+main.ready:not(.detailed).charging #meter{margin:9px 0 6px}
+.gaugeIcon{display:none}
+main.ready:not(.detailed)[data-phase=fight] #copy{padding:8px 14px 8px 41px;max-width:183px}
+main.ready:not(.detailed)[data-phase=fight] #meter,main.ready:not(.detailed)[data-phase=fight] #escape{
+ height:5px;overflow:visible;position:relative;margin:9px 0;border-radius:8px;background:#bcece24a}
+main.ready:not(.detailed)[data-phase=fight] #escape{margin-top:17px}
+main.ready:not(.detailed)[data-phase=fight] .gaugeIcon{display:block;position:absolute;left:-29px;top:-7px;height:19px;width:21px;fill:none;stroke:#98f4ed;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main.ready:not(.detailed) #escape .gaugeIcon{stroke:#ffad8d}
+main.ready:not(.detailed) #runaway{border-radius:8px;background:#ff916a}
+main.detailed #surveyTools{right:var(--pad)}
+main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial) + 19px)}
+@media(max-width:370px),(max-height:665px){
+ main:not(.detailed){--pad:16px;--dial:82px;--base:calc(18px + env(safe-area-inset-bottom))}
+ header{top:calc(9px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+ main:not(.detailed) #acttext{font-size:15px}
+ main:not(.detailed)[data-phase=hit] #acttext,main:not(.detailed)[data-phase=result] #acttext{font-size:13px}
+ main:not(.detailed) #act svg:not(#dialRing){width:30px;height:25px}
+ main:not(.detailed) #milestone{font-size:15px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ main:not(.detailed){--base:calc(15px + env(safe-area-inset-bottom));--pad:calc(17px + env(safe-area-inset-right))}
+ main:not(.detailed) #sea{width:100%}
+ main:not(.detailed):after{left:0;width:100%}
+ main:not(.detailed) footer{left:calc(17px + env(safe-area-inset-left));bottom:var(--base);height:auto;align-items:center;justify-content:flex-end}
+ main:not(.detailed) #act{right:0}
+ main:not(.detailed) #copy{margin:0 calc(var(--dial) + 18px) 0 0;width:160px}
+ main:not(.detailed).charging #copy,main:not(.detailed)[data-phase=fight] #copy{margin-right:auto}
+ main.detailed header{right:calc(42% + 12px)}
+ main.detailed[data-phase=cast] #surveyTools{right:calc(42% + 12px);bottom:12px}
+}
+/* Pausing puts the reference material one tap away. */
+#quickMenu,#guide{
+ position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);margin:auto;
+ background:#fcf9ee;color:#0d3a4a;padding:0;border-radius:22px;line-height:1.45;
+ max-height:calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ color-scheme:light;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin
+}
+#quickMenu{width:min(88vw,344px)}
+#quickMenu::backdrop,#guide::backdrop{background:#021c34a3;backdrop-filter:blur(4px)}
+.seaHead{position:relative;background:#103c52 center 23%/cover;color:white;padding:16px 18px 13px}
+.seaHead .wordmark{margin:0;text-shadow:0 1px 3px #00223e}
+.seaHead .wordmark small{font:700 12px/1.28 var(--type);letter-spacing:.1em;margin-top:2px}
+#quickMenu #menuClose,#guide #guideClose{width:44px;height:44px;border-radius:50%;font:400 26px/1 var(--type)}
+#quickMenu #menuClose{position:absolute;top:13px;right:12px;background:#022844a6;border:1px solid #ffffff9e}
+#quickMenu #menuClose:focus-visible,#guide #guideClose:focus-visible{outline-offset:-5px}
+.tripStats{display:flex;align-items:center;justify-content:space-between;margin-top:15px;font-size:14px;text-shadow:0 1px 4px #032538}
+.tripStats span{display:flex;align-items:center}
+.tripStats svg{width:23px;margin-right:7px}
+.tripStats b{margin-right:3px}
+.menuBody{padding:14px 16px 17px}
+.menuActions{display:flex}
+#quickMenu .menuActions button{
+ flex:1;justify-content:center;margin:0;padding:4px 5px;min-height:58px;background:#e4f1ec;color:#124951;border:1px solid #abcfc2;
+ border-radius:12px;font:700 15px var(--type);box-shadow:none;position:static;width:auto
+}
+#quickMenu .menuActions #gearPort:not([hidden])+#journalButton{margin-left:9px}
+#quickMenu .menuActions svg{width:39px;height:39px;margin-right:6px}
+#quickMenu .menuActions #again{min-height:46px}
+#quickMenu .menuActions #again svg{width:20px;height:20px}
+#pauseHint{padding:11px 0 12px;font-size:12px;color:#3b6069;border-bottom:1px solid #b6cfc8;text-align:center}
+#quickMenu #help,.detailsRow{font:700 15px var(--type);display:flex;justify-content:space-between;align-items:center;border-radius:0;margin:0;width:100%;min-height:53px;background:none;color:#103847;border:0;box-shadow:none}
+#quickMenu #help svg{width:20px;height:20px}
+#quickMenu .detailsRow{padding:12px 0;border-bottom:1px solid #d3dfd8}
+.detailsRow small{display:block;font-size:11px;color:#476670;font-weight:500;margin-top:3px}
+#detailToggle{margin:0;appearance:none;-webkit-appearance:none;width:46px;height:27px;border-radius:18px;background:#bdcdc9;cursor:pointer;position:relative;flex-shrink:0}
+#detailToggle:checked{background:#0b756b}
+#detailToggle:before{content:'';display:block;position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0023393d}
+#detailToggle:checked:before{left:22px}
+#resume,#close{background:linear-gradient(#ffe695,#ffce57);color:#063149;min-height:46px;border-radius:25px;box-shadow:0 3px 0 #ca913a}
+#guide .guideTop{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 8px 19px;background:#073d50;color:#fff}
+#guide h2{font-size:19px}
+#guide #guideClose{background:none}
+#guide[open]{display:flex;flex-direction:column;overflow:hidden}
+.guideBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:5px 18px 0;scrollbar-width:thin}
+.guideBody summary{padding:12px 0;min-height:46px;cursor:pointer;font-size:15px;color:#07595e}
+.guideBody details{border-bottom:1px solid #c5d5d2}
+.guideBody p{margin:0 0 13px;font-size:14px;line-height:1.7}
+.guideBody input{width:18px;height:18px;margin-right:9px;accent-color:#08796b}
+#guide #close{width:calc(100% - 36px);margin:12px 18px 18px;flex-shrink:0}
+#guide #mode{margin-bottom:15px}
+@media(max-height:520px) and (orientation:landscape){
+ #quickMenu{width:min(93vw,565px)}
+ #quickMenu[open]{display:grid;grid-template-columns:32% 68%;overflow:hidden}
+ #quickMenu .menuBody{overflow:auto;min-height:0;padding:10px 15px 14px}
+ .seaHead{padding:12px}
+ #quickMenu[open]{height:fit-content;align-content:start}
+ #quickMenu .menuBody{max-height:calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .seaHead .wordmark{margin-top:42px}
+ .tripStats{flex-direction:column;align-items:flex-start;line-height:1.9}
+ #quickMenu #menuClose{top:5px;left:9px}
+ #quickMenu #help{min-height:44px}
+ #quickMenu .detailsRow{padding:7px 0}
+ #pauseHint{padding:7px 0}
+ #guide{width:min(92vw,555px)}
+}
+@supports(height:100dvh){
+ #quickMenu,#guide{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
+/* Same thumb target throughout the pre-bite and the sustained take.
+   Only the water, tackle and sound should mark the instant to strike. */
+#app:not(.detailed).reading #act{
+ opacity:1;appearance:none;-webkit-appearance:none;
+ background:#022d456b;color:#f2ffff;border:1px solid #d0f4ff95;
+ box-shadow:0 2px 5px #03284030;cursor:pointer;
+ width:68px;height:68px;right:calc(var(--dial) / 2 - 34px);bottom:calc(var(--dial) / 2 - 34px)
+}
+#app:not(.detailed).reading #act:before,#app:not(.detailed).reading #act:after,
+#app:not(.detailed).reading #act #dialRing,#app:not(.detailed).reading #act #strikeIcon{display:none}
+#app:not(.detailed).reading #act #liftIcon{display:block;width:38px;height:34px;margin:0}
+#app:not(.detailed).reading #acttext{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* The drill is opened from the port menu. Keep the same stretch of water,
+   rod and action target visible until the player has committed. */
+#quickMenu #drillChoices{border-bottom:1px solid #c8dbd6}
+#drillChoices summary{font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;min-height:46px}
+#drillChoices summary::-webkit-details-marker{display:none}
+#drillChoices summary:after{content:'';height:8px;width:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin-right:7px}
+#drillChoices[open] summary:after{transform:rotate(225deg)}
+#drillChoices p{margin:0 0 10px;font-size:13px;color:#345864;line-height:1.6}
+.drillPick,.drillActions{display:grid;gap:7px}
+.drillPick{grid-template-columns:repeat(3,1fr);padding-bottom:12px}
+.drillPick button{display:flex;flex-direction:column;padding:5px 0 7px;background:#e1f0ef;border:1px solid #b9d3cd;border-radius:11px;font-size:14px}
+.drillPick svg{width:60px;height:34px}
+#drillMix{background:#ffdf78;border-color:#d4af54}
+#drillExit{font:400 27px var(--type);width:44px;height:44px;border-radius:50%;background:#032f4aaa;border:1px solid #e6fbff99}
+#drillResult{position:absolute;z-index:3;left:50%;transform:translateX(-50%);bottom:var(--base);width:min(91%,360px);border:1px solid #d7f4ee9c;border-radius:19px;padding:15px;background:#fffdf4f7;box-shadow:0 4px 18px #00283c52;color:#083448}
+.drillCatch{display:flex;align-items:center;margin-bottom:14px}
+.drillCatch svg{width:75px;height:46px;margin-right:12px;display:block}
+.drillCatch strong{font-size:16px}
+.drillCatch p{font:500 13px/1.5 var(--type);color:#315961;margin:4px 0 0}
+.drillActions{grid-template-columns:4fr 5fr}
+.drillActions button{min-height:46px;background:#deefec;border-radius:23px}
+#drillRetry{background:linear-gradient(#ffe798,#ffca4e)}
+@media(orientation:landscape) and (max-height:520px){
+ #drillResult{width:min(93%,620px);display:flex;align-items:center;justify-content:space-between;padding:10px 12px}
+ .drillCatch{margin:0 8px 0 0}
+ .drillCatch svg{width:60px;margin-right:8px}
+ .drillActions{flex:0 0 196px;font-size:14px}
+ #quickMenu #drillChoices summary{min-height:44px}
+}
+#app.practicing[data-phase=fight] footer,#app.practicing[data-phase=result] footer{display:none}

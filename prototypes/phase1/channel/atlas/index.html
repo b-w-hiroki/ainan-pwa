@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AINAN ｜ 釣り場と魚の手帖</title>
+<style>*{box-sizing:border-box}
+:root{--ink:#103e4d;--sea:#076c70;--line:#cddbd2;--paper:#f8f6ed;--gold:#ffc861;--serif:Georgia,"Yu Mincho","Hiragino Mincho ProN",serif}
+body{margin:0;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"Yu Gothic",Meiryo,sans-serif;background:var(--paper)}
+.wrap{max-width:1030px;margin:auto;width:93%}
+header{background:var(--ink);color:white}
+.mast,.row,nav,.compare,.catch button,.field>div{display:flex;align-items:center}
+.mast{gap:12px;padding:22px 0 20px}
+.mast i{font:italic bold 26px/1 var(--serif);letter-spacing:.06em}
+.mast small{display:block;font-size:8px;line-height:1.3;letter-spacing:.16em;color:#acded9}
+.mast b{background:#ffffff14;font-size:12px;letter-spacing:.1em;border-radius:5px;padding:2px 8px;white-space:nowrap}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--serif);letter-spacing:.035em}
+h1{font-size:24px;margin-left:auto}
+h2{font-size:clamp(20px,3vw,28px);line-height:1.4;margin:4px 0}
+h3{font-size:21px}
+p{margin:5px 0 10px}
+button,select,summary{font:inherit;cursor:pointer;color:inherit;touch-action:manipulation}
+button,select{font-weight:bold;padding:0;border:0;background:transparent;min-height:44px}
+button:hover,summary:hover{filter:brightness(.89)}
+:focus-visible{outline:3px solid #ff831e;outline-offset:2px}
+nav button{flex:1;position:relative;font-size:15px;color:#c8e5e5;border-bottom:4px solid transparent}
+nav button[aria-pressed=true]{border-color:var(--gold);color:#fff0be}
+main.wrap{padding-top:23px}
+.grid{display:grid;grid-template-columns:1.12fr 1fr;gap:32px}
+.grid>div{min-width:0}
+.row{gap:5px}
+.row button,.compare button,.chapters button{font-size:14px;border:1px solid #afc9c6;border-radius:8px;flex:1;background:#fffefa}
+.row [aria-pressed=true],.compare #save,.chapters button{background:var(--sea);color:white;border-color:var(--sea)}
+.art{position:relative;border-radius:14px;overflow:hidden;margin:10px 0;box-shadow:0 2px 6px #092e4324}
+.art svg{display:block;width:100%;height:auto;overflow:hidden}
+#pins button{position:absolute;transform:translate(-50%,-50%);width:46px;height:46px;display:grid;place-items:center}
+#pins span{display:block;width:30px;height:30px;line-height:26px;border-radius:50%;border:2px solid white;color:white;background:var(--ink);box-shadow:0 2px 5px #03385499}
+#pins [aria-pressed=true] span{background:var(--gold);color:#092d40;width:35px;height:35px;line-height:31px}
+#stations button{line-height:1.4;padding:4px 0;font-size:14px}
+#stations small{display:block;font-size:12px;font-weight:500}
+.field{padding:18px 0 6px}
+.eyebrow,em{font-size:12px;font-style:normal;font-weight:800;letter-spacing:.1em;color:var(--sea)}
+#access,.muted,footer{font-size:13px;color:#506d75}
+#access{padding-top:10px;border-top:1px solid var(--line);margin:10px 0 2px}
+#filters{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+label{font-size:12px;color:#45646a;font-weight:600}
+select{width:100%;font-size:15px;background:white;border:1px solid #a2bdba;border-radius:7px;padding:0 3px;color:var(--ink)}
+.compare{gap:6px;margin:10px 0 12px}
+.compare #save{flex:1.55}
+#baseline{border-left:4px solid #e8a335;padding:6px 10px;background:#fff1cd;font-size:13px;margin-bottom:12px}
+#baseline button{display:block;color:var(--sea);text-decoration:underline}
+#school{margin-top:7px}
+.catch button{background:#fffefa;width:100%;border-radius:10px;border:1px solid var(--line);gap:10px;padding:3px 10px;text-align:left;margin:5px 0}
+.catch button[aria-pressed=true]{background:#e1f4ee;border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.plate{background:url('plates.webp') no-repeat;background-size:300% 300%;display:block;position:relative;width:100%;padding-top:66.66667%;mix-blend-mode:multiply}
+.specimen{width:88px;flex-shrink:0}
+.catch small{display:block;color:#46666b;font-size:12px;font-weight:500}
+.score{font:bold 21px/1.4 var(--serif);color:var(--sea);text-align:right;margin-left:auto}
+.score small{font:600 11px/1.5 sans-serif}
+#detail{padding:12px 15px;border-radius:9px;background:var(--ink);color:#f7fcf6}
+#detail b{color:#ffdb8d}
+#detail p{font-size:14px;margin-bottom:0}
+details{border-top:1px solid var(--line);margin-top:14px;font-size:14px}
+summary{padding:11px 0;font-weight:bold;min-height:44px}
+#catalog,.chapters{display:grid;gap:14px;grid-template-columns:repeat(3,1fr);margin:16px auto}
+#catalog button,.chapters article{padding:14px 18px;background:#fffefa;border:1px solid var(--line);border-radius:12px;text-align:left}
+#catalog b{display:block;font:700 20px/1.65 var(--serif)}
+#catalog small{display:block;line-height:1.6;color:var(--sea)}
+.chapters{grid-template-columns:repeat(2,1fr)}
+.chapters button{padding:0 17px;flex:none;align-self:flex-start;margin-top:auto}
+.chapters article{display:flex;flex-direction:column;padding:22px}
+footer.wrap{padding:22px 0;margin-top:24px;border-top:1px solid var(--line)}
+@media(max-width:760px){
+ .wrap{max-width:510px}.grid{display:block}.mast{gap:6px;padding:13px 0}.mast svg{width:32px;height:32px}.mast i{font-size:18px}
+ .mast b{font-size:10px;padding:3px 5px}.mast small{font-size:7px;letter-spacing:.04em}h1{font-size:16px}
+ nav button,.row button,#stations button{font-size:13px}.art{margin:6px 0}.row{gap:4px}
+ main.wrap{padding-top:12px}.field{padding:10px 0 8px}body{font-size:14px}#access{font-size:12px;margin-top:7px;padding-top:7px}
+ .chapters{grid-template-columns:1fr}#catalog{grid-template-columns:repeat(2,1fr);gap:7px}
+ #catalog button{padding:8px}#catalog b{font-size:16px}#catalog small{font-size:11px}select{font-size:16px}
+ .specimen{width:75px}.catch button{gap:6px;padding:4px 8px}.eyebrow{font-size:11px;letter-spacing:.05em}
+}
+@media(max-width:360px){
+ .mast svg{display:none}h1{font-size:15px}#stations button,nav button{font-size:12px}.specimen{width:62px}#filters{gap:3px}
+ select{padding:0;font-size:14px}.score{font-size:18px}.catch button{font-size:13px}
+}
+#condition{font-size:12px;color:#41656a;margin:6px 0 0}
+#cue b{display:inline-block;color:var(--sea);font-size:14px}
+@media(max-width:420px){.mast{gap:5px}.mast h1{font-size:15px}.mast b{letter-spacing:0}}
+</style>
+<header>
+ <div class="wrap mast">
+  <svg width="45" height="44" viewBox="0 0 52 46" aria-hidden="true"><circle cx="26" cy="18" r="10" fill="#ffce74"/><g stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M3 5q5 0 8 5 2-5 7-5m18 1q3 0 5 3 2-3 6-3"/><path fill="#103e4d" d="M2 27q8-7 16-2t16 0t16 0v9H2"/><path d="M2 34q8-7 16-2t16 0t16 0M8 39q6-4 12 0t16 0"/></g></svg>
+  <div><i>AINAN</i><small>FIELD NOTES　/　01</small></div>
+  <h1>釣り場と魚の手帖</h1><b>設計案</b>
+ </div>
+ <nav class="wrap" aria-label="手帖のページ">
+  <button data-page="map" aria-pressed="true">釣り場で探す</button>
+  <button data-page="fish" aria-pressed="false">魚から探す</button>
+  <button data-page="voyage" aria-pressed="false">遊びの広がり</button>
+ </nav>
+</header>
+<main class="wrap">
+<section id="map">
+ <div class="grid">
+  <div>
+   <div class="row" id="places"></div>
+   <div class="art"><svg id="chart" viewBox="0 0 360 204" role="img"></svg><div id="pins"></div></div>
+   <div class="row" id="stations"></div>
+   <article class="field">
+    <div class="eyebrow" id="area"></div><h2 id="mission"></h2><p id="cue"></p>
+    <p id="access"></p>
+   </article>
+  </div>
+  <div>
+   <div id="filters"></div>
+   <div id="condition"></div>
+   <div class="compare"><button id="save">比較元にする</button><button id="reset">初期に戻す</button></div>
+   <div id="baseline" hidden></div>
+   <div class="catch" aria-live="polite">
+    <div class="eyebrow" id="summary"></div>
+    <div id="school"></div>
+    <div id="detail"></div>
+   </div>
+   <details><summary>数値の読み方と本編との違い</summary>
+    <p>数値は、魚影の抽選に使う相対的な重みです。選択した地点と距離帯で候補を絞り、本編の希少度・季節・時刻・天気・餌の係数を掛けています。同じ候補内で数値が大きいほど選ばれやすく、実際に釣れる確率は示しません。候補が一つの場所では、重みが変わっても順位は変わりません。</p>
+    <p>本編は魚影の初期位置で距離帯を判定します。この手帖では足場ごとに目安の一点を固定し、その帯だけを比較します。時刻と天気の手動指定、立ち位置と魚の予兆は企画用です。ゲームの時刻やセーブは変わりません。</p>
+   </details>
+  </div>
+ </div>
+</section>
+<section id="fish" hidden>
+ <div class="eyebrow">SPECIES　/　09</div><h2>今日は何を狙う？</h2>
+ <p>魚を選ぶと、狙える足場と好条件の一例を地図で開きます。そこから一つだけ条件を変えてみてください。</p>
+ <div id="catalog"></div>
+ <p class="muted">9種は本編の魚データを参照。絵は開発用のイメージです。黒潮崎のクエには特製まき餌が必要です。</p>
+</section>
+<section id="voyage" hidden>
+ <div class="eyebrow">PROGRESSION　/　01 — 04</div><h2>一投から、港の一年へ。</h2>
+ <p>見つけたことを手帖に残し、次の一投で確かめる。遊ぶ時間に合わせ、狙いを変えられる構成です。</p>
+ <div class="chapters">
+  <article><em>01　操作</em><h3>一尾を釣る</h3><p>汐風港の内側で、小さな輪を見て待つ。逃げられても手帖から同じ位置へ投げ直し、巻く時間だけ変える。まずは波紋と沈みで釣れるように。</p><button data-try="aji">アジの一投を見る</button></article>
+  <article><em>02　観察</em><h3>一歩移って、魚を替える</h3><p>灯台前では反射と影の境に注目。桟橋で身につけた止め方を使い、マダイの反転を待つ。キャストを上達させると、細い境目にも繰り返し通せる。</p><button data-try="tai">灯台前の夕方を見る</button></article>
+  <article><em>03　町と装備</em><h3>釣果が次の旅を開く</h3><p>魚市場を育てて蒼海湾へ。港に揚げた魚が店先に並び、次の狙いを教えてくれる。釣り場は町、着水のブレは腕と装備、服と港の景色は釣果で変える。</p><button data-try="hirame">冬の砂底を見る</button></article>
+  <article><em>04　再訪</em><h3>知っている場所に、別の宿題</h3><p>黒潮崎の昼に岩の位置を覚え、夜に特製まき餌でクエへ挑む。釣れなくても渦を見た場所が残る。季節の課題は手帖から再挑戦できる設計に。</p><button data-try="kue">秋の夜の沖根を見る</button></article>
+ </div>
+ <details open><summary>企画の境界</summary><p>単体試作v9では港1か所でアジ・マダイを狙えます。衣装と港の景色は6・12・21尾で変化。本編には3釣り場、9魚種、町と時刻・天気の仕組みがあります。ここで比較する9つの足場、魚ごとの予兆、町の反応と再訪課題は追加案です。</p></details>
+</section>
+</main>
+<footer class="wrap">AINAN　·　設計比較用　／　実際の釣り場の案内や天気予報には使えません。</footer>
+<script>const fish=[{"id":"aji","name":"アジ","sites":["A","B"],"zones":["near","mid"],"method":"mixed","season":{"spring":1.2,"summer":1.5,"autumn":1,"winter":0.6},"time":{"morning":1.5,"noon":0.8,"evening":1.3,"night":0.7},"weather":{"sunny":1.2,"rainy":0.8,"snowy":0.4,"cloudy":1},"bait":{"worm":50,"shrimp":41,"special":34}},{"id":"tai","name":"マダイ","sites":["A","C"],"zones":["mid","far"],"method":"stop","season":{"spring":1.5,"summer":1,"autumn":1.3,"winter":0.8},"time":{"morning":1.2,"noon":1,"evening":1.5,"night":0.8},"weather":{"sunny":1,"rainy":1.2,"snowy":0.5,"cloudy":1.1},"bait":{"worm":30,"shrimp":36.6,"special":39}},{"id":"bass","name":"ブラックバス","sites":["B"],"zones":["mid","far"],"method":"twitch","season":{"spring":1,"summer":1.8,"autumn":1.2,"winter":0.4},"time":{"morning":0.8,"noon":1.5,"evening":1.8,"night":0.6},"weather":{"sunny":1.5,"rainy":0.8,"snowy":0.2,"cloudy":1},"bait":{"worm":15,"shrimp":24,"special":27.75}},{"id":"buri","name":"ブリ","sites":["A","C"],"zones":["far"],"method":"slow","season":{"spring":0.8,"summer":0.6,"autumn":1.5,"winter":1.8},"time":{"morning":1.3,"noon":0.7,"evening":1,"night":1.5},"weather":{"sunny":0.8,"rainy":1.3,"snowy":1,"cloudy":1},"bait":{"worm":30,"shrimp":36.6,"special":39}},{"id":"saba","name":"サバ","sites":["A","C"],"zones":["near","mid"],"method":"mixed","season":{"spring":1.1,"summer":1.4,"autumn":1.4,"winter":0.8},"time":{"morning":1.4,"noon":0.9,"evening":1.2,"night":0.8},"weather":{"sunny":1,"rainy":1.1,"snowy":0.5,"cloudy":1.2},"bait":{"worm":50,"shrimp":41,"special":34}},{"id":"isaki","name":"イサキ","sites":["B","C"],"zones":["mid","far"],"method":"slow","season":{"spring":1.1,"summer":1.6,"autumn":1.2,"winter":0.7},"time":{"morning":1.3,"noon":1,"evening":1.4,"night":0.7},"weather":{"sunny":1.1,"rainy":0.9,"snowy":0.5,"cloudy":1.2},"bait":{"worm":30,"shrimp":36.6,"special":39}},{"id":"hirame","name":"ヒラメ","sites":["B"],"zones":["mid","far"],"method":"stop","season":{"spring":1.1,"summer":0.8,"autumn":1.4,"winter":1.5},"time":{"morning":1.1,"noon":0.8,"evening":1.4,"night":1.2},"weather":{"sunny":0.9,"rainy":1.2,"snowy":0.8,"cloudy":1.3},"bait":{"worm":15,"shrimp":24,"special":27.75}},{"id":"kanpachi","name":"カンパチ","sites":["A","C"],"zones":["far"],"method":"slow","season":{"spring":0.9,"summer":1.3,"autumn":1.7,"winter":0.8},"time":{"morning":1.4,"noon":0.9,"evening":1.2,"night":1.1},"weather":{"sunny":1,"rainy":1.2,"snowy":0.4,"cloudy":1.1},"bait":{"worm":15,"shrimp":24,"special":27.75}},{"id":"kue","name":"クエ","sites":["C"],"zones":["far"],"method":"stop","season":{"spring":1,"summer":0.8,"autumn":1.5,"winter":1.2},"time":{"morning":0.5,"noon":0.3,"evening":1,"night":2},"weather":{"sunny":0.8,"rainy":1.5,"snowy":0.5,"cloudy":1.1},"bait":{"worm":0,"shrimp":0,"special":14}}]
+// Oblique chart in a 360 × 204 viewBox. All geometry is decorative.
+// The interactive layer owns the three pegs at (67,160), (180,160), (293,160).
+function chart(place,tod,weather,season){
+ const port=place==='A',bay=place==='B',cape=!port&&!bay
+ const night=tod==='night',dusk=tod==='evening',dawn=tod==='morning',lit=night||dusk
+ const rain=weather==='rainy',grey=weather==='cloudy',sun=!rain&&!grey
+ const [deep,blue,shoal]=night?['#0b2347','#094c70','#158686']:dusk?['#274777','#2b8098','#57c3b7']:
+  dawn?['#276697','#289fb2','#64dacc']:cape?['#09456f','#007499','#22b4b5']:
+  bay?['#0c678b','#119eb3','#48dcc6']:['#10517f','#0789aa','#33c7c3']
+ const [tree,leaf,tip]=({spring:['#186b59','#83bc54','#ffe4e8'],autumn:['#795033','#ce6232','#ffbc46'],
+  winter:['#224c53','#508279','#d1e6d2']})[season]||['#106150','#48a44e','#a4d952']
+ const id='ac'+[place,tod,weather,season].map(s=>String(s).replace(/[^a-z]/gi,'')).join('-')
+ const ice='#e5ffef',ink='#12344b',sand='#ffdc93',sunlit=night?'#ffe18b':dusk?'#ffce88':'#fff9cd'
+ const n=(i,a,b)=>Math.floor((i*37+i*i*13+a*73+i*a*31)%b)
+ const path=(d,f='none',s='none',w=1)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>'
+ const line=(d,s,w=1)=>path(d,'none',s,w)
+ const at=(x,y,svg,k=1,a=0)=>'<g transform="translate('+x+' '+y+') rotate('+a+') scale('+k+')">'+svg+'</g>'
+ const ell=(x,y,rx,ry,f)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+rx+'" ry="'+ry+'" fill="'+f+'"/>'
+ const fade=(o,s)=>'<g opacity="'+o+'">'+s+'</g>'
+ const repeat=(count,fn)=>Array.from({length:count},(_,i)=>fn(i)).join('')
+ const rect=f=>path('M0 0H360V204H0Z',f)
+ const reef=(x,y,k=1)=>at(x,y,ell(2,2,17,7,'#087689')+
+  line('M-17 1q-1 6 12 7m6 0q12 0 16-6M-12-6q7-5 19-2',ice,1.6)+
+  path('M-12 2l3-8 5-5 10 1 5 5 2 7-8 3h-10Z','#344c5a')+
+  path('M-12 2l3-8 5-5 10 1-2 4-9 1-2 7Z','#7c928a')+
+  path('M-9-6l5-5 10 1-5 3-6-1-3 4Z','#ced2a3')+
+  path('M-4 0l4-6 3 1 1 7-8 2Zm11-3 4-2 2 6-6 2Z','#59727a')+
+  path('M8 5l5-6 3 5-4 2Z','#8b9987')+line('M-19 7l5 2m5 2h6m12-1 5-1',ice,.85),k)
+ const grove=(x,y,k=1)=>at(x,y,
+  path('M-15 3Q-19-5-9-7Q-6-18 4-11Q14-14 13-4Q20 0 12 5Q6 9 0 7Q-10 10-15 3Z',tree)+
+  path('M-15 0Q-16-6-9-7Q-5-17 3-11L8-10Q5-8 7-5Q-1-6-2 0L-6-3L-9 1Z',leaf)+
+  path('M-10-5q2-5 7-6l4 1-6 2-1 3Zm13 7q2-6 7-5L8 1Z',tip)+
+  line('M-12 3l4-1m6 3 6-2m4 2 4-2',leaf,1.6),k)
+ const trees=arr=>arr.map(a=>grove(...a)).join('')
+ const rocks=arr=>arr.map(a=>reef(...a)).join('')
+ const boat=(x,y,k,a,roof)=>at(x,y,
+  fade(.65,line('M-6-6Q-15-12-22-11M-9 5Q-16 10-24 10M-16-1H-27m9 4h-5',ice,1.4))+
+  path('M-13-6L2-7Q12-6 18 1Q11 10-11 9Z','#085d76')+
+  path('M-13-6L1-7Q10-7 17 0Q10 7-12 6Z','#fdf6d7',ink,.65)+
+  path('M-11-4L3-5L12 0L3 4H-11Z','#88b4b3')+
+  path('M-3 0H6V4H-3Z',ink)+path('M-5-6H6L5 1H-5Z',roof,'#fff3c5',1)+
+  line('M0-5V-13M-4-9H3',ink,.85)+path('M1-13l6 1-6 2Z','#fa6d46')+
+  line('M-9 6H2L10 4','#e24f34',1.6),k,a)
+ const beacon=(x,y,k)=>at(x,y,ell(1,0,9,3,'#38505a')+
+  path('M-6 0L-4-21H4L6 0Q1 3-6 0Z','#fff6ce',ink,.7)+
+  path('M-5-8V-14H5V-8ZM-6-19V-22H6V-19Z','#ec5236')+
+  path('M1 1L2-20H4L6 0Z','#14334d55')+
+  path('M-4-22V-28H4V-22Z',lit?'#ffe988':'#a4eded',ink,1)+
+  path('M-6-28L0-33L6-28Z','#ec5236',ink,.8)+line('M0-33V-35M-2-4V-1',ink,1)+
+  (lit?ell(0,-25,9,8,'#ffe37555')+ell(0,-25,2,2,'#fffcd2'):''),k)
+ const house=(x,y,k,r)=>at(x,y,
+  path('M-14 0H14L20 4H-9Z','#594f4366')+
+  path('M-13 0V-12H12V0Z','#fff0c1',ink,.6)+
+  path('M-11-8H-3V-3H-11ZM0-8H6V0H0ZM8-8H11V-3H8Z',lit?'#ffb93e':'#305765')+
+  path('M-16-10L-10-18H9L16-10Z',r,ink,.6)+
+  line('M-11-18H10M-14-12H13','#ffecb5',1)+
+  line('M-6-17L-8-13M2-17V-13M7-17L9-13','#18384788',1.4),k)
+ // Three continuous coastal profiles. The contour bands follow the same datum.
+ const shore=port?'M-40 28L15 51L31 94L30 130L52 164L318 164L347 143L361 122H405':
+  bay?'M-40 51Q10 73 23 128T82 169Q120 163 152 169T231 168T290 167Q334 163 337 109T406 21':
+  'M-40 102L12 117L24 135L56 146L62 165L86 165L118 181L139 171L171 165L185 165L202 156L216 157L223 169L249 181L264 182L288 166L301 165L321 140L334 106L362 78H412'
+ const coast=shore+'V245H-40Z'
+ let out='<defs><linearGradient id="'+id+'" x1="0" y1="0" x2=".16" y2="1"><stop stop-color="'+deep+'"/><stop offset=".57" stop-color="'+blue+'"/><stop offset="1" stop-color="'+shoal+'"/></linearGradient></defs><g stroke-linecap="round" stroke-linejoin="round">'+rect('url(#'+id+')')
+ const band=(w,color,alpha)=>fade(alpha,line(shore,color,w))
+ out+=band(144,'#57ebde',.12)+band(98,'#38d5cf',.19)+band(60,'#51ffde',.25)+band(31,'#bcffce',.28)
+ out+=fade(.28,line('M-8 0Q43 25 94 22T208 12T369 60M-8 4Q37 31 90 28T212 18T372 72M0 42Q46 98 130 103T260 79T365 64',ice,.65))
+ let surf='',glow=''
+ for(let i=1;i<=86;i++){
+  const x=n(i,26,359),y=n(i,17,153),w=3+n(i,5,12)
+  surf+='M'+x+' '+y+'q'+w+' 2 '+(w+3)+' -1'
+  if(i<26&&sun)glow+='M'+((dawn?60:dusk?287:98)+n(i,3,85))+' '+n(i,6,118)+'h'+(1+n(i,2,11))
+ }
+ out+=fade(.27,line(surf,ice,.9))+fade(lit?.7:.55,line(glow,sunlit,1.3))
+ if(port){
+  out+=band(13,ice,.46)+path(coast,'#6a807d',ink,1)+line(shore,'#c7ceae',3.5)
+  out+=path('M-8 39L12 58L22 123L47 168H326L374 132V221H-8Z','#c8ba83')
+  out+=trees([[0,51,1.2],[9,70],[3,97,1.4],[8,115],[18,134],[14,151,1.4],[353,152,1.3],[355,124]])
+  out+=rocks([[18,49,.75],[1,31,1.1],[349,114,.67],[354,98,.4]])
+  out+=beacon(22,97,1)+boat(222,89,.76,-19,'#ec6440')+boat(106,149,.87,-90,'#2677b3')+boat(323,133,.75,-69,'#e46e38')
+  out+=path('M0 176H360V184H0Z','#907766')+line('M0 176H360M0 184H360','#ffeaac',1.2)
+  out+=repeat(3,i=>at(67+113*i,161,
+   path('M-10-10H11V14H-10Z','#25485a')+path('M-11-13H10V11H-11Z','#ca8748',ink,.8)+
+   line('M-10-11H9M-10-6H9M-10-1H9M-10 4H9M-10 9H9','#ffe1a0',1.65)+
+   line('M-10-13V-7M9-13V-7M-10 4V11M9 4V11','#6b4835',2.5)))
+  out+=repeat(13,i=>house(9+i*29,198+i%2*3,.92+i%3*.07,['#25576a','#b34e36','#3e6f7f'][i%3]))
+  out+=trees([[1,185,.65],[48,205,.76],[91,194,.7],[154,202,.8],[230,200,.75],[299,205],[356,188,.84]])
+  out+=boat(309,34,.56,14,'#137495')
+ }else if(bay){
+  out+=band(20,ice,.32)+band(7,ice,.81)+path(coast,sand)+line(shore,'#ffedb1',3)
+  out+=path('M-5 130Q15 174 74 187T212 186Q288 182 327 164L376 107V222H-5Z','#dcc272')
+  out+=path('M103 167Q150 171 134 184T156 207H138Q109 193 122 183T103 167','#49c6b5')
+  out+=line('M102 168Q145 175 129 183T141 201',ice,.9)
+  out+=rocks([[26,125,.91],[45,149,.44],[11,104,.52],[330,124,.7],[351,104,1.2],[235,164,.45],[247,158,.23]])
+  out+=trees([[5,103,1.5],[0,126,1.6],[15,148],[352,116,1.36],[355,136],[339,151,.8],[10,180,1.5],[50,197,1.2],[11,202,1.55],[79,202],[106,203],[160,204],[296,211,1.5],[343,197,1.64],[364,174,1.55]])
+  out+=ell(36,33,26,13,'#37c4b9')+ell(36,31,20,10,sand)+reef(48,33,.81)+grove(29,28,.77)+grove(39,23,.64)
+  out+=boat(280,62,.67,-27,'#f28435')+boat(208,166,.68,6,'#e66b38')
+  out+=repeat(16,i=>at(i<7?66+i*8:209+(i-7)*12,186+n(i,14,15),
+   path('M-4-6L0 0L-1-11L2-4L6-9L2 1H-1Z',leaf)+line('M-1 0l-5-5M2 0l1-5',tree,1.2)))
+  out+=repeat(21,i=>ell(30+n(i,15,306),175+n(i,23,16),1.7,.85,'#b3804c'))
+ }else{
+  out+=band(26,ice,.36)+band(7,ice,.83)+path(coast,'#28465e')
+  out+=path('M-6 119L13 127L20 139L43 147L51 155L37 181L26 170L17 149L1 157ZM58 166H84L111 182L97 194L72 178L59 181ZM143 172L173 167L181 180L172 191L157 180L130 195ZM190 165L208 157L218 164L221 173L205 190ZM278 175L312 161L305 182L288 184ZM320 145L337 110L368 82V170L343 159L333 179Z','#617e84')
+  out+=path('M-8 154L24 161L56 179L86 181L112 196L149 183L177 175L213 173L246 202L264 201L293 184L340 139L368 128V210H-8Z','#809276')
+  out+=rocks([[13,109,.88],[35,137,.6],[88,158,.6],[107,173,.55],[197,158,.44],[218,152,.73],[253,173,.57],[309,151,.74],[330,121,.85],[348,91,1.05],[332,78,.45],[64,55,1.03],[50,46,.53],[82,65,.42],[293,104,.77],[308,90,.42],[304,115,.34],[147,18,.49]])
+  out+=trees([[5,163,1.4],[22,183,1.5],[45,197],[98,208],[142,203,1.2],[178,191,.82],[192,196,1.2],[306,203,1.7],[330,175,1.57],[354,153],[356,188,1.6]])
+  out+=beacon(343,132,1.16)+boat(211,96,.61,-24,'#de472f')
+  out+=fade(.76,line('M-4 75Q8 104 36 110M4 77Q12 99 34 104M278 108Q285 123 309 123M51 72Q63 81 78 79M276 143Q297 133 318 113M281 150Q307 141 317 125M97 148Q134 172 165 145',ice,1.4))
+ }
+ if(sun)out+=fade(.82,repeat(7,i=>at((dawn?72:dusk?301:91)+n(i,7,43),5+n(i,11,73),path('M0-4L1-1L4 0L1 1L0 4L-1 1L-4 0L-1-1Z',sunlit),.54+.2*(i%3))))
+ out+=repeat(3,i=>at((bay?192:cape?18:121)+14*i,34+(i%2)*9,line('M-5-2Q-1-3 0 1Q1-2 5-3',ice,1.65),1-i*.15))
+ if(lit)out+=fade(night?.28:.12,rect(night?'#020e42':'#f45516'))
+ if(dawn)out+=fade(.1,rect('#ffffa6'))
+ if(grey||rain)out+=fade(rain?.32:.2,rect('#35485c'))
+ if(lit&& !bay){
+  const x=port?22:343,y=port?72:103
+  out+=at(x,y,fade(night?.21:.14,path(cape?'M0 0L-64-41L-74-18Z':'M0 0L57-42L67-18Z','#fff8b9'))+
+   ell(0,0,3,2,'#fff5a7')+line('M-8 0H8','#ffdf71',.8))
+ }
+ if(rain)out+=fade(.53,line(repeat(69,i=>'M'+n(i,5,368)+' '+n(i,8,204)+'l-3 6'),ice,.9))
+ return out+'</g>'
+}
+
+// Position names, focus distances, visual cues and behaviour are proposals.
+const places={
+ A:['汐風港','最初から','波紋の間隔を読む','ブリ 55 cm',[
+  ['桟橋の内側',12,'杭のそばの小さな輪。短く巻いた後、次の輪が開くまで待つ。'],
+  ['灯台前',28,'灯台の反射が切れる所。明るい帯を横切って、影の際で止める。'],
+  ['防波堤の先',54,'沖に走る一本の引き波。進む先に投げて、横から通す。']]],
+ B:['蒼海湾','魚市場 Lv.1','地形に沿って誘う','ブラックバス 55 cm',[
+  ['浅い浜',16,'浅瀬に散る銀の点。静かな群れの少し外に落とす。'],
+  ['流れ込み',30,'草の影が揺れる所。影の外へちょい巻きして、追い方を見る。'],
+  ['砂のかけ上がり',44,'海の色の境界線。底の砂が舞った位置で一度止める。']]],
+ C:['黒潮崎','にぎわい桟橋 Lv.2','潮と魚の進路を読む','クエ 100 cm',[
+  ['磯のくぼみ',20,'泡だまりを横切る群れ。すぐ沖に投げ、群れが戻る所で止める。'],
+  ['潮目の脇',34,'泡の筋が二つに割れる場所。速い側から緩い側へ通す。'],
+  ['沖根の正面',66,'白波が消える濃い青。岩から離れる魚と潜る魚を見分ける。']]]
+}
+const methods={mixed:'巻いて止める',slow:'ゆっくり巻く',stop:'止めて待つ',twitch:'ちょい巻き'}
+const notes={
+ aji:['小さな輪が連なる','二度つついた後の深い沈みで合わせる。短い走りの後に一巻き。','A',0],
+ tai:['大きな影が反転','止めた直後の聞き返すような引きを待つ。頭を振る瞬間は巻かない。','A',1],
+ bass:['岸から飛び出す波紋','短く跳ねさせて離す。跳躍の予兆で指を離し、着水後に巻く。','B',1],
+ buri:['沖を横切る太い筋','群れの前を一定速で通す。長い走りの直後が巻きどき。','A',2],
+ saba:['銀の筋が横切る','進路の先で短く止める。群れが向きを変えたら巻きすぎに注意。','A',0],
+ isaki:['沈む細かな泡','影と並行にゆっくり引く。短い抵抗が二度終わるまで待つ。','B',2],
+ hirame:['砂底がふわっと曇る','色の境で止める。底から浮き上がった直後の強い引きに備える。','B',2],
+ kanpachi:['細い白波が鋭く曲がる','急旋回の内側を通す。折り返しの予告を見て休む。','C',2],
+ kue:['岩際に重い渦が残る','岩の際で動きを止める。根へ潜る長い引きが緩んだら一巻き。','C',2]
+}
+const labels={
+ season:{spring:'春',summer:'夏',autumn:'秋',winter:'冬'},
+ time:{morning:'朝',noon:'昼',evening:'夕',night:'夜'},
+ weather:{sunny:'晴れ',cloudy:'曇り',rainy:'雨'},
+ bait:{worm:'標準',shrimp:'エビ',special:'特製'}
+}
+const zone=d=>d<23?'near':d<35?'mid':'far'
+const band={near:'近場',mid:'中距離',far:'沖'}
+const pad=s=>places[s.site][4][s.pos]
+function candidates(s){
+ const z=zone(pad(s)[1])
+ const list=fish.filter(f=>f.sites.includes(s.site)&&f.zones.includes(z)&&(f.id!=='kue'||s.bait==='special'))
+ return list.map(f=>({f,w:f.bait[s.bait]*f.season[s.season]*f.time[s.time]*f.weather[s.weather]}))
+  .sort((a,b)=>b.w-a.w||fish.indexOf(a.f)-fish.indexOf(b.f))
+}
+function target(id){
+ const f=fish.find(v=>v.id===id)
+ const peak=k=>Object.keys(labels[k]).sort((a,b)=>f[k][b]-f[k][a])[0]
+ return {site:notes[id][2],pos:notes[id][3],season:peak('season'),time:peak('time'),
+  weather:peak('weather'),bait:id==='kue'?'special':id==='kanpachi'||id==='hirame'||id==='bass'?'shrimp':'worm'}
+}
+
+const el=id=>document.getElementById(id)
+const init=()=>({site:'A',pos:0,season:'summer',time:'morning',weather:'sunny',bait:'worm'})
+let state=init(),memo=null,focusId=null,previousId=null
+const textOf=s=>[places[s.site][0],pad(s)[0],...Object.keys(labels).map(k=>labels[k][s[k]])].join(' · ')
+const plate=f=>{
+ const i=fish.indexOf(f)
+ return '<span class="plate" style="background-position:'+i%3*50+'% '+Math.floor(i/3)*50+'%" aria-hidden="true"></span>'
+}
+function tab(name){
+ document.querySelectorAll('main>section').forEach(v=>v.hidden=v.id!==name)
+ document.querySelectorAll('[data-page]').forEach(v=>v.setAttribute('aria-pressed',v.dataset.page===name))
+ window.scrollTo(0,0)
+}
+function draw(){
+ const s=state,[place,unlock,learn,boss,spots]=places[s.site]
+ const [title,d,hint]=pad(s)
+ document.querySelectorAll('[data-site]').forEach(v=>v.setAttribute('aria-pressed',v.dataset.site===s.site))
+ document.querySelectorAll('[data-pos]').forEach(v=>{
+  const i=Number(v.dataset.pos),[name,dist]=spots[i]
+  v.setAttribute('aria-pressed',i===s.pos)
+  v.setAttribute('aria-label',(i+1)+' '+name+' '+dist+'メートル')
+  if(v.parentNode.id==='stations')v.innerHTML=name+'<small>'+dist+' m</small>'
+ })
+ for(const k in labels)el(k).value=s[k]
+ const x=[67,180,293][s.pos],[tx,ty]=[[104,104],[162,67],[247,31]][s.pos]
+ const arc='M'+x+' 160 Q'+(x+tx)/2+' '+(ty-8)+' '+tx+' '+ty
+ el('chart').innerHTML=chart(s.site,s.time,s.weather,s.season)+
+  '<g fill="none" stroke-linecap="round"><path stroke="#062840" stroke-opacity=".5" stroke-width="3" d="'+arc+'"/>'+
+  '<path stroke="white" stroke-width="2" stroke-dasharray="3 5" d="'+arc+'"/>'+
+  '<g transform="translate('+tx+' '+ty+')"><ellipse rx="15" ry="8" stroke="white"/><ellipse rx="9" ry="5" stroke="#ffe999"/><circle r="3" fill="#ffbf40" stroke="#092941"/></g></g>'
+ el('chart').setAttribute('aria-label',textOf(s)+'、'+d+'メートルへのキャスト例')
+ el('access').textContent='解放　'+unlock+'　｜　主の目標　'+boss
+ const visibility={sunny:'光の切れ目を見る',cloudy:'影の輪郭を追う',rainy:'雨粒と違う引き波を探す'}
+ const access={worm:'標準餌は最初から',shrimp:'エビは魚市場 Lv.1',special:'特製は港まつり広場 Lv.1'}
+ el('condition').textContent=visibility[s.weather]+'　／　'+access[s.bait]
+ const list=candidates(s),prev=memo?candidates(memo):[]
+ el('summary').textContent=band[zone(d)]+'の候補　'+list.length+'種　/　'+(memo?'重みと記録からの差':'抽選の重み順')
+ if(!list.some(r=>r.f.id===focusId))focusId=list[0].f.id
+ el('baseline').hidden=!memo
+ if(memo){
+  const lost=prev.filter(a=>!list.some(b=>b.f===a.f)).map(a=>a.f.name)
+  el('baseline').innerHTML='<b>比較元</b>　'+textOf(memo)+' · '+fish.find(f=>f.id===previousId).name+(lost.length?'<br>候補から外れた魚　'+lost.join('・'):'')+'<button id="recall">この条件に戻す</button>'
+ }
+ const active=document.activeElement?.dataset?.pick
+ el('school').innerHTML=list.map(({f,w})=>{
+  const last=prev.find(a=>a.f===f),diff=last?+(w-last.w).toFixed(1):0
+  const delta=!last?'新規':diff===0?'同じ':(diff>0?'+':'')+diff.toFixed(1)
+  return '<button data-pick="'+f.id+'" aria-pressed="'+(f.id===focusId)+'"><span class="specimen">'+plate(f)+'</span><span>'+f.name+'<small>'+methods[f.method]+'</small></span><span class="score">'+w.toFixed(1)+(memo?'<small>'+delta+'</small>':'')+'</span></button>'
+ }).join('')
+ if(active&&active===focusId)document.querySelector('[data-pick="'+active+'"]').focus({preventScroll:true})
+ const f=list.find(a=>a.f.id===focusId).f
+ el('area').textContent=place+'　/　'+learn
+ el('mission').textContent=title+'　'+d+' m'
+ el('cue').innerHTML=hint+'<br><b>'+f.name+'なら　'+methods[f.method]+'</b>'
+ el('detail').innerHTML='<b>'+f.name+'　/　'+notes[f.id][0]+'</b><p>'+notes[f.id][1]+'</p>'
+}
+el('places').innerHTML=Object.keys(places).map(k=>'<button data-site="'+k+'">'+places[k][0]+'</button>').join('')
+el('stations').innerHTML=[0,1,2].map(i=>'<button data-pos="'+i+'"></button>').join('')
+el('pins').innerHTML=[67,180,293].map((x,i)=>'<button data-pos="'+i+'" style="left:'+x/3.6+'%;top:78.43%"><span>'+(i+1)+'</span></button>').join('')
+el('filters').innerHTML=Object.keys(labels).map((k,i)=>'<label>'+['季節','時間','天候','餌'][i]+'<select id="'+k+'">'+Object.entries(labels[k]).map(([v,label])=>'<option value="'+v+'">'+label+'</option>').join('')+'</select></label>').join('')
+el('catalog').innerHTML=fish.map(f=>'<button data-try="'+f.id+'">'+plate(f)+'<b>'+f.name+'</b><small>'+f.sites.map(k=>places[k][0]).join('・')+'</small><small>'+methods[f.method]+(f.id==='kue'?'　特製限定':'')+'　↗</small></button>').join('')
+el('filters').onchange=e=>{state[e.target.id]=e.target.value;draw()}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b)return
+ const a=b.dataset
+ if(a.page)return tab(a.page)
+ if(a.site)state.site=a.site
+ if(a.pos!==undefined)state.pos=Number(a.pos)
+ if(a.try){focusId=a.try;state=target(a.try);tab('map')}
+ if(a.pick)focusId=a.pick
+ if(b.id==='save'){memo={...state};previousId=focusId}
+ if(b.id==='recall'){state={...memo};focusId=previousId}
+ if(b.id==='reset'){state=init();focusId=previousId=memo=null}
+ draw()
+ if(a.try)document.querySelector('[data-site="'+state.site+'"]').focus({preventScroll:true})
+})
+draw()
+</script>
+</html>

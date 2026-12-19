@@ -1,0 +1,1 @@
+Atlas OK | 1296 conditions, 3504 weights match core, 144 maps, 9 reverse lookups

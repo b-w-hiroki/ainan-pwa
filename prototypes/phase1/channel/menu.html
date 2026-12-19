@@ -1,0 +1,37 @@
+<dialog id="quickMenu" aria-label="釣りメニュー">
+ <div class="seaHead">
+  <div class="wordmark">
+<svg viewBox="0 0 45 44" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <circle cx="23" cy="10" r="5" fill="#ffda6b" stroke="none"/>
+ <path d="M3 28 Q11 29 18 20 Q24 13 34 19 Q28 19 27 23 Q31 28 39 25 M6 33 Q11 36 19 31 T32 30 Q37 32 42 29 M13 38 Q18 40 24 36 T35 36"/>
+ <path d="M2 10 Q8 9 11 14 Q12 9 16 8 M33 6 Q36 6 37 9 Q39 5 43 5" stroke-width="1.8"/>
+</svg><div><b>AINAN</b><small id="sceneName">愛南の港</small></div></div>
+  <button id="menuClose" aria-label="閉じて釣りに戻る" autofocus>×</button>
+  <div class="tripStats">
+   <span id="menuLevel"></span><span id="menuThrow"></span>
+   <span><svg viewBox="0 0 36 22" fill="currentColor" aria-label="釣果"><path fill-rule="evenodd" d="M1 11Q10 0 20 4L16 1Q23 0 25 5L28 8L35 4L34 11L35 18L28 14Q24 18 17 18L20 21L13 18Q6 17 1 11M7 10a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"/></svg><b id="score">0</b>尾</span>
+  </div>
+ </div>
+ <div class="menuBody">
+  <div class="menuActions">
+   <button id="gearPort"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#b-tackle" width="64" height="64"/></svg>装備</button>
+   <button id="journalButton"><svg viewBox="0 0 44 44" stroke="#123f52" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+    <path fill="#f8ebc4" d="M7 9q0-4 5-4h23v34H12q-5 0-5-5Z"/><path fill="#fff" d="M10 12h27v26H10q-4-3 0-6Z"/>
+    <path fill="#39afb3" d="M8 10q0-4 4-4h24v26H12q-3 0-4 3Z"/><path stroke="#0b5364" d="M13 7v25"/><path fill="#ffca57" d="M19 19q6-8 11-1l3-2v7l-3-2q-5 5-11-2Z"/><path fill="#f88b4e" d="M24 32v8l3-2 3 2v-8Z"/></svg>手帖</button>
+   <button id="again" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8a9 9 0 1 1 0 9M4 2v6h6"/></svg>回収</button>
+  </div>
+  <div id="pauseHint"></div>
+  <details id="drillChoices">
+   <summary>アタリの練習</summary>
+   <p>赤い先が消えたら水面をタップ。練習は釣果や投数に含まれません。</p>
+   <div class="drillPick">
+    <button id="drillAji"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-aji" width="160" height="90"/></svg>アジ</button>
+    <button id="drillTai"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-tai" width="160" height="90"/></svg>マダイ</button>
+    <button id="drillMix"><svg viewBox="0 0 64 36" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9h6c14 0 14 18 28 18h6m-6-6 6 6-6 6M12 27h6q6 0 10-6m8-6q5-6 10-6h6m-6-6 6 6-6 6"/></svg>おまかせ</button>
+   </div>
+  </details>
+  <label class="detailsRow"><span>詳しい表示<small>距離・合わせの残り時間・操作のヒント</small></span><input type="checkbox" role="switch" id="detailToggle"></label>
+  <button id="help">遊び方と設定<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button id="resume">釣りに戻る</button>
+ </div>
+</dialog>

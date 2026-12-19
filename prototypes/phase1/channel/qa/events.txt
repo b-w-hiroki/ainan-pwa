@@ -1,0 +1,59 @@
+js: STAGE 0 cast 2
+js: STAGE 19 drone 2x 60.0 2
+js: STAGE 49 drone 2x 69.0 2
+js: STAGE 72 scope 2x 69.0 2
+js: STAGE 89 scope 4x 69.0 2
+js: STAGE 117 cast locked 2
+js: STAGE 140 cast held 2
+js: STAGE 152 flight locked 2
+js: SFX 152 cast 0
+js: SFX 156 click 0
+js: SFX 159 click 1
+js: SFX 161 click 2
+js: SFX 164 click 3
+js: SFX 166 click 4
+js: SFX 169 click 5
+js: SFX 172 click 6
+js: SFX 175 click 7
+js: SFX 177 click 8
+js: SFX 180 click 9
+js: SFX 183 click 10
+js: SFX 186 click 11
+js: SFX 189 click 12
+js: SFX 192 click 13
+js: SFX 195 click 14
+js: SFX 198 click 15
+js: SFX 202 click 16
+js: SFX 205 click 17
+js: STAGE 207 retrieve locked 2
+js: SFX 207 splash 0
+js: SFX 227 reel 0
+js: SFX 233 reel 1
+js: STAGE 254 bite locked 2
+js: SFX 257 nibble 0
+js: SFX 270 nibble 3
+js: STAGE 284 hit locked 2
+js: SFX 284 hit 0
+js: STAGE 292 fight locked 2
+js: SFX 292 hook 0
+js: SFX 297 reel 2
+js: SFX 304 reel 7
+js: SFX 311 reel 11
+js: SFX 318 reel 15
+js: SFX 336 rage 0
+js: SFX 353 rage 1
+js: SFX 371 rage 2
+js: SFX 388 rage 3
+js: SFX 396 reel 61
+js: SFX 396 opening 0
+js: SFX 403 reel 66
+js: SFX 410 reel 70
+js: SFX 417 reel 74
+js: SFX 424 reel 78
+js: SFX 431 reel 82
+js: SFX 438 reel 86
+js: SFX 445 reel 91
+js: STAGE 445 result locked 3
+js: SFX 445 win 0
+js: STAGE 488 journal 3
+js: STAGE 583 cast locked 3

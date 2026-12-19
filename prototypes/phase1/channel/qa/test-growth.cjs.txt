@@ -1,0 +1,14 @@
+Growth configurations 3360 seeded launches 10080
+Reward, retained target, trial rollback and re-equipping OK
+69 m ripple, straight release at 500 ms (synthetic, 1000 trials per kit)
+start mean distance m 1.256 within 1 m 275 within 3.8 m 1000
+3 fish mean distance m 1.184 within 1 m 307 within 3.8 m 1000
+21 fish mean distance m 0.754 within 1 m 791 within 3.8 m 1000
+max gear only mean distance m 0.837 within 1 m 646 within 3.8 m 1000
+21 fish + max gear mean distance m 0.335 within 1 m 1000 within 3.8 m 1000
+69 m ripple, straight release at 250 ms (synthetic, 1000 trials per kit)
+start mean distance m 3.075 within 1 m 0 within 3.8 m 740
+3 fish mean distance m 2.900 within 1 m 0 within 3.8 m 821
+21 fish mean distance m 1.847 within 1 m 65 within 3.8 m 1000
+max gear only mean distance m 2.052 within 1 m 39 within 3.8 m 1000
+21 fish + max gear mean distance m 0.821 within 1 m 726 within 3.8 m 1000

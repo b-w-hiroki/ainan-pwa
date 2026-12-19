@@ -1,0 +1,25 @@
+caught 0 マダイ
+caught 500 マダイ
+caught 1500 アジ
+A hold, explicit wait, missed HIT passed
+cancel, second finger, duplicate wait, escape, short tap, return passed
+B boundary x4 and single swipe passed
+72 camera paths, 16 ms simulation {
+  samples: 7608,
+  retSamples: 43368,
+  worstX: 9.999778703111986,
+  worstY: 0.05499901342560559,
+  maxLandingStep: 2.000473895686086,
+  retErr: 5.684341886080802e-14
+}
+fish drawn once and in frame through fight 972
+all target depths reachable [
+  [ 12, 'aji' ],
+  [ 26, 'aji' ],
+  [ 40, 'tai' ],
+  [ 54, 'aji' ],
+  [ 69, 'tai' ]
+]
+325 casts, 500 ms reel, 10 s wait { bite: 273, noBite: 52, extraReelBites: 52, offscreenCueSamples: 330 }
+pointer direction and twitch tracking passed
+example offscreen { d: 70, a: -9, elapsed: 110, cue: '右から接近 ▶' }

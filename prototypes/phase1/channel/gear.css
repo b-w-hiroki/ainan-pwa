@@ -1,0 +1,134 @@
+
+#gearPort{background:#062f4ed9;border:1px solid #d6f6f4ae;box-shadow:0 2px 12px #00122526;padding:0 14px 0 10px;color:#fffcf1;border-radius:25px;margin-right:8px;font-size:14px}
+#gearPort svg,#ranks #gearScout svg{width:31px;height:31px;margin-right:5px;stroke:none;fill:initial}
+#ranks #gearScout{background:#0b374eeb;border-color:#89cde062;color:#fff9e4;border-radius:14px;padding:0 12px 0 7px}
+#ranks #gearScout span{font-size:14px;letter-spacing:0;padding:0 9px 0 0;color:inherit}
+#ranks #gearScout #scRod{border-left:1px solid #99d5e875;padding:0 0 0 10px;color:#c4e5f2;font-size:13px}
+#ranks #gearScout b{margin-left:auto;font-size:14px;color:#ffdc67}
+#scSize{font-size:28px}
+#gearDialog{--sea:#09675f;--side:18px;--paper:#f9f7eb;position:fixed;left:0;right:0;top:0;bottom:0;border:0;overflow:hidden;margin:auto;padding:0;line-height:1.45;max-height:calc(100vh - 32px);width:min(94vw,408px);color:#103d4c;background:var(--paper);border-radius:24px;box-shadow:0 19px 90px #021629a6;color-scheme:light}
+#gearDialog[open]{display:flex;flex-direction:column}
+#gearDialog::backdrop{background:#00172d9f;backdrop-filter:blur(4px)}
+#gearDialog button{background:none;width:auto;line-height:1.25;border-radius:14px;font-size:14px}
+#gearDialog button:active{transform:translateY(1px)}
+#gearHead{position:relative;flex:none;background:#073549 center 46% /cover;color:#fffcf1;padding:17px var(--side) 14px}
+#gearTitle{font:900 22px/1.2 var(--serif);letter-spacing:2px;color:#fffdeb}
+#gearDialog #gearCancel{position:absolute;right:5px;top:3px;color:#fffbef;font:400 27px/1 var(--type);border-radius:50%}
+#gearCancel:focus-visible{outline-offset:-5px}
+#comparison{margin-top:18px}
+#targetDistance{font-size:14px;letter-spacing:.05em}
+.newRadius{font:italic bold 23px/1.05 var(--serif);color:#ffe27d;margin:1px 0 6px}
+#newRadius{font-size:46px;letter-spacing:-1px}
+#onCentre{font-size:14px}
+#compareText{font-size:12px;color:#c1edf4;margin-top:6px}
+#targetRings{width:35%;position:absolute;right:5%;top:53%;transform:translateY(-46%)}
+#gearBody{padding:0 var(--side);overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin;flex:1 1 auto;min-height:0}
+.skillLine,.rodUpgrade,.gearLabel{display:flex;align-items:center}
+.skillLine{padding:16px 0;border-bottom:1px solid #0a385627;font-size:15px}
+#gearDialog .badge{width:46px;height:46px;flex-shrink:0}
+.skillLine svg{margin-right:9px}
+.skillLine small{display:block;font-size:12px;color:#4a6772;margin-top:3px}
+#gearDialog #tryMaster{margin-left:auto;border:1px solid #16857c;color:#09675f;padding:0 11px;border-radius:22px;font-size:13px}
+#gearDialog #tryMaster[aria-pressed=true]{background:var(--sea);color:white}
+.gearLabel{margin:17px 0 8px;font-size:15px}
+.gearLabel span{font-size:12px;margin-left:auto;color:#4a6772;font-weight:500}
+.rodLine,.itemLine{display:grid;grid-template-columns:repeat(3,1fr);grid-gap:8px}
+.itemLine{grid-template-columns:repeat(2,1fr);padding-bottom:3px}
+#gearDialog .rodLine button,#gearDialog .itemLine button{flex-direction:column;background:#fffefa;border:1px solid #b6c7be;font-size:13px;padding:6px 2px 10px}
+#gearDialog .itemLine button{padding:3px 2px 9px}
+#gearDialog .rodLine .badge{width:54px;height:54px}
+#gearBody .rodLine [aria-pressed=true],#gearBody .itemLine [aria-pressed=true]{background:#e0f3e6;color:#095c54;border-color:var(--sea);box-shadow:inset 0 0 0 1px var(--sea)}
+.rodLine [aria-pressed=true]:after,.itemLine [aria-pressed=true]:after{content:'✓';position:absolute;right:5px;top:5px;background:var(--sea);color:white;font-size:12px;line-height:18px;width:18px;border-radius:50%}
+.rodUpgrade{margin-top:10px;background:#e9ebdb;border-radius:25px}
+#gearDialog .rodUpgrade button{background:#0b495c;color:#fffffa;border-radius:50%;font:700 21px var(--type)}
+#gearDialog .rodUpgrade button:disabled{background:#d6dece;color:#69868b}
+#rodLevel{margin-left:20px;font:bold italic 21px var(--serif)}
+#pips{display:flex;flex:auto;margin:0 18px}
+#pips i{height:10px;background:#c5d0c4;flex:auto;transform:skew(-14deg);margin-left:4px;border-radius:2px}
+#pips .lit{background:#0b8470}
+.gearFoot{flex:none;padding:16px var(--side) 20px}
+#gearDialog #gearApply{background:linear-gradient(#ffe696,#ffce57);color:#063149;font-size:16px;width:100%;box-shadow:0 3px 0 #ca913a;border-radius:25px;min-height:48px}
+@media(max-width:370px),(max-height:680px){
+ #gearDialog{--side:12px;max-height:96vh;border-radius:16px}
+ #gearHead{padding-top:11px;padding-bottom:10px}
+ #gearTitle{font-size:18px}
+ #comparison{margin-top:10px}
+ #newRadius{font-size:35px}
+ #targetDistance,#onCentre{font-size:12px}
+ #compareText{font-size:11px;margin-top:4px}
+ #targetRings{max-width:97px;top:55%}
+ .skillLine{padding:9px 0;font-size:13px}
+ .skillLine svg{margin-right:4px}
+ .skillLine small{font-size:11px}
+ #gearDialog .badge,#gearDialog .rodLine .badge{width:38px;height:38px}
+ #gearDialog #tryMaster{padding:0 7px;font-size:12px}
+ .gearLabel{margin:10px 0 6px;font-size:13px}
+ .gearLabel span{font-size:11px}
+ #gearDialog .rodLine button,#gearDialog .itemLine button{font-size:12px;padding:3px 1px 6px}
+ .rodUpgrade{margin-top:7px}
+ .gearFoot{padding:9px var(--side) 12px}
+ #gearDialog #gearApply{min-height:44px}
+ #scSize{font-size:22px}
+ #gearPort{padding:0 10px 0 7px;font-size:13px}
+ #ranks #gearScout span,#ranks #gearScout #scRod,#ranks #gearScout b{font-size:12px}
+ #ranks #gearScout span{padding-right:6px}
+ #ranks #gearScout #scRod{padding-left:6px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #gearDialog[open]{display:grid;width:min(96vw,660px);grid-template-columns:37% 63%;grid-template-rows:minmax(0,1fr) auto;height:min(96vh,430px)}
+ #gearHead{grid-row:1/3;padding-top:25px}
+ #gearDialog #gearCancel{top:2px;right:1px}
+ #comparison{margin-top:20px}
+ #targetRings{position:static;display:block;margin:12px auto 0;width:50%;transform:none}
+ #scSize{font-size:18px}
+ #ranks #gearScout{padding:0 4px}
+ #ranks #gearScout svg{display:none}
+ #ranks #gearScout b{font-size:11px}
+}
+@media(max-height:420px) and (orientation:landscape){#targetRings{width:min(86px,26vh)}}
+#gearTitle:focus{outline:none}
+main[data-phase=cast] #tag{letter-spacing:0}
+
+@supports (height:100dvh){
+ #gearDialog{max-height:calc(100dvh - 24px - env(safe-area-inset-top) - env(safe-area-inset-bottom));top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom)}
+}
+
+/* Pin the fitted outfit above the scrolling controls, including on short phones. */
+#gearHead{background:#053649;isolation:isolate;overflow:hidden;padding:18px 10px 16px 48%;min-height:194px}
+#gearPreview{z-index:-2;width:51%;height:100%;object-fit:cover;object-position:40% 39%;pointer-events:none}
+#gearHead:after{content:"";position:absolute;top:0;left:0;right:0;bottom:0;background:linear-gradient(90deg,transparent 35%,#05364955 41%,#053649 48%,#042f42);pointer-events:none;z-index:-1}
+#gearTitle{font-size:19px;letter-spacing:.07em;color:#ffebac}
+#comparison{margin-top:16px}
+#targetDistance,#onCentre{font-size:13px;letter-spacing:0}
+#newRadius{font-size:39px}
+#gearDialog #gearCancel{right:2px;top:3px}
+.skillLine #targetRings{position:static;flex:none;width:47px;max-width:none;transform:none;background:#115060;border-radius:50%;padding:1px}
+#gearDialog #gearBody{touch-action:pan-y}
+#gearBody *{touch-action:pan-y}
+#scenery{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding-bottom:4px}
+#gearDialog #scenery button{display:block;background:#fffcf5;border:1px solid #b4c6bf;color:#143947;font-size:12px;overflow:hidden;border-radius:10px}
+#scenery canvas{position:static;display:block;width:100%;height:38px;object-fit:cover;pointer-events:none}
+#scenery span{display:block;padding:5px 0}
+#gearDialog #scenery button[aria-pressed=true]{background:#09675f;border-color:#09675f;color:white}
+#scenery button:disabled canvas{filter:saturate(.32) brightness(.73)}
+#gearDialog #scenery button:disabled{color:#4e6270}
+@media(max-width:370px),(max-height:680px){
+ #gearHead{padding-top:12px;padding-bottom:12px;min-height:152px}
+ #gearTitle{font-size:16px}
+ #comparison{margin-top:10px}
+ #newRadius{font-size:31px}
+ #targetDistance,#onCentre{font-size:12px}
+ .skillLine #targetRings{width:36px}
+ #scenery canvas{height:30px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #gearHead{padding:0 8px 8px;text-align:center;display:flex;flex-direction:column;justify-content:flex-end;min-height:0}
+ #gearPreview{width:100%;height:calc(100% - 124px);object-fit:contain;object-position:50% 50%}
+ #gearHead:after{background:linear-gradient(transparent 50%,#053649 70%)}
+ #gearTitle{font-size:15px}
+ #gearDialog #gearCancel{background:#042333bd;top:1px;right:2px}
+ #comparison{margin-top:2px}
+ #newRadius{font-size:29px}
+ #targetDistance,#onCentre{font-size:12px}
+ #compareText{margin-top:2px}
+}

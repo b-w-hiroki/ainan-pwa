@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>AINAN ｜ 釣り場と魚の手帖</title>
+<style>@css@</style>
+<header>
+ <div class="wrap mast">
+  <svg width="45" height="44" viewBox="0 0 52 46" aria-hidden="true"><circle cx="26" cy="18" r="10" fill="#ffce74"/><g stroke="white" stroke-width="2.6" fill="none" stroke-linecap="round"><path d="M3 5q5 0 8 5 2-5 7-5m18 1q3 0 5 3 2-3 6-3"/><path fill="#103e4d" d="M2 27q8-7 16-2t16 0t16 0v9H2"/><path d="M2 34q8-7 16-2t16 0t16 0M8 39q6-4 12 0t16 0"/></g></svg>
+  <div><i>AINAN</i><small>FIELD NOTES　/　01</small></div>
+  <h1>釣り場と魚の手帖</h1><b>設計案</b>
+ </div>
+ <nav class="wrap" aria-label="手帖のページ">
+  <button data-page="map" aria-pressed="true">釣り場で探す</button>
+  <button data-page="fish" aria-pressed="false">魚から探す</button>
+  <button data-page="voyage" aria-pressed="false">遊びの広がり</button>
+ </nav>
+</header>
+<main class="wrap">
+<section id="map">
+ <div class="grid">
+  <div>
+   <div class="row" id="places"></div>
+   <div class="art"><svg id="chart" viewBox="0 0 360 204" role="img"></svg><div id="pins"></div></div>
+   <div class="row" id="stations"></div>
+   <article class="field">
+    <div class="eyebrow" id="area"></div><h2 id="mission"></h2><p id="cue"></p>
+    <p id="access"></p>
+   </article>
+  </div>
+  <div>
+   <div id="filters"></div>
+   <div id="condition"></div>
+   <div class="compare"><button id="save">比較元にする</button><button id="reset">初期に戻す</button></div>
+   <div id="baseline" hidden></div>
+   <div class="catch" aria-live="polite">
+    <div class="eyebrow" id="summary"></div>
+    <div id="school"></div>
+    <div id="detail"></div>
+   </div>
+   <details><summary>数値の読み方と本編との違い</summary>
+    <p>数値は、魚影の抽選に使う相対的な重みです。選択した地点と距離帯で候補を絞り、本編の希少度・季節・時刻・天気・餌の係数を掛けています。同じ候補内で数値が大きいほど選ばれやすく、実際に釣れる確率は示しません。候補が一つの場所では、重みが変わっても順位は変わりません。</p>
+    <p>本編は魚影の初期位置で距離帯を判定します。この手帖では足場ごとに目安の一点を固定し、その帯だけを比較します。時刻と天気の手動指定、立ち位置と魚の予兆は企画用です。ゲームの時刻やセーブは変わりません。</p>
+   </details>
+  </div>
+ </div>
+</section>
+<section id="fish" hidden>
+ <div class="eyebrow">SPECIES　/　09</div><h2>今日は何を狙う？</h2>
+ <p>魚を選ぶと、狙える足場と好条件の一例を地図で開きます。そこから一つだけ条件を変えてみてください。</p>
+ <div id="catalog"></div>
+ <p class="muted">9種は本編の魚データを参照。絵は開発用のイメージです。黒潮崎のクエには特製まき餌が必要です。</p>
+</section>
+<section id="voyage" hidden>
+ <div class="eyebrow">PROGRESSION　/　01 — 04</div><h2>一投から、港の一年へ。</h2>
+ <p>見つけたことを手帖に残し、次の一投で確かめる。遊ぶ時間に合わせ、狙いを変えられる構成です。</p>
+ <div class="chapters">
+  <article><em>01　操作</em><h3>一尾を釣る</h3><p>汐風港の内側で、小さな輪を見て待つ。逃げられても手帖から同じ位置へ投げ直し、巻く時間だけ変える。まずは波紋と沈みで釣れるように。</p><button data-try="aji">アジの一投を見る</button></article>
+  <article><em>02　観察</em><h3>一歩移って、魚を替える</h3><p>灯台前では反射と影の境に注目。桟橋で身につけた止め方を使い、マダイの反転を待つ。キャストを上達させると、細い境目にも繰り返し通せる。</p><button data-try="tai">灯台前の夕方を見る</button></article>
+  <article><em>03　町と装備</em><h3>釣果が次の旅を開く</h3><p>魚市場を育てて蒼海湾へ。港に揚げた魚が店先に並び、次の狙いを教えてくれる。釣り場は町、着水のブレは腕と装備、服と港の景色は釣果で変える。</p><button data-try="hirame">冬の砂底を見る</button></article>
+  <article><em>04　再訪</em><h3>知っている場所に、別の宿題</h3><p>黒潮崎の昼に岩の位置を覚え、夜に特製まき餌でクエへ挑む。釣れなくても渦を見た場所が残る。季節の課題は手帖から再挑戦できる設計に。</p><button data-try="kue">秋の夜の沖根を見る</button></article>
+ </div>
+ <details open><summary>企画の境界</summary><p>単体試作v9では港1か所でアジ・マダイを狙えます。衣装と港の景色は6・12・21尾で変化。本編には3釣り場、9魚種、町と時刻・天気の仕組みがあります。ここで比較する9つの足場、魚ごとの予兆、町の反応と再訪課題は追加案です。</p></details>
+</section>
+</main>
+<footer class="wrap">AINAN　·　設計比較用　／　実際の釣り場の案内や天気予報には使えません。</footer>
+<script>@script@</script>
+</html>

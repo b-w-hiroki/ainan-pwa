@@ -1,0 +1,148 @@
+survey-test 390 844 PASS
+js: SURVEY-OK 390 844 16 layouts 101 button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear
+log-test 390 844 PASS
+js: LOG-OK 390 844 5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary
+pageqa 390 844 PASS
+js: QA-OK 390 844 cast 5
+js: QA-OK 390 844 charge 3
+js: QA-OK 390 844 flight 2
+js: QA-OK 390 844 retrieve 6
+js: QA-OK 390 844 bite 2
+js: QA-OK 390 844 hit 3
+js: QA-OK 390 844 fight 3
+js: QA-OK 390 844 rage 3
+js: QA-OK 390 844 result 3
+book-test 390 844 PASS
+js: BOOK-OK 390 844 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+reload 390 844 PASS
+js: RELOAD-WRITE 1 saved 69.02897942168927
+js: RELOAD-OK 1 true false 69.02897942168927 0.14
+extra 390 844 PASS
+js: EXTRA-OK 390 844 help, A, motion, mute, near cast, hook, aji, return
+pageqa 844 390 PASS
+js: QA-OK 844 390 cast 5
+js: QA-OK 844 390 charge 3
+js: QA-OK 844 390 flight 2
+js: QA-OK 844 390 retrieve 6
+js: QA-OK 844 390 bite 2
+js: QA-OK 844 390 hit 3
+js: QA-OK 844 390 fight 3
+js: QA-OK 844 390 rage 3
+js: QA-OK 844 390 result 3
+survey-test 844 390 PASS
+js: SURVEY-OK 844 390 16 layouts 101 button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear
+log-test 844 390 PASS
+js: LOG-OK 844 390 5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary
+extra 844 390 PASS
+js: EXTRA-OK 844 390 help, A, motion, mute, near cast, hook, aji, return
+book-test 844 390 PASS
+js: BOOK-OK 844 390 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+survey-test 932 430 PASS
+js: SURVEY-OK 932 430 16 layouts 101 button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear
+pageqa 932 430 PASS
+js: QA-OK 932 430 cast 5
+js: QA-OK 932 430 charge 3
+js: QA-OK 932 430 flight 2
+js: QA-OK 932 430 retrieve 6
+js: QA-OK 932 430 bite 2
+js: QA-OK 932 430 hit 3
+js: QA-OK 932 430 fight 3
+js: QA-OK 932 430 rage 3
+js: QA-OK 932 430 result 3
+log-test 932 430 PASS
+js: LOG-OK 932 430 5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary
+extra 932 430 PASS
+js: EXTRA-OK 932 430 help, A, motion, mute, near cast, hook, aji, return
+book-test 932 430 PASS
+js: BOOK-OK 932 430 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+survey-test 320 480 PASS
+js: SURVEY-OK 320 480 16 layouts 101 button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear
+pageqa 320 480 PASS
+js: QA-OK 320 480 cast 5
+js: QA-OK 320 480 charge 3
+js: QA-OK 320 480 flight 2
+js: QA-OK 320 480 retrieve 6
+js: QA-OK 320 480 bite 2
+js: QA-OK 320 480 hit 3
+js: QA-OK 320 480 fight 3
+js: QA-OK 320 480 rage 3
+js: QA-OK 320 480 result 3
+log-test 320 480 PASS
+js: LOG-OK 320 480 5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary
+extra 320 480 PASS
+js: EXTRA-OK 320 480 help, A, motion, mute, near cast, hook, aji, return
+book-test 320 480 PASS
+js: BOOK-OK 320 480 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+survey-test 360 640 PASS
+js: SURVEY-OK 360 640 16 layouts 101 button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear
+pageqa 360 640 PASS
+js: QA-OK 360 640 cast 5
+js: QA-OK 360 640 charge 3
+js: QA-OK 360 640 flight 2
+js: QA-OK 360 640 retrieve 6
+js: QA-OK 360 640 bite 2
+js: QA-OK 360 640 hit 3
+js: QA-OK 360 640 fight 3
+js: QA-OK 360 640 rage 3
+js: QA-OK 360 640 result 3
+log-test 360 640 PASS
+js: LOG-OK 360 640 5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary
+extra 360 640 PASS
+js: EXTRA-OK 360 640 help, A, motion, mute, near cast, hook, aji, return
+book-test 360 640 PASS
+js: BOOK-OK 360 640 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+survey-test 430 932 PASS
+js: SURVEY-OK 430 932 16 layouts 101 button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear
+pageqa 430 932 PASS
+js: QA-OK 430 932 cast 5
+js: QA-OK 430 932 charge 3
+js: QA-OK 430 932 flight 2
+js: QA-OK 430 932 retrieve 6
+js: QA-OK 430 932 bite 2
+js: QA-OK 430 932 hit 3
+js: QA-OK 430 932 fight 3
+js: QA-OK 430 932 rage 3
+js: QA-OK 430 932 result 3
+log-test 430 932 PASS
+js: LOG-OK 430 932 5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary
+extra 430 932 PASS
+js: EXTRA-OK 430 932 help, A, motion, mute, near cast, hook, aji, return
+book-test 430 932 PASS
+js: BOOK-OK 430 932 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+survey-test 568 320 PASS
+js: SURVEY-OK 568 320 16 layouts 101 button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear
+pageqa 568 320 PASS
+js: QA-OK 568 320 cast 5
+js: QA-OK 568 320 charge 3
+js: QA-OK 568 320 flight 2
+js: QA-OK 568 320 retrieve 6
+js: QA-OK 568 320 bite 2
+js: QA-OK 568 320 hit 3
+js: QA-OK 568 320 fight 3
+js: QA-OK 568 320 rage 3
+js: QA-OK 568 320 result 3
+log-test 568 320 PASS
+js: LOG-OK 568 320 5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary
+book-test 568 320 PASS
+js: BOOK-OK 568 320 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+extra 568 320 PASS
+js: EXTRA-OK 568 320 help, A, motion, mute, near cast, hook, aji, return
+survey-test 1280 800 PASS
+js: SURVEY-OK 1280 800 16 layouts 101 button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear
+log-test 1280 800 PASS
+js: LOG-OK 1280 800 5 catches, free return, latest 5, selected target, resumed kit, trial cleared, 1m boundary
+pageqa 1280 800 PASS
+js: QA-OK 1280 800 cast 5
+js: QA-OK 1280 800 charge 3
+js: QA-OK 1280 800 flight 2
+js: QA-OK 1280 800 retrieve 6
+js: QA-OK 1280 800 bite 2
+js: QA-OK 1280 800 hit 3
+js: QA-OK 1280 800 fight 3
+js: QA-OK 1280 800 rage 3
+js: QA-OK 1280 800 result 3
+extra 1280 800 PASS
+js: EXTRA-OK 1280 800 help, A, motion, mute, near cast, hook, aji, return
+book-test 1280 800 PASS
+js: BOOK-OK 1280 800 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+Passed 41 / 41
