@@ -1973,7 +1973,22 @@ const Environment19=(()=>{
    return Math.atan2(scene.drawX,-scene.drawY)
   return scene.angle
  }
- return {profiles,profile,maxCarry,select,drift,bearing}
+ // Predict six seconds of passive waiting from the centre of the mark.
+ // Same 16 ms drift integrator and radial bounds; this does not move g.
+ let memo=null,memoKey=''
+ function forecast(plan,id){
+  if(!plan||profile(id)===profiles.calm)return null
+  const key=[plan.d,plan.theta,id].join(':')
+  if(memoKey===key)return memo
+  const x=plan.d*Math.sin(plan.theta),y=-plan.d*Math.cos(plan.theta)
+  const ghost={phase:'retrieve',condition:id,x,y,driftCarry:0}
+  for(let t=0;t<6000;t+=16)drift(ghost,Math.min(16,6000-t),1)
+  memoKey=key
+  memo=Object.freeze({d:Math.hypot(ghost.x,ghost.y),theta:Math.atan2(ghost.x,-ghost.y),
+   metres:Math.hypot(ghost.x-x,ghost.y-y),seconds:6})
+  return memo
+ }
+ return {profiles,profile,maxCarry,select,drift,bearing,forecast}
 })()
 
 const cap=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,u)=>a+(b-a)*u,smooth=x=>{x=cap(x);return x*x*(3-2*x)}
@@ -4581,7 +4596,8 @@ function updateScoutChrome(){
  $('choose').disabled=!valid
  fill('chooseText',valid?'ここを狙う':'射程外')
  const ordinal=n<0?0:1+scout.fishies.filter(f=>atFish(f).d<p.d-.001).length
- fill('tip',spot+'、'+p.d.toFixed(1)+' m'+(!valid?'、射程外。立ち位置か狙いを変更':n<0?'':'、波紋 '+ordinal+' / '+scout.fishies.length))
+ const forecast=valid?Environment19.forecast(p,g.condition):null
+ fill('tip',spot+'、'+p.d.toFixed(1)+' m'+(!valid?'、射程外。立ち位置か狙いを変更':n<0?'':'、波紋 '+ordinal+' / '+scout.fishies.length)+(forecast?'、'+Environment19.profile(g.condition).name+'、6秒後の流れ約'+forecast.metres.toFixed(1)+' m':''))
  $('nearWave').disabled=!nearestWave(-1)
  $('farWave').disabled=!nearestWave(1)
 }
@@ -4657,6 +4673,32 @@ function atFish(f){
 }
 function halo(px,py,r,a,b,col,l){
  c.beginPath();c.arc(px,py,r,a,b);c.strokeStyle=col;c.lineWidth=l;c.stroke()
+}
+// The turquoise ghost is the float after six seconds of waiting, not a
+// change to the gold landing-error envelope or a promised fish location.
+function driftGhost(p,convert,L){
+ if(!Spots.reachable(p))return
+ const next=Environment19.forecast(p,g.condition)
+ if(!next||next.metres<.03)return
+ const [x,y]=convert(p),[nx,ny]=convert(next),dx=nx-x,dy=ny-y,d=Math.hypot(dx,dy)
+ if(d<2)return
+ const ux=dx/d,uy=dy/d
+ c.save()
+ // Underlay keeps cyan readable on bright reflected clouds. No hit cue.
+ line(x,y,nx,ny,'#062e45bd',3.6)
+ c.setLineDash([3,3])
+ line(x,y,nx,ny,'#98f9ef',1.5)
+ c.setLineDash([])
+ if(d>=7){
+  for(const side of [-1,1])line(nx,ny,nx-ux*5+uy*side*3,ny-uy*5-ux*side*3,'#b8fff1',1.6)
+ }
+ ellipse(nx,ny,3.4,3.4,'#043c54')
+ ellipse(nx,ny,2.4,2.4,'#a0ffee',1.2)
+ if(!$('scPanel').hidden&&L.high>=120&&d>=8){
+  const side=nx>195?-1:1
+  label(cap(nx+side*33,42,348),cap(ny+16,L.y1+14,L.y2-13),'6秒後',10,'#bafff0','#06364ac9')
+ }
+ c.restore()
 }
 function markField(p,convert,bracket=8){
  const [x,y]=convert(p),w=Aim6.size(p.d,p.rate)/2
@@ -4803,6 +4845,7 @@ function droneWater(L,p,t,still){
  fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233caf')
  c.fillStyle=fade;c.fillRect(0,y2-22,390,viewHeight-y2+22)
  markField(p,loc,6)
+ driftGhost(p,loc,L)
  lastSplash(loc)
  // Draw one range tag, always on the open side of the landing ring.
  const font=cap(16*L.k,8,17),side=xx>195?-1:1
@@ -4848,6 +4891,7 @@ function lensWater(L,p,t,still){
   line(195+(r-15)*sign,cy,195+(edge+15)*sign,cy,'#f1ffff95',.85)
  }
  markField(p,loc,9)
+ driftGhost(p,loc,L)
  lastSplash(loc)
  const txt=p.d.toFixed(1)+' m'
  scopeType(txt,195,cy-r*.67,cap(.126*r,8,20),'#fffce3','center','Georgia,serif')

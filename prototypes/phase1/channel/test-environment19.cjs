@@ -32,3 +32,15 @@ s.held=false;s.practice='aji';assert(!E.select(s,'calm'));s.phase='retrieve'
 const before=[s.x,s.y];E.drift(s,1000,unit);assert.deepEqual([s.x,s.y],before)
 assert.equal(E.profile('__proto__'),E.profiles.calm)
 console.log('Environment19',n,'motion samples, cap, actual bearing, cast bearing, stage guards, practice')
+let forecasts=0
+for(const condition of ['cross','tide'])for(const d of [8,20,40,60,70,72])for(const theta of [-.205,0,.205]){
+ const plan=Object.freeze({d,theta,rate:.14}),result=E.forecast(plan,condition),s=make(condition,d,theta)
+ for(let t=0;t<6000;t+=16)E.drift(s,Math.min(16,6000-t),unit)
+ assert(Math.abs(result.d-Math.hypot(s.x,s.y)/unit)<1e-9)
+ assert(Math.abs(result.theta-Math.atan2(s.x,-s.y))<1e-9)
+ assert(result.metres<=2.8+1e-9&&result.seconds===6)
+ assert.equal(E.forecast(plan,condition),result)
+ assert.equal(E.forecast(plan,'calm'),null)
+ forecasts++
+}
+console.log('Forecast20',forecasts,'six-second forecasts match actual drift, immutable mark, cache and calm')

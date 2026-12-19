@@ -35,5 +35,20 @@ const Environment19=(()=>{
    return Math.atan2(scene.drawX,-scene.drawY)
   return scene.angle
  }
- return {profiles,profile,maxCarry,select,drift,bearing}
+ // Predict six seconds of passive waiting from the centre of the mark.
+ // Same 16 ms drift integrator and radial bounds; this does not move g.
+ let memo=null,memoKey=''
+ function forecast(plan,id){
+  if(!plan||profile(id)===profiles.calm)return null
+  const key=[plan.d,plan.theta,id].join(':')
+  if(memoKey===key)return memo
+  const x=plan.d*Math.sin(plan.theta),y=-plan.d*Math.cos(plan.theta)
+  const ghost={phase:'retrieve',condition:id,x,y,driftCarry:0}
+  for(let t=0;t<6000;t+=16)drift(ghost,Math.min(16,6000-t),1)
+  memoKey=key
+  memo=Object.freeze({d:Math.hypot(ghost.x,ghost.y),theta:Math.atan2(ghost.x,-ghost.y),
+   metres:Math.hypot(ghost.x-x,ghost.y-y),seconds:6})
+  return memo
+ }
+ return {profiles,profile,maxCarry,select,drift,bearing,forecast}
 })()

@@ -39,6 +39,16 @@ window.paused=true
   g.reset();render();check(g.condition==='cross'&&g.driftCarry===0,'condition not kept at port')
   tap('menuToggle');$('seaConditions').querySelector('summary').click();select.value='tide';select.dispatchEvent(new Event('change'));tap('resume')
   check(g.condition==='tide','tide not selectable')
+  // Forecast is a visual overlay, not a third targeting coordinate.
+  tap('survey');scout.draft=Aim6.select(40,0,scout.draft.rate);render()
+  const initial=JSON.stringify(scout.draft),ctx=canvas.getContext('2d'),stroke=ctx.stroke.bind(ctx)
+  let lines=0
+  ctx.stroke=(...args)=>{if(ctx.strokeStyle==='#98f9ef')lines++;stroke(...args)}
+  render();check(lines>0&&$('tip').textContent.includes('6秒後'),'drone forecast invisible')
+  lines=0;tap('scope');render();check(lines>0,'lens forecast invisible')
+  tap('scDetails');render();check(JSON.stringify(scout.draft)===initial,'forecast moved target')
+  ctx.stroke=stroke
+  tap('leave');check(!g.plan&&g.condition==='tide','forecast committed without choice')
   g.charge();advance(250);g.launch();advance(g.duration);const depth=g.y
   advance(1500);check(g.y<depth-.45*UNIT,'offshore tide not observed')
   g.finish(false,'fixture');advance(1000);g.reset();render()
