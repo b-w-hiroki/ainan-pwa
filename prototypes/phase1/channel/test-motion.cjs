@@ -4,7 +4,7 @@ const noop=()=>{},nodes={}
 let el=id=>nodes[id]??={dataset:{},style:{},classList:{toggle:noop,add:noop,remove:noop},getContext:()=>new Proxy({},{get:(_,k)=>k==='createRadialGradient'||k==='createLinearGradient'?()=>({addColorStop:noop}):k==='measureText'?()=>({width:40}):noop}),setPointerCapture:noop,getBoundingClientRect:()=>({left:0,right:400,top:0,bottom:800})}
 const source=fs.readFileSync('AINAN-Channel.html','utf8').split('<script>')[1].split('</script>')[0]
 const context={document:{createElement:()=>el('buffer'),querySelector:el,getElementById:el},window:{},performance:{now:()=>0},Image:class{},requestAnimationFrame:noop}
-vm.runInNewContext(source+`;Math.random=()=>.34;ready=true;globalThis.api={g,camera,rodPose,Bites,biteMotion,takeMotion,battling,fightMotion,sounds,soundEvents,sfx,windReel,paint,render,
+vm.runInNewContext(source+`;Math.random=()=>.34;ready=true;globalThis.api={g,camera,rodPose,castBodyTurn,bodyGrip,Bites,biteMotion,takeMotion,battling,fightMotion,sounds,soundEvents,sfx,windReel,paint,render,
  tapSfx:fn=>{sfx=fn}, useRealSfx:()=>{sfx=globalThis.api.sfx}, setAudio:v=>{audio=v}, setHeight:h=>{H=h;viewHeight=h/.82}}`,context)
 const {g,camera,rodPose,Bites,biteMotion,takeMotion,battling,fightMotion,sounds,soundEvents,windReel,paint,render}=context.api
 const launch=(d,aim=0)=>{g.reset();g.charge();g.aim=aim;g.power=.15+(d-8)/80;g.launch()}
@@ -132,3 +132,30 @@ for(const h of [180,425,680,790])for(const still of [false,true])
  }
 assert(tipError<1e-6)
 console.log('Tip position across hook',handoffs,'cases, maximum discrepancy',tipError)
+
+// The sprite and grip use a common rigid transform, and the seated pivot
+// stays still. The tip comparisons above cover unchanged release and hook.
+const {castBodyTurn,bodyGrip}=context.api
+let bodySamples=0,largestTilt=0
+for(const still of [false,true])for(const h of [180,425,680,790])for(const held of [49,112,215,500,1500]){
+ g.reset();g.charge();advance(held)
+ const m=camera(g,h,still),heldPose=rodPose(m,h,'cast',g.age,g.time.now*.001,false,null)
+ g.launch()
+ const release=rodPose(m,h,'flight',0,g.time.now*.001,false,null)
+ assert.equal(heldPose.bodyTurn,release.bodyTurn)
+ for(let age=0;age<158;age++){
+  const po=rodPose(m,h,'flight',age,g.time.now*.001+age*.001,false,null)
+  const wrists={Idle:[206,197],Windup:[84,145],CastMid:[236,165],Release:[286,153]}
+  const [wx,wy]=wrists[po.pose]
+  const x=po.ox+wx*po.k,y=po.oy+wy*po.k
+  const [px,py]=bodyGrip(x,y,po.rootX,po.rootY,po.bodyTurn)
+  assert(Math.hypot(m.X(px)-po.hx,m.Y(py)-po.hy)<1e-8)
+  assert(Math.abs(Math.hypot(px-po.rootX,py-po.rootY)-Math.hypot(x-po.rootX,y-po.rootY))<1e-8)
+  const pivot=bodyGrip(po.rootX,po.rootY,po.rootX,po.rootY,po.bodyTurn)
+  assert(pivot[0]===po.rootX&&pivot[1]===po.rootY)
+  assert(Math.abs(po.bodyTurn)<(still?.035:.1))
+  largestTilt=Math.max(largestTilt,Math.abs(po.bodyTurn));bodySamples++
+ }
+}
+assert.equal(castBodyTurn(1,1,false),0.075*Math.sin(Math.PI)**2)
+console.log('Body17',bodySamples,'grip/pivot samples, max radians',largestTilt)

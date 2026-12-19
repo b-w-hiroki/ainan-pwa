@@ -79,16 +79,28 @@ function waterRod(po,m,h,p,a,t,mo){
   bx:join('bx',bendX),by:join('by',bendY),tx:join('tx',endX),ty:join('ty',endY),
   zoom:join('zoom',1.51*s),angle:join('angle',Math.atan2(endY-base,endX-edge))}
 }
+// v17: rotate the whole original, fully dressed pose around the seated
+// contact point. The rod's grip uses the same transform, while the existing
+// rod tip / launch camera are maintained. Never stretch or crossfade the art.
+function castBodyTurn(wind,u,still){
+ const ease=smooth(u),soft=still?.33:1
+ return soft*(-.092*wind*(1-ease)+.075*sin(pi*u)**2)
+}
+function bodyGrip(x,y,rootX,rootY,turn){
+ const dx=x-rootX,dy=y-rootY
+ return [rootX+dx*cos(turn)-dy*sin(turn),rootY+dx*sin(turn)+dy*cos(turn)]
+}
 function rodPose(m,h,p,age,t,angry,mo){
  const sz=anglerScale(h), k=sz*.68,soft=m.still?.5:1
  const ox=83-159*k,oy=h*.90-394*k
  const held=p==='cast'&&g.held
- let pinX,pinY
+ let pinX,pinY,bodyTurn=0
  let pose='Idle',hx=206,hy=197,angle=-1.09+.019*soft*sin(t*2.4),flex=.07
  let sway=.16*sin(t*2.1)*soft, length=p==='flight'&&age>=158?0:45, spin=0, trail=0
  if(held||p==='flight'&&age<158){
   const u=held?0:age/158, pos=smooth(u), heldFor=held?age:g.chargeMs
   const wind=smooth(heldFor/215), start=t-u*.158
+  bodyTurn=castBodyTurn(wind,u,m.still)
   const back=36-14*g.power+4*sin(start*3.7)*soft
   // Keep the endpoint continuous across sprite changes and partial windups.
   const rest=-1.09+.019*soft*sin(start*2.4), restLen=135*(1-.36*.07*.07)
@@ -114,19 +126,22 @@ function rodPose(m,h,p,age,t,angry,mo){
  else if(p!=='cast'){
   pose='Release';hx=286;hy=153
   let snap=p==='flight'?Math.exp(-(age-158)/139)*sin((age-158)*.025):0
+  if(p==='flight')bodyTurn=(m.still?.33:1)*.056*sin(pi*cap((age-158)/320))**2
   const pull=p==='bite'?biteMotion(age).pull:p==='hit'?takeMotion(age,m.still).pull:0
   let turning=p==='retrieve'&&g.retrieveState.slowHeld
   angle=-.985+soft*(snap*.29+pull*(p==='hit'?.35:.085)+(p==='flight'?0:.021*sin(t*2))+(turning?.044*sin(t*12):0))
   flex=.08+(p==='hit'?.56:.13)*pull+.32*snap
   if(turning)spin=13*t
  }
- const x0=ox+hx*k,y0=oy+hy*k, len=135*sz, ll=len*(1-.36*flex*flex)
+ const rawX=ox+hx*k,rawY=oy+hy*k, len=135*sz, ll=len*(1-.36*flex*flex)
+ const rootX=ox+159*k,rootY=oy+394*k
+ const [x0,y0]=bodyGrip(rawX,rawY,rootX,rootY,bodyTurn)
  // Lock the release point exactly to the camera's launch pivot.
  const radius=p==='flight'&&age>=158?len:ll
- const tipX=pinX??(x0+radius*cos(angle)),tipY=pinY??(y0+radius*sin(angle))
- if(pinX!==undefined)angle=Math.atan2(tipY-y0,tipX-x0)
+ const tipX=pinX??(rawX+radius*cos(angle)),tipY=pinY??(rawY+radius*sin(angle))
+ if(pinX!==undefined||bodyTurn!==0)angle=Math.atan2(tipY-y0,tipX-x0)
  const tx=m.X(tipX),ty=m.Y(tipY)
- const po={pose,ox,oy,k,hx:m.X(x0),hy:m.Y(y0),tx,ty,angle,
+ const po={pose,ox,oy,k,bodyTurn,rootX,rootY,hx:m.X(x0),hy:m.Y(y0),tx,ty,angle,
    bx:m.X((x0+tipX)*.5+sin(angle)*flex*len*.52),
    by:m.Y((y0+tipY)*.5-cos(angle)*flex*len*.52),
    floatX:tx+sin(sway)*length*sz*m.z,floatY:ty+cos(sway)*length*sz*m.z,
@@ -145,8 +160,18 @@ function rodPose(m,h,p,age,t,angry,mo){
 function drawActor(m,po,p,angry){
  const {pose,ox,oy,k,tx,ty,zoom:z}=po
  const x=m.X(ox),y=m.Y(oy),s=k*m.z
- if(!Layers.hasActor()&&x<390&&y<viewHeight&&x+320*s>0&&y+420*s>0)
+ if(!Layers.hasActor()&&x<420&&y<viewHeight&&x+320*s> -30&&y+420*s>0){
+  c.save()
+  // A real joint transform: both outfit and hand rotate around the hip.
+  // Keep a little offscreen margin for the tilted hair and rod-side hand.
+  if(po.bodyTurn){
+   c.translate(m.X(po.rootX),m.Y(po.rootY))
+   c.rotate(po.bodyTurn)
+   c.translate(-m.X(po.rootX),-m.Y(po.rootY))
+  }
   Wardrobe.draw(c,art,art[pose]?pose:'Idle',x,y,s,g.kit,Growth.stats(g.score,g.kit,60).level)
+  c.restore()
+ }
  if(p==='result')return
  c.save()
  if(po.trail>.1&&!m.still){
