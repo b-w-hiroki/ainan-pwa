@@ -21,6 +21,14 @@
 - [素材全面再構築の親Issue #216](https://github.com/b-w-hiroki/ainan-pwa/issues/216) — 作業、優先順位、判断待ち、子Issueの進捗を集約
 - 旧グラフィックとセーブは新素材の画質・動作承認まで維持。本番・横画面・実機の各ゲートは個別判定
 
+## フェーズ1単体試作「潮目の手帖」v8
+
+リポジトリを取得し、[試作フォルダ](prototypes/phase1/channel/) の `index.html` をブラウザで開きます。ビルドやサーバーは不要です。
+港で「沖を見る」から波紋を選び、投げた後はウキを追います。釣り師の成長と装備で着水のブレがどう変わるかを試せます。
+
+- [操作マニュアル](prototypes/phase1/channel/README.md) ・ [画面と挙動の仕様](prototypes/phase1/channel/SCREEN-DESIGN.md) ・ [検証記録](prototypes/phase1/channel/QA.md)
+- 同じフォルダの `guide.html` で9画面とキャスト精度を比較できます。試作の記録は公開版と独立しています。
+
 ## 起動
 
 ```bash

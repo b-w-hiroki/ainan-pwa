@@ -1,0 +1,14 @@
+book-test 320 480
+js: BOOK-OK 320 480 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+book-test 390 844
+js: BOOK-OK 390 844 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+book-test 568 320
+js: BOOK-OK 568 320 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+book-test 430 932
+js: BOOK-OK 430 932 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+book-test 844 390
+js: BOOK-OK 844 390 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+book-test 360 640
+js: BOOK-OK 360 640 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer
+book-test 1280 800
+js: BOOK-OK 1280 800 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer

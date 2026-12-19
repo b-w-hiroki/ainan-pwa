@@ -1,0 +1,10 @@
+Area bounds at 8..72 m, including both bearing limits { outlines: 18720, previews: 16380, samples: 49140 }
+Matched throw sets 3024 rates [ 0.17, 0.15, 0.1, 0.04 ] RMS in polar chart metres [ 2.354, 2.0771, 1.3847, 0.5539 ]
+60 m, spread rate 0.17 diameter 10.2 m, distinct outcomes 256 of 256
+60 m, spread rate 0.15 diameter 9.0 m, distinct outcomes 256 of 256
+60 m, spread rate 0.1 diameter 6.0 m, distinct outcomes 256 of 256
+60 m, spread rate 0.04 diameter 2.4 m, distinct outcomes 256 of 256
+Guided casts entering retrieve 216 landing projections 1296
+Guided bite, hook, catch and target retained aji 12.08 m
+Guided bite, hook, catch and target retained tai 69.27 m
+Free cast restored at 8, 40 and 72 m

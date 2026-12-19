@@ -1,6 +1,6 @@
 # AINAN 現行技術設計書
 
-更新日: 2026-10-20 / 対象: `main` の 1.0.0-rc.3 系。構造・責務・データ契約の変更と同じPRで更新する。
+更新日: 2026-12-19 / 対象: `main` の 1.0.0-rc.3 系。構造・責務・データ契約の変更と同じPRで更新する。
 
 ## システム境界
 
@@ -18,6 +18,16 @@ game/ (釣りルール、状態遷移、表示インストーラ)
        ├─ アセットと描画owner
        └─ セーブ／復旧
 ```
+
+### フェーズ1の単体試作「潮目の手帖」v8
+
+[試作フォルダ](../prototypes/phase1/channel/) 内で完結するCanvas版。ローカルで `index.html` を起動する。Viteのビルド入口、Phaserのシーン、PWAの配信対象には追加しない。公開版の魚種・報酬・町の進行に影響しない。
+
+- `scout.js` がドローンと望遠鏡で選んだ地点を保持し、`aim.js` と `growth.js` が着水範囲と成長・装備の補正を計算する。`play.js` と `rules/` は一投の進行、`camera.js` はウキの追従を担当する。
+- `journal-data.js` は試作専用の `localStorage` キー `ainan.v8.journal` のみを扱う。本体のセーブとの移行や同期は行わない。保存不可、破損、別タブの更新を検知した場合はそのページ内で続行する。
+- `python build.py` は編集用ソースと画像からフォルダ用の `index.html` と `guide.html`、配布用の単体HTMLを生成する。前者の更新漏れは `python build.py --check` で確認する。[再現手順](../prototypes/phase1/channel/README.md#開発者向け)と[検証記録](../prototypes/phase1/channel/QA.md)を参照。
+
+本体への採否は[画面と挙動の仕様](../prototypes/phase1/channel/SCREEN-DESIGN.md)をもとに別途判断する。試作の検証結果は、素材の採用承認や物理iPhoneのリリース判定に転用しない。
 
 ## 釣り場の責務
 

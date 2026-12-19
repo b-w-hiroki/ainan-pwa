@@ -1,0 +1,43 @@
+<dialog id="gearDialog" aria-labelledby="gearTitle">
+ <div id="gearHead">
+  <h2 id="gearTitle" tabindex="-1" autofocus>一投の精度</h2><button id="gearCancel" aria-label="変更を破棄して閉じる">×</button>
+  <div id="comparison" aria-live="polite">
+   <div id="targetDistance"></div>
+   <div class="newRadius"><strong id="newRadius"></strong> m</div>
+   <div id="onCentre"></div>
+  </div>
+  <svg id="targetRings" viewBox="0 0 130 130" aria-hidden="true">
+   <circle cx="65" cy="65" r="58" fill="#00203350" stroke="#b4e9ed57" stroke-width="1"/>
+   <path d="M65 2v126M2 65h126" stroke="#e8ffff60" stroke-width="1"/>
+   <circle id="newRing" cx="65" cy="65" r="42" stroke="#ffdd63" fill="#ffd45f38" stroke-width="2.6"/>
+   <circle id="oldRing" cx="65" cy="65" r="52" stroke="#f0fffe" stroke-dasharray="3 4" fill="none" stroke-width="1.7"/>
+   <circle cx="65" cy="65" r="3" fill="#fff8db"/><path d="M65 3v8m0 108v8M3 65h8m108 0h8" stroke="#fffadc" stroke-width="2"/>
+  </svg>
+  <div id="compareText"></div>
+ </div>
+ <div id="gearBody">
+  <div class="skillLine">
+   <svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><use href="#b-skill" width="64" height="64"/></svg>
+   <div><b id="skillTitle"></b><small id="toNext"></small></div>
+   <button id="tryMaster" aria-pressed="false">名人を体験</button>
+  </div>
+  <div class="gearLabel"><b>釣り竿</b><span>試遊中は自由に強化できます</span></div>
+  <div class="rodLine">
+   <button id="rod0" aria-pressed="false"><svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><use href="#b-basic" width="64" height="64"/></svg>初心者竿</button>
+   <button id="rod1" aria-pressed="true"><svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><use href="#b-carbon" width="64" height="64"/></svg>カーボン竿</button>
+   <button id="rod2" aria-pressed="false"><svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><use href="#b-premium" width="64" height="64"/></svg>高級竿</button>
+  </div>
+  <div class="rodUpgrade">
+   <button id="weaker" aria-label="この竿の強化を1段階戻す">−</button>
+   <strong id="rodLevel"></strong>
+   <div id="pips" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+   <button id="stronger" aria-label="この竿を1段階強化する">＋</button>
+  </div>
+  <div class="gearLabel"><b>アクセサリー</b><span>同時に装備できます</span></div>
+  <div class="itemLine">
+   <button id="equipCap" aria-pressed="false"><svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><use href="#b-cap" width="64" height="64"/></svg>潮風キャップ</button>
+   <button id="equipBag" aria-pressed="false"><svg class="badge" viewBox="0 0 64 64" aria-hidden="true"><use href="#b-bag" width="64" height="64"/></svg>タックルバッグ</button>
+  </div>
+ </div>
+ <div class="gearFoot"><button id="gearApply">装備を反映</button></div>
+</dialog>

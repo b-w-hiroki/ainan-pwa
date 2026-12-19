@@ -1,0 +1,90 @@
+#surveyTools{position:absolute;top:calc(69px + env(safe-area-inset-top));right:var(--pad);display:flex;align-items:center}
+#survey,#unset,#viewHead>button,#lens{background:#052b47d6;border:1px solid #e3f4f6ac;box-shadow:0 2px 12px #00244025;border-radius:30px;font-size:14px;padding:0 15px;color:#fffcef}
+#survey svg{width:26px;height:24px;margin-right:7px;color:#ffda6b}
+#unset{padding:0 12px;margin-right:8px;font-size:13px}
+main.scouting header,main.scouting footer,main.scouting:before,main.scouting:after,main.scouting #again{display:none}
+#surveyUI{position:absolute;left:0;top:0;bottom:0;right:0;pointer-events:none}
+#surveyUI svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+#viewHead{display:flex;justify-content:space-between;align-items:center;position:absolute;top:0;left:0;right:0;padding:calc(14px + env(safe-area-inset-top)) 15px 12px;background:linear-gradient(180deg,#021f36c7,transparent)}
+#viewHead>button{padding:0;font:italic 700 21px var(--serif);width:44px;height:44px}
+.viewModes{display:flex;background:#052842dc;border:1px solid #c0ede399;border-radius:28px;padding:2px}
+.viewModes button{padding:0 14px;font-size:14px;border-radius:25px}
+.viewModes [aria-pressed=true]{background:#faf9ee;color:#06374e}
+#viewHead .viewModes svg{margin-right:6px;width:20px}
+#lens{position:absolute;top:calc(78px + env(safe-area-inset-top));right:16px;color:#ffe787;font:italic 700 20px var(--serif);padding:0 10px}
+#finderFoot{position:absolute;bottom:0;left:0;right:0;padding:0 20px calc(17px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#02233cb0 16%,#022238eb 42%,#031d30 94%);pointer-events:auto}
+#tip{font-size:13px;text-shadow:0 1px 4px #002744,0 0 7px #002744;text-align:center;margin:0;padding:8px 0 12px;color:#fffbdb;font-weight:700}
+.scRead{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;font-family:var(--serif);line-height:1;color:#fffdf1}
+.scRead div{text-align:center;white-space:nowrap}
+.scRead div+div{border-left:1px solid #def6fd4f}
+.scRead small{font:600 12px var(--type);display:block;letter-spacing:1px;margin-bottom:4px;color:#d4eefa}
+.scRead strong{font-size:31px;font-style:italic}
+.scRead i{font-size:18px;margin-left:3px}
+.scRead div:nth-child(2){color:#ffe382}
+#scSide{font:800 18px/31px var(--type)}
+#ranks{margin:13px 0;display:flex;align-items:center;font-size:14px}
+#ranks span{padding:0 16px 0 4px;color:#d9e9ee;letter-spacing:2px}
+#ranks button{flex:1;background:#113e54;color:#c5e3ed;border:1px solid #a5edf43d;border-radius:10px}
+#ranks button+button{margin-left:6px}
+#ranks button[aria-pressed=true]{color:#ffde76;background:#604e2e70;border:1.6px solid #ffda70}
+#choose{border-radius:28px;background:linear-gradient(#ffe792,#ffcc54);color:#073349;font-size:17px;letter-spacing:1px;width:100%;min-height:50px;box-shadow:0 3px 0 #c48528}
+#choose svg{position:absolute;right:14px}
+main.locked[data-phase=cast] #meter{background:#ffffff4d}
+main.locked[data-phase=cast] #meter:before{content:'';position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;background:white}
+main.locked[data-phase=cast] #bar{background:transparent}
+main.locked[data-phase=cast] #bar:after{width:10px;height:10px;top:-3px;right:-5px;border-radius:50%;background:#ffda70;border:1.5px solid #654325}
+@media (max-height:680px),(max-width:370px){
+ #surveyTools{top:calc(55px + env(safe-area-inset-top))}
+ #viewHead{padding:calc(6px + env(safe-area-inset-top)) 9px 5px}
+ .viewModes button{padding:0 9px;font-size:13px}
+ #viewHead .viewModes svg{margin-right:4px;width:17px}
+ #lens{top:calc(60px + env(safe-area-inset-top));right:10px;font-size:16px;padding:0 8px}
+ #finderFoot{padding:0 14px calc(10px + env(safe-area-inset-bottom))}
+ #tip{padding:2px 0 6px;font-size:12px}
+ .scRead small{font-size:11px;margin-bottom:2px}
+ .scRead strong{font-size:24px}
+ #scSide{font:800 15px/24px var(--type)}
+ #ranks{margin:7px 0;font-size:13px}
+ #choose{min-height:44px;font-size:16px}
+}
+@media (orientation:landscape) and (max-height:520px){
+ #surveyTools{right:calc(42% + 12px)}
+ #finderFoot{left:58%;top:0;padding:15px 12px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#0c4458,#061f35)}
+ #viewHead{right:42%}#lens{right:calc(42% + 9px)}
+ #ranks span{padding:0 6px 0 0;font-size:12px}
+ #ranks button{font-size:12px}#ranks button+button{margin-left:3px}
+ #ranks{margin:16px 0}#tip{margin-bottom:10px}
+ .scRead strong{font-size:20px}
+ .scRead i{font-size:15px}
+}
+@media(max-width:345px),(orientation:landscape) and (max-height:520px) and (max-width:590px){
+ .viewModes button{padding:0 8px}
+ #viewHead .viewModes svg{display:none}
+}
+#quickWaves{display:flex;align-items:center;justify-content:space-between;background:#042740df;border-radius:26px;margin:4px 0 12px;border:1px solid #bcf1ff6e;box-shadow:0 2px 13px #0134483d}
+#quickWaves button{padding:0 12px;font-size:14px;min-width:84px}
+#quickWaves button:disabled{opacity:.4}
+#quickWaves svg{color:#ffdf77;width:19px}
+#quickWaves #tip{margin:0;padding:0;font-size:13px;color:#fffdeb;letter-spacing:1px}
+#ranks span{padding:0 10px 0 2px;letter-spacing:.5px}
+#surveyTools{top:auto;bottom:calc(var(--base) + var(--dial) + 22px)}
+main.locked[data-phase=cast] #meter{background:linear-gradient(90deg,#fff5 42%,#4efadead 42%,#4efadead 58%,#fff5 58%)}
+main.locked[data-phase=cast] #bar:after{top:-4px}
+main.aligned #act{background:radial-gradient(circle at 40% 20%,#fffde4,#78f4d1);border-color:#defbea;box-shadow:0 4px 0 #09836c,0 0 22px #70ffe8af}
+main.aligned #note{color:#86ffdb}
+@media(max-height:680px),(max-width:370px){
+ #quickWaves{margin:3px 0 6px}
+ #quickWaves button{padding:0 7px;min-width:75px;font-size:13px}
+ #quickWaves #tip{font-size:12px}
+ #surveyTools{bottom:calc(var(--base) + var(--dial) + 12px)}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #surveyTools{bottom:12px;right:calc(42% + 12px)}
+ #quickWaves{margin:0 0 14px}
+ #quickWaves button{padding:0 4px;min-width:59px;font-size:12px}
+ #quickWaves #tip{font-size:11px;letter-spacing:0}
+ #ranks span{padding-right:5px;letter-spacing:0}
+}
+main[data-phase=cast] #state,main[data-phase=flight] #state{line-height:1.16;padding-bottom:5px;margin-bottom:-3px}
+.scRead div{padding-bottom:7px}.scRead{margin-bottom:-6px}
+main.locked[data-phase=result] #step{font:700 12px var(--type);letter-spacing:0;white-space:nowrap}

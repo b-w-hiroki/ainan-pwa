@@ -1,0 +1,362 @@
+// One provisional mark for both instruments. Editing never mutates the committed mark.
+const scout={open:false,mode:'drone',zoom:2,draft:null,drag:null}
+function openScout(){
+ if(!ready||g.phase!=='cast'||g.held||ptr!==null||dialog.open||$('logbook').open)return
+ scout.open=true;scout.mode='drone';scout.zoom=2;scout.drag=null
+ scout.draft=g.plan?{...g.plan}:Aim6.select(60,0,Growth.stats(g.score,g.kit,60).rate)
+ render()
+}
+function closeScout(accept){
+ if(!scout.open)return
+ if(accept){g.plan={...scout.draft};g.aim=0;g.power=.55}
+ scout.open=false;scout.drag=null;render()
+}
+function switchView(mode){
+ scout.drag=null;scout.mode=mode;render()
+}
+function scoutLayout(){
+ const {top,left,width,height}=canvas.getBoundingClientRect(),k=390/width
+ const foot=$('finderFoot').getBoundingClientRect()
+ const y1=($('viewHead').getBoundingClientRect().bottom-top)*k
+ const y2=foot.left>left+width*.9?height*k:(foot.top-top)*k
+ const high=Math.max(32,y2-y1), cy=(y1+y2)/2, r=Math.min(175,high*.475)
+ const base=y2-Math.min(24,.072*high),s=cap((base-y1-12)/72,.1,8.4)
+ const sx=Math.max(.91,Math.min(1.48,7.25/s))*s
+ const lens=r*scout.zoom/26
+ return {y1,y2,high,base,s,sx,cy,r,lens,k,left,top}
+}
+function mobilePoint(e,L){
+ return {x:(e.clientX-L.left)*L.k,y:(e.clientY-L.top)*L.k}
+}
+function aimPos(plan){return [plan.d*sin(plan.theta),plan.d*cos(plan.theta)]}
+function aerialPos(plan,L){
+ const [x,y]=aimPos(plan);return [195+x*L.sx,L.base-y*L.s]
+}
+function sightPos(pt,plan,L){
+ const angle=pt.theta-plan.theta
+ return [195+pt.d*sin(angle)*L.lens,L.cy-(pt.d*cos(angle)-plan.d)*L.lens*.61]
+}
+function spotAt(x,y,L,anchor=null){
+ const p=scout.draft
+ let east,north
+ if(scout.mode==='drone'){
+  east=(x-195)/L.sx;north=(L.base-y)/L.s
+ }else{
+  const a=anchor||p
+  const right=(x-195)/L.lens,forward=a.d+(L.cy-y)/(L.lens*.61)
+  north=forward*cos(a.theta)-right*sin(a.theta)
+  east=forward*sin(a.theta)+right*cos(a.theta)
+ }
+ scout.draft=Aim6.select(Math.hypot(east,north),Math.atan2(east,north),p.rate)
+}
+// Short taps borrow a larger touch target. Drags and lens adjustments stay exact.
+function waveIndex(p){
+ return g.fishies.findIndex(f=>Aim6.error(p,atFish(f).d,atFish(f).theta)<.001)
+}
+function nearestWave(sign){
+ const p=scout.draft,spots=g.fishies.map(atFish)
+ return spots.filter(q=>(q.d-p.d)*sign>.001).sort((a,b)=>sign*(a.d-b.d))[0]
+}
+function jumpWave(sign){
+ if(!scout.open)return
+ const q=nearestWave(sign)
+ if(!q)return
+ scout.drag=null;scout.draft=Aim6.select(q.d,q.theta,scout.draft.rate);render()
+}
+function tapWave(q,L){
+ let near=24*L.k,p=null
+ for(const f of g.fishies){
+  const spot=atFish(f),[x,y]=aerialPos(spot,L),d=Math.hypot(q.x-x,q.y-y)
+  if(d<=near){near=d;p=spot}
+ }
+ if(p)scout.draft=Aim6.select(p.d,p.theta,scout.draft.rate)
+}
+function updateScoutChrome(){
+ const on=scout.open,app=$('app')
+ const tools=g.phase==='cast'&&!g.held&&!on
+ app.classList.toggle('scouting',on);app.classList.toggle('locked',!!g.plan)
+ $('surveyUI').hidden=!on;$('surveyTools').hidden=$('survey').hidden=!tools
+ $('unset').hidden=!tools||!g.plan
+ if(!on)return
+ const p=scout.draft,top=scout.mode==='drone',a=p.theta*180/pi
+ const fill=(id,s)=>{if($(id).textContent!==s)$(id).textContent=s}
+ const toggle=(id,on)=>{if($(id).getAttribute('aria-pressed')!==String(on))$(id).setAttribute('aria-pressed',String(on))}
+ toggle('drone',top);toggle('scope',!top)
+ $('lens').hidden=top;fill('lens',scout.zoom+'×')
+ $('lens').setAttribute('aria-label','現在'+scout.zoom+'倍、押すと'+(6-scout.zoom)+'倍')
+ fill('scRange',p.d.toFixed(1));fill('scSize','±'+(Aim6.size(p.d,p.rate)/2).toFixed(2))
+ fill('scSide',Math.abs(a)<.05?'正面':(a>0?'右 ':'左 ')+Math.abs(a).toFixed(1)+'°')
+ const build=Growth.stats(g.score,g.kit,p.d)
+ fill('scLevel',(build.trial?'体験 ':'')+'Lv.'+build.level)
+ fill('scRod',Growth.rods[g.kit.rod]+' Lv.'+g.kit.levels[g.kit.rod])
+ const n=waveIndex(p)
+ fill('tip',n<0?'波紋を選ぶ':'波紋　'+(n+1)+' / '+g.fishies.length)
+ $('nearWave').disabled=!nearestWave(-1)
+ $('farWave').disabled=!nearestWave(1)
+}
+function wireScout(){
+ $('survey').onclick=openScout
+ $('nearWave').onclick=()=>jumpWave(-1);$('farWave').onclick=()=>jumpWave(1)
+ $('unset').onclick=()=>{if(g.phase==='cast'&&!g.held&&!scout.open){g.plan=null;g.aim=0;g.power=.55;render()}}
+ $('leave').onclick=()=>closeScout(false)
+ $('choose').onclick=()=>closeScout(true)
+ $('scHelp').onclick=()=>{scout.drag=null;$('close').textContent='観察に戻る';dialog.showModal()}
+ $('drone').onclick=()=>switchView('drone');$('scope').onclick=()=>switchView('scope')
+ $('lens').onclick=()=>{scout.zoom=6-scout.zoom;scout.drag=null;render()}
+ const hit=canvas.onpointerdown
+ canvas.onpointerdown=e=>{
+  if(!scout.open){if(!dialog.open)hit(e);return}
+  if(scout.drag||e.button!==0||dialog.open)return
+  const L=scoutLayout(),q=mobilePoint(e,L)
+  if(q.y<L.y1||q.y>L.y2)return
+  if(scout.mode==='scope'&&Math.hypot(q.x-195,q.y-L.cy)>L.r)return
+  e.preventDefault();canvas.setPointerCapture(e.pointerId)
+  scout.drag={...q,L,anchor:{...scout.draft},id:e.pointerId,dragged:false}
+  if(scout.mode==='drone')spotAt(q.x,q.y,L)
+ }
+ canvas.onpointermove=e=>{
+  const a=scout.drag;if(!a||e.pointerId!==a.id)return
+  const q=mobilePoint(e,a.L)
+  if(!a.dragged&&Math.hypot(a.x-q.x,a.y-q.y)<4)return
+  a.dragged=true
+  if(scout.mode==='drone')spotAt(q.x,q.y,a.L)
+  else spotAt(195+a.x-q.x,a.L.cy+a.y-q.y,a.L,a.anchor)
+ }
+ canvas.onpointerup=e=>{
+  const a=scout.drag;if(!a||e.pointerId!==a.id)return
+  canvas.onpointermove(e)
+  if(scout.mode==='scope'&&!a.dragged)spotAt(a.x,a.y,a.L,a.anchor)
+  if(scout.mode==='drone'&&!a.dragged)tapWave(a,a.L)
+  scout.drag=null;render()
+ }
+ canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+  if(scout.drag&&scout.drag.id===e.pointerId){scout.draft=scout.drag.anchor;scout.drag=null}
+ }
+ window.onkeydown=e=>{
+  if(!scout.open||dialog.open||$('logbook').open||$('gearDialog').open||scout.drag)return
+  if(e.key==='Escape'){closeScout(false);return}
+  if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return
+  e.preventDefault()
+  const p=scout.draft,unit=scout.mode==='scope'?.1:.5
+  scout.draft=Aim6.select(p.d+(e.key==='ArrowUp'?unit:e.key==='ArrowDown'?-unit:0),
+      p.theta+(e.key==='ArrowRight'?unit/p.d:e.key==='ArrowLeft'?-unit/p.d:0),p.rate)
+  render()
+ }
+}
+// All observation graphics are projected from the live map. The image behind them is decorative.
+function scopeType(s,x,y,sz=13,col='#fff',align='center',font='sans-serif'){
+ c.save();c.fillStyle=col;c.font='700 '+sz+'px '+font;c.textAlign=align;c.textBaseline='middle'
+ c.shadowColor='#04294d';c.shadowBlur=4;c.shadowOffsetY=1.5;c.fillText(s,x,y);c.restore()
+}
+function atFish(f){
+ return {d:Math.hypot(f.x,f.y)/UNIT,theta:Math.atan2(f.x,-f.y)}
+}
+function halo(px,py,r,a,b,col,l){
+ c.beginPath();c.arc(px,py,r,a,b);c.strokeStyle=col;c.lineWidth=l;c.stroke()
+}
+function markField(p,convert,bracket=8){
+ const [x,y]=convert(p),w=Aim6.size(p.d,p.rate)/2
+ // Use the actual polar transform, intersected with both distance bounds.
+ c.save()
+ c.beginPath()
+ for(let i=0;i<=112;i++){
+  const a=i*pi/56,b=convert(Aim6.point(p,cos(a),sin(a)))
+  c.lineTo(b[0],b[1])
+ }
+ c.closePath();c.fillStyle='#ffc73535';c.fill()
+ c.strokeStyle='#72451d99';c.lineWidth=4;c.stroke()
+ c.strokeStyle='#ffe66c';c.lineWidth=2.35;c.stroke()
+ const [right]=convert(Aim6.point(p,1,0)),dx=Math.max(7,right-x)
+ const [mx,top]=convert(Aim6.point(p,0,1)),[nx,bottom]=convert(Aim6.point(p,0,-1))
+ for(let side of [-1,1]){
+  const col='#ffefae',xx=x+side*(dx+4),yy=side<0?Math.min(y-7,top)-4:Math.max(y+7,bottom)+4
+  line(xx,y,xx+side*bracket,y,col,1.65)
+  line(x,yy,x,yy+side*bracket,col,1.65)
+ }
+ ellipse(x,y,3.4,3.4,'#533817');ellipse(x,y,2.5,2.5,'#ffea73')
+ c.restore()
+}
+function shoalCue(x,y,t,i,detail,scale,still){
+ const clock=t*(still?.33:1),dark='#033755',large=g.fishies[i].fishDef.id==='tai'
+ const k=scale,lean=sin(t*.94+2*i)*.19
+ c.save();c.translate(x,y)
+ // Subsurface shadows and small white boils give hints without naming the catch.
+ for(let j=0;j<(detail?3:2);j++){
+  const side=j%2?1:-1,px=k*((j?12.2*side:1)+3.7*sin(i+j+clock*1.7))
+  const py=k*(j?j===1?6:-6:1)+1.5*cos(clock*1.2+i)
+  fishShape(px,py,k*(j?13:large?28:21),clock+i*2+j,side,detail?(j?.48:.79):.5,lean+.22*cos(i*3+j))
+ }
+ c.globalAlpha=1
+ for(let j=0;j<3;j++){
+  const u=(i*.31+j/3+clock*.54)%1,rx=(4+u*18)*k,ry=rx*(detail?.32:.53)
+  c.globalAlpha=(1-u)*.94
+  ellipse(0,0,rx,ry,'#d4fcff',1.25)
+  curve(-rx*.94,-ry*.28,-rx*.73,-ry*1.07,-rx*.16,-ry,'#fffceb',1.85)
+  curve(rx*.93,ry*.36,rx*.68,ry*.94,rx*.1,ry,'#fff',1.35)
+ }
+ for(let j=0;j<11;j++){
+  const u=(clock*1.3+j*.67+i)%1,b=(j-5)*1.36*k
+  c.globalAlpha=.77*(1-u)
+  ellipse(b,cos(j*2.1)*k*3-4*u*(1-u)*k*(1.3+1.6*cos(j)),1.5*k,.84*k,'#f6ffff')
+ }
+ c.restore()
+}
+function glimmer(t,L,still){
+ c.save()
+ for(let i=0;i<119;i++){
+  const x=(17+47.41*i)%390,y=(i*.618%1)*L.high+L.y1
+  const v=sin(t*(1.8+.36*(i%5))+i*7.84)
+  if(v<.62)continue
+  const r=(v-.62)*2.1
+  c.globalAlpha=r*(still?.25:.65)
+  line(x-5*r,y,x+5*r,y-1,'#e3fcff',1.23)
+  if(i%5===2)line(x,y-5*r,x,y+4*r,'#fffcd8',1)
+ }
+ c.restore()
+}
+function droneWater(L,p,t,still){
+ const {s,sx,base,y1,y2,high}=L,loc=q=>aerialPos(q,L)
+ c.fillStyle='#042947';c.fillRect(0,0,390,viewHeight)
+ c.drawImage(art.aerial,0,0,390,y2+86)
+ glimmer(t,L,still)
+ const [xx,yy]=loc(p)
+ // Depth arcs are drawn at real ranges, not at equal positions in the UI.
+ for(let d of [8,20,40,60,72]){
+  const y=base-s*d
+  c.save();c.setLineDash(d===72?[]:[3,6])
+  const b=d===72?'#def9ffc2':'#ddfcff8c'
+  c.beginPath()
+  for(let i=-24;i<=24;i++){
+   const angle=.205*i/24
+   const [x1,y1]=loc({d,theta:angle});c.lineTo(x1,y1)
+  }
+  c.strokeStyle=b;c.lineWidth=d===72?1.55:1;c.stroke()
+  c.restore()
+  if(d===8&&high<290)continue
+  const txt=d+' m'
+  const ex=195-sx*d*sin(.205)
+  const labelX=Math.min(ex-10,55)
+  if(ex>labelX+10)line(labelX+7,y,ex-1,y,b,.8)
+  scopeType(txt,labelX,y,high<320?12:14,'#f3ffff','right')
+ }
+ for(let side of [-1,1]){
+  const [x,y]=loc({d:72,theta:side*.205})
+  line(195,base,x,y,'#e6ffff9c',1)
+  line(x,y,x-side*6,y-4,'#edfffd',1.6)
+ }
+ c.save();c.setLineDash([4,5]);line(195,base,xx,yy,'#ffefa2e0',1.75);c.restore()
+ for(const f of g.fishies){
+  const [x,y]=loc(atFish(f))
+  shoalCue(x,y,t,f.id,false,cap(high/480,.64,1),still)
+ }
+ // The jetty sits at the zero of both axes.
+ c.save();c.translate(195,base)
+ const planks=cap(high/440,.65,1)
+ c.scale(planks,planks)
+ box(-12,2,24,58,3,'#3c352f')
+ for(let i=0;i<9;i++){box(-11,3+i*6,22,5.3,.5,i%2?'#e7b775':'#d6a56f');line(-10,3.4+i*6,9,3.4+i*6,'#fff6be',.6)}
+ for(let k of [-1,1])ellipse(k*9,6,2.2,2.2,'#4b3e36')
+ ellipse(0,0,7.6,7.6,'#002e4f');ellipse(0,0,6.2,6.2,'#fffff3');ellipse(0,0,4.3,4.3,'#208cb1')
+ c.restore()
+ const fade=c.createLinearGradient(0,y2-22,0,y2+78)
+ fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233c')
+ c.fillStyle=fade;c.fillRect(0,y2-22,390,110)
+ markField(p,loc,6)
+ if(high>290){
+  const fy=cap(yy,y1+19,y2-18),right=xx<288,x0=right?373:76
+  const side=right?1:-1
+  const off=Math.max(14,Aim6.size(p.d,p.rate)*sx/2+12)
+  if(Math.abs(x0-xx)>off+58)line(xx+side*off,yy,x0-side*60,fy,'#ffe789ae',1)
+  scopeType(p.d.toFixed(1)+' m',x0,fy,15,'#ffe779',right?'right':'left')
+ }
+}
+function lensWater(L,p,t,still){
+ const {cy,r,lens}=L,loc=pt=>sightPos(pt,p,L)
+ const sw=(scout.zoom===2?906:571)*Math.min(1,195/r)
+ const sx=cap(30+(1536-sw-56)*(.55*p.d/72+.21+p.theta*1.1),0,1536-sw)
+ const sh=sw*.97,sy=cap(307-sh*.201+(.62-p.d/100)*59,0,1024-sh)
+ c.fillStyle='#001525';c.fillRect(0,0,390,viewHeight)
+ c.drawImage(art.bay,sx,sy,sw,sh,195-r,cy-r,2*r,2*r)
+ c.save();c.beginPath();c.arc(195,cy,r,0,2*pi);c.clip()
+ glimmer(t,L,still)
+ // A double scale in the eyepiece. Distant silhouettes fade into the horizon.
+ for(const f of g.fishies){
+  const [x,y]=loc(atFish(f))
+  if(y<cy-r*.54||y>cy+r+25)continue
+  const scale=cap(r/155,.66,1.13)*(scout.zoom===2?1.69:2.55)
+  shoalCue(x,y,t,f.id,true,scale,still)
+ }
+ const grad=c.createRadialGradient(195,cy,r*.32,195,cy,r)
+ grad.addColorStop(0,'#001c3500');grad.addColorStop(.8,'#001e391c');grad.addColorStop(1,'#011a33a5')
+ c.fillStyle=grad;c.fillRect(195-r,cy-r,2*r,2*r)
+ for(let j=0;j<96;j++){
+  const a=j*pi/48,l=j%8===0?10:j%2===0?5:2
+  line(195+cos(a)*(r-4),cy+sin(a)*(r-4),195+cos(a)*(r-4-l),cy+sin(a)*(r-4-l),'#fffffaaf',j%8===0?1.5:.79)
+ }
+ for(let sign of [-1,1]){
+  const edge=Aim6.size(p.d,p.rate)/2*lens
+  for(let u=1;u<12;u++){
+   const dx=.071*u*r
+   if(dx<edge+15)continue
+   const y=cy,h=u%5===0?5:2.6
+   line(195+dx*sign,y-h,195+dx*sign,y+h,'#e8fcffe0',1.35)
+  }
+  line(195+(r-15)*sign,cy,195+(edge+15)*sign,cy,'#f1ffff95',.85)
+ }
+ markField(p,loc,9)
+ const txt=p.d.toFixed(1)+' m'
+ scopeType(txt,195,cy-r*.67,cap(.126*r,13,20),'#fffce3','center','Georgia,serif')
+ // Angular scale is converted back to metres for the active magnification.
+ const m=scout.zoom===2?5:2,w=lens*m
+ const y=cy+r*.68
+ line(195-w/2,y,195+w/2,y,'#efffff',1.5)
+ for(let side of [-1,1])line(195+side*w/2,y,195+side*w/2,y-6,'white',1.5)
+ scopeType(m+' m',195,y+10,11)
+ c.restore()
+ // Physical rim, kept outside of the rectangular source.
+ c.beginPath();c.rect(0,0,390,viewHeight);c.arc(195,cy,r,0,pi*2,true)
+ c.fillStyle='#03192b';c.fill('evenodd')
+ for(let [d,col,w] of [[4,'#608994',1],[2,'#00101c',4],[0,'#b1caca',1.4]])halo(195,cy,r+d,0,2*pi,col,w)
+ for(let a of [0,pi/2,pi,1.5*pi])halo(195,cy,r+6,a-.11,a+.11,'#e0ae4d',2.3)
+ if(L.high-2*r>77){
+  scopeType('×'+scout.zoom+'     ・     '+(p.d>=59?'沖の潮目':p.d>=33?'沖合':p.d>=18?'かけ上がり':'岸近く'),195,cy-r-24,14,'#b4dcdf')
+  scopeType('黄色の範囲に着水',195,cy+r+24,13,'#ffe9a2')
+ }
+}
+function paintScout(){
+ const L=scoutLayout(),p=scout.draft,t=g.time.now/1000,still=$('gentle').checked
+ c.save();c.lineJoin='round';c.lineCap='round'
+ if(scout.mode==='drone')droneWater(L,p,t,still)
+ else lensWater(L,p,t,still)
+ c.restore()
+}
+function selectedTarget(po,h,t){
+ const p=g.plan,x=cap(225+1.13*p.d+168*p.theta,188,338),y=h*(.713-.00392*p.d)
+ const w=16+2.48*Aim6.size(p.d,p.rate)
+ const [u,raw]=g.held?Aim6.inputs(g.age,g.aim):[0,0]
+ const half=Aim6.size(p.d,p.rate)/2,v=cap(raw,(8-p.d)/half,(72-p.d)/half)
+ c.save()
+ c.setLineDash([3,6])
+ for(let [col,width] of [['#042c4199',3.5],['#fff7cb',1.6]])
+  curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-60,x,y,col,width)
+ c.setLineDash([])
+ const pulse=(t*.9)%1
+ c.save()
+ const top=y-w*.39*cap((72-p.d)/half),bottom=y+w*.39*cap((p.d-8)/half)
+ c.beginPath();c.rect(x-w-18,top-1,2*w+36,bottom-top+2);c.clip()
+ ellipse(x,y,w+13*pulse,w*.39+5*pulse,'rgba(255,241,175,'+(.81*(1-pulse))+')',1.3)
+ ellipse(x,y,w,w*.39,'#fcbd234f')
+ ellipse(x,y,w,w*.39,'#063755a6',3.8)
+ ellipse(x,y,w,w*.39,'#ffe675',2.1)
+ c.restore()
+ for(let edge of [top,bottom])if(Math.abs(edge-y)<w*.39-.01){
+  const cut=w*Math.sqrt(1-((edge-y)/(w*.39))**2)
+  line(x-cut,edge,x+cut,edge,'#ffe675',2)
+ }
+ for(let s of [-1,1])line(x+s*(w-3),y,x+s*(w+6),y,'#fff0ac',1.4)
+ ellipse(x,y,2.5,2.5,'#ffe9a2')
+ const xx=x+w*u,yy=y-w*.39*v
+ ellipse(xx,yy,5.7,5.7,'#003150');ellipse(xx,yy,4,4,'#fffdeb')
+ label(x,y-w*.39-24,p.d.toFixed(1)+' m',13,'#fff1a8')
+ c.restore()
+}

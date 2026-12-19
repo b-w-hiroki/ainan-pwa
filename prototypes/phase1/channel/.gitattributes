@@ -1,0 +1,5 @@
+index.html linguist-generated=true
+guide.html linguist-generated=true
+*.jpg binary
+*.webp binary
+*.png binary
