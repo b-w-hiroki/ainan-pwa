@@ -295,8 +295,8 @@ function droneWater(L,p,t,still){
  const {s,sx,base,y1,y2,high}=L,loc=q=>aerialPos(q,L)
  c.fillStyle='#042947';c.fillRect(0,0,390,viewHeight)
  // Pan in the same direction as the fish when moving along the shore.
- if(scout.spot===1)c.drawImage(art.aerial,-4*sx,0,390+4*sx,y2+86+1.5*s)
- else c.drawImage(art.aerial,0,0,390,y2+86)
+ if(scout.spot===1)c.drawImage(art.aerial||shoreFallback,-4*sx,0,390+4*sx,y2+86+1.5*s)
+ else c.drawImage(art.aerial||shoreFallback,0,0,390,y2+86)
  Harbor.aerial(c,Harbor.view(g),y2+86)
  glimmer(t,L,still)
  const [xx,yy]=loc(p)

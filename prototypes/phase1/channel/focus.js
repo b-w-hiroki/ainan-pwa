@@ -39,7 +39,7 @@ function wireMenu(){
     g.phase==='flight'?'ウキを追っています':$('note').textContent
   if(!menu.querySelector('.seaHead').style.backgroundImage){
    // Use the same bay already loaded for the game. No second request.
-   menu.querySelector('.seaHead').style.backgroundImage='linear-gradient(105deg,#012a42f7,#00395044),url("'+art.bay.src+'")'
+   menu.querySelector('.seaHead').style.backgroundImage='linear-gradient(105deg,#012a42f7,#00395044),url("'+(art[shoreName(Harbor.view(g),g.spot)]||shoreFallback).src+'")'
   }
   menu.showModal()
   menu.scrollTop=menu.querySelector('.menuBody').scrollTop=0

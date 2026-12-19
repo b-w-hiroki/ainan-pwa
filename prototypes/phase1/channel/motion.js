@@ -144,7 +144,9 @@ function rodPose(m,h,p,age,t,angry,mo){
 }
 function drawActor(m,po,p,angry){
  const {pose,ox,oy,k,tx,ty,zoom:z}=po
- Wardrobe.draw(c,art,pose,m.X(ox),m.Y(oy),k*m.z,g.kit,Growth.stats(g.score,g.kit,60).level)
+ const x=m.X(ox),y=m.Y(oy),s=k*m.z
+ if(!Layers.hasActor()&&x<390&&y<viewHeight&&x+320*s>0&&y+420*s>0)
+  Wardrobe.draw(c,art,art[pose]?pose:'Idle',x,y,s,g.kit,Growth.stats(g.score,g.kit,60).level)
  if(p==='result')return
  c.save()
  if(po.trail>.1&&!m.still){

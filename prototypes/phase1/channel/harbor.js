@@ -85,22 +85,30 @@ const Harbor=(()=>{
  }
  // Same source rectangle in the normal view and telescope so features don't drift.
  function paint(ctx,images,id,src,dst,t,still,spot=0){
-  const [sx,sy,sw,sh]=src,[x,y,w,h]=dst
-  const dusk=id>=2
-  ctx.drawImage(spot?(dusk?images.beaconDusk:images.beacon):(dusk?images.sunset:images.bay),...src,...dst)
+  background(ctx,images,id,src,dst,spot)
+  movement(ctx,id,src,dst,t,still,spot)
+ }
+ function background(ctx,images,id,src,dst,spot){
+  const [x,y,w,h]=dst
+  ctx.drawImage(images[shoreName(id,spot)]||shoreFallback,...src,...dst)
+  if(id!==3)return
+  const start=y-src[1]*h/src[3],tint=ctx.createLinearGradient(0,start,0,start+1024*h/src[3])
+  tint.addColorStop(0,'#21175b8a');tint.addColorStop(.26,'#5926664a')
+  tint.addColorStop(.57,'#180d5155');tint.addColorStop(1,'#03173a33')
+  ctx.fillStyle=tint;ctx.fillRect(x,y,w,h)
+ }
+ function movement(ctx,id,src,dst,t,still,spot){
   if(!id)return
+  const [sx,sy,sw,sh]=src,[x,y,w,h]=dst,dusk=id>=2
   if(still)t=0
   ctx.save()
   ctx.beginPath();ctx.rect(x,y,w,h);ctx.clip()
   ctx.translate(x,y);ctx.scale(w/sw,h/sh);ctx.translate(-sx,-sy)
   ctx.lineCap='round';ctx.lineJoin='round'
   if(id===3){
-   const tint=ctx.createLinearGradient(0,0,0,1024)
-   tint.addColorStop(0,'#21175b8a');tint.addColorStop(.26,'#5926664a')
-   tint.addColorStop(.57,'#180d5155');tint.addColorStop(1,'#03173a33')
-   ctx.fillStyle=tint;ctx.fillRect(sx,sy,sw,sh)
    for(let i=0;i<28;i++){
     const xx=8+i*14,yy=(spot?345:290)-5*cos(i*.8)
+    if(xx<sx-14||xx>sx+sw+14)continue
     light(ctx,xx,yy,12,.72)
     oval(ctx,xx,yy,2.5,3.1,i%2?'#ff9c43':'#ffefa3')
     for(let j=0;j<6;j++){
@@ -109,7 +117,7 @@ const Harbor=(()=>{
     }
    }
   }
-  if(dusk){
+  if(dusk&&sx<(spot?318:431)+36&&sx+sw>(spot?318:431)-36){
    light(ctx,spot?318:431,spot?186:252,35,.48+.18*sin(t*1.4))
    for(let j=0;j<16;j++){
     const a=sin(1.7*t+j*7),xx=(spot?318:431)+4*a,yy=(spot?378:332)+j*6+3*a
@@ -117,8 +125,8 @@ const Harbor=(()=>{
    }
   }
   const xpos=352+42*cos(t*.068)
-  if(sx<xpos+165)boat(ctx,xpos,spot?413:363,1.05,t,dusk)
-  if(id===3&&sx+sw>750)boat(ctx,845+51*cos(t*.079),340,.72,t+3,true)
+  if(sx<xpos+165&&sx+sw>xpos-60)boat(ctx,xpos,spot?413:363,1.05,t,dusk)
+  if(id===3&&sx+sw>750&&sx<1000)boat(ctx,845+51*cos(t*.079),340,.72,t+3,true)
   ctx.restore()
  }
  // Lanterns hang above the fishing pier only. Fade the foreground away as the camera departs.
@@ -169,5 +177,5 @@ const Harbor=(()=>{
   if(id===3){ctx.fillStyle='#21094144';ctx.fillRect(0,0,390,h)}
   ctx.restore()
  }
- return {stage,names,levels,select,view,paint,festival,aerial}
+ return {stage,names,levels,select,view,paint,background,movement,festival,aerial}
 })()

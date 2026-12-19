@@ -8,13 +8,14 @@ import runpy
 BASE = Path(__file__).resolve().parent
 RULES = ('fish.js', 'cast.js', 'fishInterest.js', 'battle.js',
          'installVerticalSliceAgency.js', 'variant.mjs')
-DRAW = ('camera.js', 'pier.js', 'growth.js', 'journal-data.js', 'aim.js',
+DRAW = ('camera.js', 'loading.js', 'layers.js', 'pier.js', 'growth.js', 'journal-data.js', 'aim.js',
         'spots.js', 'bites.js', 'lure13.js', 'fight13.js', 'sound5.js', 'harbor.js', 'wardrobe.js', 'motion.js', 'fish5.js', 'draw.js', 'scout.js',
         'gear.js', 'channel.js', 'practice.js', 'focus.js', 'gesture.js', 'escape.js', 'return.js')
-ART = ('CastMid.png', 'FightMid.png', 'Idle.png', 'JoyHold.png', 'Release.png',
-       'SadSlump.png', 'Windup.png', 'aerial.webp', 'bay.webp', 'sunset.webp',
-       'catchSheet.png', 'portrait.webp', 'saba.webp', 'sabaPortrait.webp',
-       'masters.webp', 'beacon.webp', 'beaconDusk.webp')
+# PNG derivatives are verified lossless. Existing WebPs are used byte for byte.
+POSES = ('CastMid', 'Windup', 'Release', 'Idle', 'FightMid', 'SadSlump')
+ART = tuple('lite/' + k + '.webp' for k in POSES + ('catchSheet',)) + (
+    'bay.webp', 'sunset.webp', 'aerial.webp', 'saba.webp', 'beacon.webp',
+    'beaconDusk.webp', 'portrait.webp', 'sabaPortrait.webp', 'masters.webp')
 
 
 def read(path):
@@ -35,7 +36,15 @@ def game(standalone):
     logic = rules[0] + '\n' + '\n\n'.join(rules[1:])
     logic += '\n' + read('play.js').replace('///METHODS', read('rules/methods.js'))
     logic = re.sub('^import .*', '', logic, flags=re.M).replace('export ', '')
-    art = ','.join(f"{Path(p).stem}:'{image(p, standalone)}'" for p in ART)
+    entries, packs = [], []
+    for path in ART:
+        key = Path(path).stem
+        src = image(path, standalone)
+        if standalone and key not in ('Idle', 'bay', 'sunset', 'CastMid', 'Windup', 'Release'):
+            packs.append(f'<template id="pack-{key}">{src}</template>')
+            src = ''
+        entries.append(f"{key}:'{src}'")
+    art = ','.join(entries)
     parts = {
         'scoutCss': read('scout.css') + read('gear.css') + read('channel.css') + read('focus.css')
                     + read('gesture.css') + read('drill.css') + read('return.css'),
@@ -50,7 +59,7 @@ def game(standalone):
     page = read('page.html')
     for key, value in parts.items():
         page = page.replace(f'@{key}@', value)
-    return page
+    return page.replace('@packs@', '\n'.join(packs))
 
 
 def main():

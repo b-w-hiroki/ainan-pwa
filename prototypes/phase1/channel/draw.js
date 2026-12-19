@@ -37,21 +37,33 @@ function sea(m,t,h){
  const crop=Math.min(1024-sy,sh)
  const sx=cap(30+(1536-sw-42)*smooth(q)*(.98+m.lat*.002)*glide,0,1536-sw)
  const scene=Harbor.view(g)
- Harbor.paint(c,art,scene,[sx,sy,sw,crop],[0,0,390,vh],t,m.still,g.spot)
+ const coast=(307-sy)/crop*vh
+ const src=[sx,sy,sw,crop],dst=[0,0,390,vh]
+ // Ignore subpixel drift after the camera settles. The projection and the
+ // actual source rectangle are never rounded, only the repaint comparison.
+ const key=[scene,g.spot,m.still,artRevision,h,...src.map(n=>Math.round(n*16)),Math.round(q*2048)].join(':')
+ Layers.backdrop(key,g.time.now,()=>{
+  Harbor.background(c,art,scene,src,dst,g.spot)
+  let tone=c.createLinearGradient(0,coast,0,vh)
+  tone.addColorStop(0,'rgba(4,61,135,0)');tone.addColorStop(.4,'rgba(1,80,130,'+(.045+q*.17)+')')
+  tone.addColorStop(1,'rgba(0,67,105,'+(.015+q*.43)+')')
+  c.fillStyle=tone;c.fillRect(0,coast,390,vh-coast)
+ },()=>{
+  Harbor.movement(c,scene,src,dst,t,m.still,g.spot)
+  surface(m,t,h,vh,coast,scene,q)
+ })
+}
+function surface(m,t,h,vh,coast,scene,q){
  if(scene===3){
   const opacity=g.phase==='cast'?1:g.phase==='flight'?1-smooth(m.flight/.2):g.phase==='result'?1-m.fade:0
   Harbor.festival(c,390,Math.min(68,vh*.093),cap(vh/825,.64,1),t,m.still,opacity)
  }
- const coast=(307-sy)/crop*vh
  // Wake pinpricks outside the float's reading area.
  for(let i=0;i<3;i++){
   let x=319-i*23-((t*3.2)%505)-q*109,y=coast-vh*(.10+i*.023)+5*sin(t*.65+i)
+  if(x<-11||x>401||y<-10)continue
   for(let j of [-1,1])curve(x,y,x+j*2,y-4,x+j*(7+i),y-1+sin(t*3+i)*2,'#ffffffed',1.45)
  }
- let tone=c.createLinearGradient(0,coast,0,vh)
- tone.addColorStop(0,'rgba(4,61,135,0)');tone.addColorStop(.4,'rgba(1,80,130,'+(.045+q*.17)+')')
- tone.addColorStop(1,'rgba(0,67,105,'+(.015+q*.43)+')')
- c.fillStyle=tone;c.fillRect(0,coast,390,vh-coast)
  // Only a few glints crest at a time. Keep the central zone quiet.
  for(let i=0;i<83;i++){
   const fx=(i*71.47+19)%390,fy=coast+(h-coast)*(.06+((i*41.83)%79)/75)
@@ -184,6 +196,11 @@ function notice(x,y,str){
  c.restore()
 }
 function souvenir(h,fish,a,still){
+ if(!art[portraitName(fish)]){
+  // The catch is already recorded, even when an optional picture is missing.
+  if(a>470)label(195,h*.41,fish.name+'　'+g.castDist.toFixed(1)+' m',20)
+  return
+ }
  const k=smooth((a-92)/(still?110:470)),top=cap(60*390/(canvas.clientWidth||390),49,75)
  const margin=viewHeight===h?8:Math.max(h*.023,(viewHeight<720?139:168)*390/(canvas.clientWidth||390)-(viewHeight-h))
  const wide=viewHeight===h&&h<330
@@ -225,6 +242,11 @@ function paint(){
  const po=rodPose(m,h,motionPhase,motionAge,t,angry,mo)
  c.save();c.lineCap='round';c.lineJoin='round'
  sea(m,t,h)
+ if(Layers.retainedResult()){
+  c.restore()
+  return {x:m.fx,y:m.fy,m}
+ }
+ Layers.foreground(m,h,po)
  const tug=p==='bite'?biteMotion(a):null
  const take=p==='hit'?takeMotion(a,m.still):null
  let x=m.fx+(take?take.dx:tug&&!m.still?tug.dx:0),y=m.fy+(take?take.dy:0)
@@ -256,7 +278,7 @@ function paint(){
   c.restore()
  }
  if(res&&!g.win)Escape14.paint(g,m,h,t)
- pier(m,h)
+ if(!Layers.hasPier())pier(m,h)
  if(!res||!g.win||landing)drawActor(m,po,motionPhase,angry)
  if(landing){
   const lastFish=battling(x,y,t,motionAge,h,false,f.fishDef,mo)

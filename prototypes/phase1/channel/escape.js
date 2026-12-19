@@ -14,7 +14,7 @@ const Escape14=(()=>{
    const mo=fightMotion(frozen,m,t,age,h,scene.b.isRaging)
    const width=(tai?159:saba?158:138)*cap(h/560,.76,1.09)*mo.fishScale
    const image=saba?art.saba:art.catchSheet
-   const sw=saba?image.width:tai?1310:1450,sh=saba?image.height:tai?586:437
+   const sw=saba?(image?.width||2172):tai?1310:1450,sh=saba?(image?.height||724):tai?586:437
    const height=width*sh/sw
    return {...body,mo,image,sw,sh,width,height,dir:-1,x:mo.x,y:mo.y,depth:mo.depth*height,angle:mo.angle,tail:mo.tail}
   }
@@ -44,6 +44,7 @@ const Escape14=(()=>{
    fishShape(p.dx,p.dy+depth,width,o.clock+(o.still?0:a*.002),o.dir,glow*alpha,p.angle)
    return
   }
+  if(!o.image){fishShape(p.dx,p.dy+depth,width,t,-1,.8*alpha,p.angle);return}
   const height=width*o.sh/o.sw,seam=o.tai?.734:o.saba?.826:.798
   const sx=o.saba?0:o.tai?122:46,sy=o.saba||o.tai?0:587
   const jointX=width*(seam-.5),jointY=height*(o.tai?.034:o.saba?0:.005)

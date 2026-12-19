@@ -21,14 +21,15 @@
 - [素材全面再構築の親Issue #216](https://github.com/b-w-hiroki/ainan-pwa/issues/216) — 作業、優先順位、判断待ち、子Issueの進捗を集約
 - 旧グラフィックとセーブは新素材の画質・動作承認まで維持。本番・横画面・実機の各ゲートは個別判定
 
-## フェーズ1単体試作「潮目の手帖」v14
+## フェーズ1単体試作「潮目の手帖」v15
 
 リポジトリを取得し、[試作フォルダ](prototypes/phase1/channel/) の `index.html` をブラウザで開きます。ビルドやサーバーは不要です。
 港では「投げる」を長押し。双眼鏡で波紋を探し、右上の三本線で装備や手帖を開きます。「アタリ・ファイトの練習」でウキの見分け方と、引きに合わせて巻きを止める操作を試せます。魚を逃したときは同じ魚種で練習でき、回収後は前の着水点から次の狙いを決められます。ウキの赤い先が消え、竿がしなったら水面をタップ。必要に応じて「詳しい表示」をオンにします。釣り師の成長と装備で変わる衣装、4段階の港、着水のブレを試せます。
 
+- 起動時は港と釣り師の2枚を先に読み込みます。遠景と足場を保持し、水面と竿先を別々に動かします。[軽量化の実測と遊べる版の保管手順](prototypes/phase1/channel/PERFORMANCE.md)
 - [操作マニュアル](prototypes/phase1/channel/README.md) ・ [画面と挙動の仕様](prototypes/phase1/channel/SCREEN-DESIGN.md) ・ [検証記録](prototypes/phase1/channel/QA.md)
 - 同じフォルダの `guide.html` で15画面とキャスト精度を比較できます。第2章で前アタリと本アタリの音を聞き比べ、第4章で灯台前からサバを狙う手順、第5章で練習と再投の流れを確認できます。試作の記録は公開版と独立しています。
-- [遊びの広がりと実装順](prototypes/phase1/channel/EXPANSION-DESIGN.md) ・ [設計比較用の手帖](prototypes/phase1/channel/atlas/index.html) で本編の3釣り場・9魚種と新しい足場案を比較できます。v14の試遊では港の桟橋と灯台前から、アジ・サバ・マダイを狙えます。
+- [遊びの広がりと実装順](prototypes/phase1/channel/EXPANSION-DESIGN.md) ・ [設計比較用の手帖](prototypes/phase1/channel/atlas/index.html) で本編の3釣り場・9魚種と新しい足場案を比較できます。v15の試遊では港の桟橋と灯台前から、アジ・サバ・マダイを狙えます。
 
 ## 起動
 

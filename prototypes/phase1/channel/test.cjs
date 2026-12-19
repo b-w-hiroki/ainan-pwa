@@ -5,6 +5,8 @@ let noop=()=>{},els={},el=id=>els[id]??=( {dataset:{},style:{},classList:{toggle
 let context={document:{createElement:()=>el("buffer"),querySelector:el,getElementById:el},window:{},performance:{now:()=>0},Image:class{},requestAnimationFrame:noop}
 vm.runInNewContext(source+';Math.random=()=>.34;ready=true;globalThis.api={g,render,act,art,paint,camera,fishCue,SHOALS,size:h=>{H=h;viewHeight=h/.82}}',context)
 let {g,render,act}=context.api
+// No network or decoder in the VM. Supply the sheet observed by drawImage.
+context.api.art.catchSheet=new context.Image()
 const step=ms=>{while(ms>0){g.step(Math.min(ms,10));ms-=10}render()}
 const e={pointerId:3,button:0,clientX:100,clientY:500,preventDefault:noop}
 const down=()=>act.onpointerdown(e),up=()=>act.onpointerup(e)

@@ -108,7 +108,7 @@ function wireBook(){
  const sheet=$('logbook')
  $('journalButton').onclick=()=>{
   if(!ready||scout.open||dialog.open||$('gearDialog').open||sheet.open||ptr!==null||g.held||!['result','cast'].includes(g.phase))return
-  if(!$('bookHead').style.backgroundImage)$('bookHead').style.backgroundImage='linear-gradient(105deg,#032841fa,#075062cc),url("'+art.aerial.src+'")'
+  if(!$('bookHead').style.backgroundImage)loadArt('aerial').then(ok=>{if(ok)$('bookHead').style.backgroundImage='linear-gradient(105deg,#032841fa,#075062cc),url("'+art.aerial.src+'")'})
   paintJournal();sheet.showModal();$('bookBody').scrollTop=0
  }
  $('bookClose').onclick=()=>sheet.close()

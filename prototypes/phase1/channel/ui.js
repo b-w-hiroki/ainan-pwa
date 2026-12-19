@@ -1,8 +1,8 @@
-const $=id=>document.getElementById(id),voyage=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=$('guide')
+const $=id=>document.getElementById(id),voyage=new GameScene(),canvas=document.querySelector('canvas'),dialog=$('guide')
 const act=$('act'),mode=$('mode')
 let g=voyage
 let viewHeight=810,H=660,ptr=null,from=0,fromX=0,swiped=false,stopAtPress=false,kind='',last=performance.now(),audio,prev='',ready=false
-const art={}
+let c=canvas.getContext('2d')
 const tank=document.createElement('canvas');tank.width=480;tank.height=480
 const water=tank.getContext('2d')
 const assetData={@assets@}
@@ -14,6 +14,7 @@ function fit(){
  if(canvas.width!==cw)canvas.width=cw
  if(canvas.height!==ch)canvas.height=ch
  c.setTransform(canvas.width/390,0,0,canvas.height/viewHeight,0,0)
+ Layers.fit(w,h,dpr)
 }
 function audioStart(){
  if(!$('sounding').checked)return
@@ -54,7 +55,7 @@ act.onpointerdown=e=>{
  e.preventDefault();ptr=e.pointerId;kind=g.phase;from=e.clientY;fromX=e.clientX;swiped=false;act.setPointerCapture(ptr);act.classList.add('pressed')
  audioStart()
  if(kind==='fight')stopAtPress=mustRest()
- if(kind==='cast')g.charge()
+ if(kind==='cast'){requestArt('CastMid','Windup','Release');g.charge()}
  if(kind==='retrieve')g.slow()
  if(kind==='hit')g.hook()
 }
@@ -119,8 +120,9 @@ function soundEvents(p,age,angry){
  wasRaging=!!angry
 }
 function render(){
+ prepareSceneArt()
  updateScoutChrome()
- if(scout.open){paintScout();return {scout:true}}
+ if(scout.open){Layers.scouting();paintScout();return {scout:true}}
  let p=g.phase,age=g.age,f=g.target,b=g.b,cast=p==='cast',ret=p==='retrieve',fight=p==='fight',angry=fight&&b.isRaging,soon=fight&&Fight13.warning(g),opening=fight&&!angry&&!b.rageOpeningUsed&&g.time.now<b.rageOpeningUntil,s=g.retrieveState
  soundEvents(p,age,angry)
  const meters=powerM(g.power),m=camera(g,H,$('gentle').checked)
@@ -217,10 +219,25 @@ function render(){
  gestureHints()
  return paint()
 }
-function frame(t){let dt=Math.min(100,t-last);last=t;if(!overlayOpen()&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}
+let quietFrame=-1
+function frame(t){
+ const elapsed=Math.min(100,t-last)
+ last=t
+ if(!overlayOpen()&&!document.hidden&&!window.paused){
+  let dt=elapsed
+  while(dt>0){const step=Math.min(dt,16);g.step(step);dt-=step}
+  // Keep both simulation and gestures on the display clock. Only the fully
+  // idle harbor, stationary finder and settled results skip visual refreshes.
+  const quiet=scout.open?!scout.drag:(g.phase==='cast'&&!g.held&&ptr===null)||(g.phase==='result'&&g.age>=1500)
+  const slot=quiet?Math.floor(g.time.now*.03):-1
+  if(!quiet||slot!==quietFrame)render()
+  quietFrame=slot
+ }
+ requestAnimationFrame(frame)
+}
 wireScout()
 wireGear()
 wireBook()
 wireMenu()
 wireReturnPath()
-Promise.all(Object.keys(assetData).map(k=>new Promise((ok,fail)=>{let im=art[k]=new Image();im.onload=ok;im.onerror=()=>fail(k);im.src=assetData[k]}))).then(()=>{ready=true;fit();render();requestAnimationFrame(frame)}).catch(e=>{$('note').textContent='初期化エラー '+e;console.error(e)})
+startGame().catch(e=>{$('note').textContent='初期化エラー';console.error(e)})

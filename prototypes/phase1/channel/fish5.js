@@ -52,8 +52,8 @@ function battling(x,y,t,a,h,angry,fish,motion){
  const tai=fish.id==='tai',saba=fish.id==='saba'
  const w=(tai?159:saba?158:138)*cap(h/560,.76,1.09)*motion.fishScale
  const image=saba?art.saba:art.catchSheet
- const sy=saba||tai?0:587,sw=saba?image.width||1440:tai?1310:1450
- const sx=saba?0:tai?122:46,sh=saba?image.height||428:tai?586:437
+ const sy=saba||tai?0:587,sw=saba?image?.width||2172:tai?1310:1450
+ const sx=saba?0:tai?122:46,sh=saba?image?.height||724:tai?586:437
  const {angle,tail,depth,beat,burst,trail,vx,gain,clear=0,still}=motion
  const landing=motion.landAge!==undefined
  const height=w*sh/sw, dy=y+height*depth
@@ -64,6 +64,10 @@ function battling(x,y,t,a,h,angry,fish,motion){
  const tipY=dy+jointX*sin(angle)+jointY*cos(angle)+w*(.976-seam)*sin(angle+tail)
  const contact=1-smooth((Math.abs(tipY-y)/height-.12)/.33), thrust=contact*(.32+.68*burst)
  return {mouthX,mouthY,draw(){
+  if(!image){
+   fishShape(x,dy,w,t,-1,.8,angle)
+   return
+  }
   c.save()
   // A translucent submerged shadow stays on the surface when the fish lifts.
   c.globalAlpha=1-.7*clear

@@ -8,6 +8,13 @@ function openGear(){
  fitting.d=scout.open?scout.draft.d:g.plan?g.plan.d:60
  $('gearApply').textContent=!scout.open&&!g.plan?'反映して沖を見る':'装備を反映'
  fitting.scene=Harbor.view(g)
+ // A user can open the fitting room before the other time of day has loaded.
+ const spot=fitting.spot
+ for(const key of [shoreName(0,spot),shoreName(2,spot)]){
+  if(!art[key])loadArt(key).then(ok=>{
+   if(ok&&sheet.open&&fitting.spot===spot)showGear()
+  })
+ }
  showGear()
  sheet.showModal()
  $('gearBody').scrollTop=0
@@ -30,7 +37,7 @@ function showGear(){
    const brush=thumb.getContext('2d')
    Harbor.paint(brush,art,i,[i===1?153:i===2&&!fitting.spot?923:0,153,540,336],[0,0,180,112],0,true,fitting.spot)
    if(i===3)Harbor.festival(brush,180,4,.55,0,true)
-   thumb.dataset.spot=String(fitting.spot)
+   thumb.dataset.spot=art[shoreName(i,fitting.spot)]?String(fitting.spot):''
   }
  }
  dressPreview(k,s.level,id)
