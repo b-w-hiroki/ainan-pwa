@@ -1,4 +1,4 @@
-const $=id=>document.getElementById(id),g=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=document.querySelector('dialog')
+const $=id=>document.getElementById(id),g=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=$('guide')
 const act=$('act'),mode=$('mode')
 let viewHeight=810,H=660,ptr=null,from=0,fromX=0,swiped=false,kind='',last=performance.now(),audio,prev='',ready=false
 const art={}
@@ -9,7 +9,9 @@ if(window.matchMedia)$('gentle').checked=window.matchMedia('(prefers-reduced-mot
 function fit(){
  let w=canvas.clientWidth||390,h=canvas.clientHeight||660,dpr=Math.min(2,window.devicePixelRatio||1)
  viewHeight=h*390/w; H=viewHeight*(h>w*1.1?.82:1)
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+ const cw=Math.round(w*dpr),ch=Math.round(h*dpr)
+ if(canvas.width!==cw)canvas.width=cw
+ if(canvas.height!==ch)canvas.height=ch
  c.setTransform(canvas.width/390,0,0,canvas.height/viewHeight,0,0)
 }
 function audioStart(){
@@ -33,7 +35,7 @@ function end(e,cause){
  if(kind==='result'&&cause==='up'&&g.age>=950)g.reset()
 }
 act.onpointerdown=e=>{
- if(scout.open||ptr!==null||e.button!==0||dialog.open||$('logbook').open||$('gearDialog').open||!ready)return
+ if(scout.open||ptr!==null||e.button!==0||overlayOpen()||!ready)return
  e.preventDefault();ptr=e.pointerId;kind=g.phase;from=e.clientY;fromX=e.clientX;swiped=false;act.setPointerCapture(ptr);act.classList.add('pressed')
  audioStart()
  if(kind==='cast')g.charge()
@@ -54,14 +56,17 @@ act.onpointerup=e=>end(e,'up')
 act.onlostpointercapture=act.onpointercancel=e=>end(e,'cancel')
 window.onblur=document.onvisibilitychange=()=>{end(null,'cancel');scout.drag=null}
 window.onresize=()=>{end(null,'cancel');scout.drag=null;fit()}
-if(window.ResizeObserver)new ResizeObserver(fit).observe(canvas)
+if(window.ResizeObserver)new ResizeObserver(()=>{
+ fit()
+ if(ready&&overlayOpen())render()
+}).observe(canvas)
 $('wait').onclick=()=>{if(ptr===null&&g.phase==='retrieve'&&g.age>=240)g._setRetrieveIdle()}
 $('twitch').onclick=()=>{if(ptr===null&&g.phase==='retrieve'&&g.age>=240){const before=g.swirlAt;g._twitchRetrieve();if(g.swirlAt!==before)sfx('reel',2)}}
 $('again').onclick=()=>{if(g.phase==='retrieve'){end(null,'cancel');g.finish(false,'手元に回収。狙う距離を変えてみよう')}}
 mode.onclick=()=>{if(g.phase==='cast'&&!g.held)g.mode=g.mode==='A'?'B':'A'}
-$('help').onclick=()=>{end(null,'cancel');$('close').textContent='釣りに戻る';dialog.showModal()}
+$('help').onclick=()=>{end(null,'cancel');$('close').textContent='釣りに戻る';dialog.showModal();dialog.querySelector('.guideBody').scrollTop=0}
 $('close').onclick=()=>dialog.close()
-canvas.onpointerdown=()=>{if(g.phase==='hit')g.hook()}
+canvas.onpointerdown=()=>{if(!overlayOpen()&&g.phase==='hit')g.hook()}
 let lastClick=-1,wasRaging=false,lastTug=0,rageCycle=-1,turnSlot=-1
 function soundEvents(p,age,angry){
  if(prev!==p){
@@ -164,7 +169,7 @@ function render(){
  const turning=ret&&s.slowHeld,spin=fight&&g.last>=0?smooth((age-g.last)/228):turning?age/412:0
  $('spool').style.transform='rotate('+($('gentle').checked?0:360*spin)+'deg)'
  $('ringFill').style.strokeDashoffset=hit?100-cap(value,0,100):0
- const journalOK=(cast&&!g.held)||(res&&age>=950)
+ const journalOK=(cast&&!g.held)||res
  $('journalButton').disabled=!journalOK
  $('resultOffset').hidden=!(res&&g.plan&&g.report)
  if(res&&g.plan&&g.report)show($('resultOffset'),directionText(g.report))
@@ -176,12 +181,14 @@ function render(){
  $('meter').hidden=res||bite;$('escape').hidden=!fight
  $('bar').style.width=cap(value,0,100)+'%'
  if(fight)$('runaway').style.width=cap(b.escape,0,100)+'%'
+ setFocusHUD(p,cast&&g.held,res,show)
  $('patience').hidden=!bite
  act.hidden=air||bite;act.disabled=air||bite||ret&&age<240||res&&age<950
  return paint()
 }
-function frame(t){let dt=Math.min(100,t-last);last=t;if(!dialog.open&&!$('gearDialog').open&&!$('logbook').open&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}
+function frame(t){let dt=Math.min(100,t-last);last=t;if(!overlayOpen()&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}
 wireScout()
 wireGear()
 wireBook()
+wireMenu()
 Promise.all(Object.keys(assetData).map(k=>new Promise((ok,fail)=>{let im=art[k]=new Image();im.onload=ok;im.onerror=()=>fail(k);im.src=assetData[k]}))).then(()=>{ready=true;fit();render();requestAnimationFrame(frame)}).catch(e=>{$('note').textContent='初期化エラー '+e;console.error(e)})

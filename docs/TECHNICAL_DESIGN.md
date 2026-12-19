@@ -19,10 +19,11 @@ game/ (釣りルール、状態遷移、表示インストーラ)
        └─ セーブ／復旧
 ```
 
-### フェーズ1の単体試作「潮目の手帖」v9
+### フェーズ1の単体試作「潮目の手帖」v10
 
 [試作フォルダ](../prototypes/phase1/channel/) 内で完結するCanvas版。ローカルで `index.html` を起動する。Viteのビルド入口、Phaserのシーン、PWAの配信対象には追加しない。公開版の魚種・報酬・町の進行に影響しない。
 
+- `focus.js` と `focus.css` が最小表示と詳しい表示を切り替える。`menu.html` のダイアログを開いている間は `ui.js` のフレーム進行を止める。観察中の調整パネルは独立し、照準を変えずに情報量を切り替える。
 - `scout.js` がドローンと望遠鏡で選んだ地点を保持し、`aim.js` と `growth.js` が着水範囲と成長・装備の補正を計算する。`play.js` と `rules/` は一投の進行、`camera.js` はウキの追従を担当する。
 - `wardrobe.js` は動作別の衣装・釣具を重ね、`harbor.js` は釣果と試着から港の表示を決める。景色は抽選に介入しない。手動選択と体験はページ内のみで、保存項目はv8を継続。
 - [釣り場と魚の手帖](../prototypes/phase1/channel/atlas/index.html)は本編・ゲーム試作から独立。`node atlas/build.cjs` がビルド時に本編の魚データと抽選関数から重みを取得し、`atlas/rules.js` の足場案と組み合わせる。地図は `atlas/chart.js`。実行中は通信・保存・本編への書込みなし。[設計と実装順](../prototypes/phase1/channel/EXPANSION-DESIGN.md)を参照。

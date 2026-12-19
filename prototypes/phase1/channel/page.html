@@ -118,23 +118,17 @@ main.watching #act:after{border-color:#e6ffff88}
 <main id="app" data-phase="cast">
 <div id="sea"><canvas width="780" height="1688" aria-label="愛南の海・ウキが沈んだらタップ"></canvas></div>
 <header>
-<div class="wordmark">
-<svg viewBox="0 0 45 44" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <circle cx="23" cy="10" r="5" fill="#ffda6b" stroke="none"/>
- <path d="M3 28 Q11 29 18 20 Q24 13 34 19 Q28 19 27 23 Q31 28 39 25 M6 33 Q11 36 19 31 T32 30 Q37 32 42 29 M13 38 Q18 40 24 36 T35 36"/>
- <path d="M2 10 Q8 9 11 14 Q12 9 16 8 M33 6 Q36 6 37 9 Q39 5 43 5" stroke-width="1.8"/>
-</svg><div><b>AINAN</b><small id="sceneName">愛南の港</small></div></div>
-<button class="tally" id="journalButton" aria-label="釣り手帖を開く"><b>手帖</b><svg viewBox="0 0 36 22" fill="white" aria-hidden="true"><path fill-rule="evenodd" d="M1 11Q10 0 20 4L16 1Q23 0 25 5L28 8L35 4L34 11L35 18L28 14Q24 18 17 18L20 21L13 18Q6 17 1 11M7 10a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"/></svg><span id="score" aria-label="釣果">0</span></button>
-<button id="help" aria-label="遊び方と設定">?</button>
+<button type="button" id="menuToggle" aria-label="メニューを開く" title="メニュー" aria-haspopup="dialog" aria-controls="quickMenu" aria-expanded="false" disabled>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
 </header>
-<button id="again" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7a7 7 0 1 1 0 7M4 2v6h6"/></svg>回収</button>
 @scoutHtml@
 <footer>
 <div id="copy"><div id="brief"><span id="tag"></span><span id="step"></span></div>
-<div id="state" aria-live="polite">愛南の港</div><div id="meter"><div id="bar"></div></div><div id="escape"><div id="runaway"></div></div><div id="note">海を準備しています…</div><div id="resultOffset" hidden></div>
+<div id="state" aria-live="polite">愛南の港</div><div id="meter"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="11" r="8"/><circle cx="10" cy="11" r="4"/><path d="m10 11 8 7"/><circle cx="19" cy="19" r="2"/></svg><div id="bar"></div></div><div id="escape"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12q-8-10-16-2L1 7v10l5-3q8 8 16-2Z"/><path d="M16 11h.2"/></svg><div id="runaway"></div></div><div id="note">海を準備しています…</div><div id="resultOffset" hidden></div><div id="milestone" hidden></div>
 <div id="alt" hidden>
-<button class="sub" id="wait"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 5V17M15 5V17"/></svg>待つ</button>
-<button class="sub" id="twitch"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 11a7 7 0 1 1-7-7h5M12 1l4 3-4 4"/><circle cx="10" cy="11" r="2"/></svg>ちょい巻き</button>
+<button class="sub" id="wait" aria-label="待つ" title="待つ"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 5V17M15 5V17"/></svg><span>待つ</span></button>
+<button class="sub" id="twitch" aria-label="ちょい巻き" title="ちょい巻き"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 11a7 7 0 1 1-7-7h5M12 1l4 3-4 4"/><circle cx="10" cy="11" r="2"/></svg><span>ちょい巻き</span></button>
 </div></div>
 <div id="patience" hidden aria-hidden="true"><svg viewBox="0 0 52 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 27q10 6 20 0t20 0M11 33q7 3 16 0t14 0M26 4v12"/><path d="M23.5 5h5" stroke="#ffb254" stroke-width="6"/><ellipse cx="26" cy="21" rx="5" ry="7" fill="#ffd772"/></svg><span>まだ待つ</span></div>
 <button id="act" disabled>
@@ -146,8 +140,35 @@ main.watching #act:after{border-color:#e6ffff88}
 <svg id="retryIcon" viewBox="0 0 40 34" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M9 12a12 12 0 1 1 0 12M9 4v9h9"/></svg>
 <span id="acttext">投げる</span><span id="verb">長押し</span></button></footer>
 </main>
-<dialog><h2>愛南の港</h2><p><b>沖を見る</b>　ドローンで波紋のそばをタップするか、「手前」「沖へ」で波紋を選びます。指でなぞると自由に動かせます。望遠鏡に切り替えて拡大し、細かく位置を合わせます。黄色は着水する範囲です。最大ブレは、狙いから前後・左右にずれる幅の目安です。</p><p><b>装備と成長</b>　3尾釣るたびにスキルが上がり、Lv.8までブレが小さくなります。竿と強化の飾り、帽子、バッグは「装備」で試着できます。6尾で帰り船、12尾で夕映え、21尾で灯まつり。服も一緒に変わります。「名人を体験」で全景色とLv.8の装いを試せます。体験中に釣った魚も記録され、成長に反映されます。試遊中は装備を自由に選べます。名人体験だけは再読み込みで終了します。補正は「ここを狙う」で投げるときに効きます。</p><p><b>ここを狙う</b>　港で「投げる」を長押し。目盛りは手前と沖を往復します。中央で離すと中心付近に投げられます。少し左右にずらして方向も調整できます。狙いから1 m以内は「好投」です。釣った後も狙いを維持します。「解除」で通常の投げ方に戻ります。</p><p><b>自由に投げるとき</b></p><p>①「投げる」を長押し。左右に指をずらして微調整し、狙う距離で離す。12m付近はアジ、69m付近はマダイが狙えます。</p><p>② 着水後「巻く」を半秒ほど押して離します。反応がなければ少し巻いて場所を変えましょう。近寄る魚を見ながら「待つ」と「ちょい巻き」も試せます。</p><p>③ 小さな引きは2回。ウキが大きく沈んだら水面か「合わせる」をタップ。「巻く」をタップするか、下へスワイプ。「STOP」が見えたらボタンから手を離します。巻き始めの好機を逃さずに。</p><p>投げる前に下のボタンで判定を比較できます。A は巻き始めから1.8秒以内に「待つ」を押すと停止の判断が入ります。B は0.15〜1.8秒巻いて離しても同じ扱いです。</p><p><b>釣り手帖</b>　港と結果画面の「手帖」で、釣果と直近5投の位置を確認できます。狙いを決めた投は「この狙いで港へ」で同じ距離・方向に戻せます。同じブラウザで同じ場所のファイルを開くと、釣果・装備・記録が残ります。保存できない環境では閉じるまで有効です。</p>
-<button id="mode">B　指を離しても待つ</button><label><input type="checkbox" id="gentle"> 背景と魚の動きを抑える</label><label><input id="sounding" type="checkbox" checked> 効果音を鳴らす</label><button id="close">釣りに戻る</button></dialog>
+<dialog id="guide" aria-labelledby="guideHeading">
+ <div class="guideTop"><h2 id="guideHeading">遊び方と設定</h2><button id="guideClose" aria-label="閉じる">×</button></div>
+ <div class="guideBody">
+  <details open><summary>釣りの流れ</summary>
+   <p>「投げる」を長押しし、狙う距離で離します。8〜12 mにアジ、69 m付近にマダイ。指を左右に動かすと方向が変わります。</p>
+   <p>着水したら「巻く」を半秒ほど押して離します。Ⅱ は待つ、丸い矢印はちょい巻き。動きがなければもう一度。仕掛けはメニューの「回収」で戻せます。</p>
+   <p>小さな引きは2回見送り、大きく沈んだら「今！」で水面をタップ。掛かったら「巻く」をタップするか下へスワイプ。STOPで手を離し、静まったら再開。青は巻き取り、赤は魚の逃走です。</p>
+  </details>
+  <details id="scopeGuide"><summary>双眼鏡で沖を見る</summary>
+   <p>波紋をタップするか手前・沖へ移動して狙いを選びます。望遠鏡は2倍と4倍。水面をなぞると細かく動かせます。「詳細」でブレと装備を確認できます。</p>
+   <p>黄色の輪は着水範囲です。「ここを狙う」で戻り、長押しした目盛りが中央に来たら離します。1 m以内で好投。次も同じ場所を狙えます。「解除」で自由投げに戻ります。</p>
+  </details>
+  <details><summary>装備と港の成長</summary>
+   <p>3尾ごとに腕前が上がり、Lv.8まで着水のブレが小さくなります。狙いを指定したときは竿、強化、帽子とバッグも精度に効きます。</p>
+   <p>6尾で帰り船、12尾で夕映え、21尾で灯まつり。試着中は「名人を体験」で全景色とLv.8を確認できます。体験中の釣果も記録されます。再読込で体験だけが終わります。</p>
+  </details>
+  <details><summary>手帖から投げ直す</summary>
+   <p>港と結果のメニューから「手帖」を開くと直近5投が見られます。「この狙いで港へ」で距離と方向を再利用できます。釣果と装備は同じブラウザ・同じ場所で保存します。保存できない場合はページを閉じるまで有効です。</p>
+  </details>
+  <label><input type="checkbox" id="gentle"> 背景と魚の動きを抑える</label>
+  <label><input id="sounding" type="checkbox" checked> 効果音を鳴らす</label>
+  <details><summary>試遊用の判定切替</summary>
+   <p>投げる前に変更できます。A は巻き始めから1.8秒以内に「待つ」を押すと停止の判断が入ります。B は0.15〜1.8秒巻いて離しても同じ扱いです。</p>
+   <button id="mode">B　指を離しても待つ</button>
+  </details>
+ </div>
+ <button id="close">釣りに戻る</button>
+</dialog>
+@menu@
 @gearHtml@
 <script>
 @logic@

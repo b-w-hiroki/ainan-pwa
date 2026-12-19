@@ -4,13 +4,20 @@ window.paused=true
 ;(()=>{
  const check=(ok,why)=>{if(!ok)throw Error(why)}
  function tap(id){
+  if(id==='gearPort'){
+   tap('menuToggle')
+   check($('quickMenu').open,'menu failed to open')
+   const active=Harbor.view(g)
+   if(active)check($('sceneName').textContent===Harbor.names[active],'wrong menu scenery '+active)
+  }
   const el=$(id)
-  if(el.closest('#gearBody'))el.scrollIntoView({block:'center'})
+  if(el.closest('#gearBody,#quickMenu'))el.scrollIntoView({block:'center'})
   const r=el.getBoundingClientRect()
   check(!el.disabled&&el.contains(document.elementFromPoint(r.left+r.width/2,r.top+r.height/2)),'unreachable '+id)
   // Modal controls redraw their preview synchronously. Use the real game repaint
   // on Apply and on leaving observation instead of repainting after every tap.
   el.click()
+  if(id==='gearPort')check(!$('quickMenu').open&&$('gearDialog').open,'menu to gear')
  }
  function pixels(el,x=0,y=0,w=1,h=1){
   const ctx=el.getContext('2d')
@@ -96,7 +103,7 @@ window.paused=true
     const current=coast(),restored=new GameScene()
     check(changes(previous,current)>20,'no harbor change at '+n)
     check(restored.score===n&&stage(restored)===expected,'lost progress at '+n)
-    check(Harbor.view(g)===expected&&$('sceneName').textContent===Harbor.names[expected],'new port not active '+n)
+    check(Harbor.view(g)===expected,'new port not active '+n)
     tap('gearPort');ports(expected,expected);change('port0');ports(expected,0)
     if(n===21){
      tap('gearCancel')

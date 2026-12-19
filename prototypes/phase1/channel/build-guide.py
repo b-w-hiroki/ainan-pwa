@@ -11,7 +11,7 @@ import sys
 
 BASE = Path(__file__).resolve().parent
 CHAPTERS = [
-    ('prepare', '波紋を探す', '「装備」で「名人を体験」を押してLv.8の服と灯まつりを試し、夕映えの海で波紋を探します。',
+    ('prepare', '波紋を探す', '双眼鏡で沖を見るか、そのまま投げてみましょう。ここでは名人の装いで夕映えの海を狙います。',
      [('ドローン', '広く見渡す'), ('望遠鏡', '魚影を確かめる'), ('黄色い輪', '着水する範囲')]),
     ('read', '魚の反応を読む', '着水したら、魚が寄っているかを見て、巻くか待つかを決めます。',
      [('魚が遠い', '巻いて移動'), ('反応なし', '少し巻く'), ('魚が寄る', '指を離す'), ('警戒', '動かさずに待つ')]),
@@ -19,15 +19,15 @@ CHAPTERS = [
      [('釣果', 'アジとマダイの数'), ('好投', '狙いから1 m以内'), ('最小ずれ', '狙いに最も近い一投'), ('履歴', '直近5投の着水')])
 ]
 SHOTS = [
-    ('port', '港で準備する', '「装備」で竿を選ぶ。「沖を見る」を押すと、波紋の位置を確かめられる。', '狙いを決めずに自由に投げても遊べる。'),
-    ('equip', '装備を試す', '帽子とバッグを試着し、竿を強化。金の帯と最大ブレの変化を確かめる。', '下の「港の景色」で夕映えを選んで反映。×で変更を取り消せる。'),
-    ('watch', '沖に狙いを定める', '「手前」「沖へ」で波紋を選ぶか、水面をなぞって位置を調整する。', '「ここを狙う」で港に戻る。'),
-    ('cast', '中央で指を離す', '「投げる」を長押し。指を左右に動かして向きを合わせ、前後の目安が中央に来たら離す。', '「狙いどき」が中央の合図。カメラがウキを追う。'),
-    ('retrieve', '巻いてから止める', '着水したら「巻く」を半秒ほど押し、指を離す。魚が寄ったら、止めたまま待つ。', '「待つ」を区別する操作Aでは、離した後に「待つ」を押す。'),
+    ('port', '港で準備する', '右上の三本線でメニューを開き、「装備」を選ぶ。', '操作に迷ったら「遊び方と設定」へ。'),
+    ('equip', '装備を試す', '「名人を体験」で灯まつりへ。竿や小物を替えて着水のブレを比べる。', '「港の景色」で夕映えを選んで反映。×で取り消し。'),
+    ('watch', '沖に狙いを定める', '「手前」「沖へ」で波紋を選び、「ここを狙う」で港に戻る。', '右上の調整ボタンで距離、ブレ、装備を確認。'),
+    ('cast', '中央で指を離す', '「投げる」を長押し。左右に指を動かし、目安が中央に来たら離す。', '狙いを外すには港で「解除」。'),
+    ('retrieve', '巻いてから止める', '「巻く」を半秒ほど押して離す。魚が寄ったら、そのまま待つ。', '縦線2本は「待つ」、回転矢印は「ちょい巻き」。'),
     ('bite', '深い沈みを待つ', '小さな引きが2回。まだ押さず、ウキが大きく沈むのを待つ。', '沈んだ瞬間に「合わせる」か水面をタップ。'),
-    ('fight', '暴れたら手を止める', '静かな間は「巻く」をタップ。暴れる予告で手を止め、STOPの間は巻かない。', '静まった直後の一巻きで巻き取りが＋8%。'),
-    ('success', '結果を確かめる', '着水が左右のどちらに寄り、手前か沖かを確認する。記念写真の衣装と背景は固定。', '「もう一投」で同じ狙いを引き継げる。'),
-    ('journal', '手帖をひらく', '港か結果画面の上にある「手帖」を開き、直近の一投を選ぶ。「この狙いで港へ」で同じ地点を狙えます。', '番号は新しい順。自由投げは一覧に表示。金の輪の半径は1 m。')
+    ('fight', '暴れたら手を止める', '「巻く」をタップし、STOPで手を離す。静まったらすぐに一巻き。', '青は巻き取り、赤は魚の逃走。'),
+    ('success', '結果を確かめる', '釣果を確認する。記念写真の衣装と背景は固定。', '「もう一投」で同じ狙いを引き継げる。'),
+    ('journal', '手帖をひらく', '港か結果画面のメニューで「手帖」を開き、投げ直したい一投を選ぶ。', '「この狙いで港へ」で同じ地点を狙える。')
 ]
 
 def photo(path, standalone):
@@ -78,7 +78,7 @@ def figures(folder, preview, standalone):
 
 
 def build(folder, preview=False, standalone=True):
-    page = (BASE/'page.html').read_text(encoding='utf-8')
+    page = (BASE/'menu.html').read_text(encoding='utf-8')
     logo = page.split('<div class="wordmark">')[1].split('</svg>')[0].strip()+'</svg>'
     return (HTML
             .replace('@LOGO@', logo)
@@ -479,7 +479,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
   </nav>
   <div class="spread">
    <div class="cover">
-    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 09</span>
+    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 10</span>
     <h1>潮目の手帖</h1>
     <p>釣果を重ねると、釣り師の装いも港の景色も変わっていく。</p>
    </div>
@@ -515,14 +515,14 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
 <div class="wrap">
  <section id="screens">
   <div class="sectionTitle"><i>01</i><h2>港から手帖まで</h2></div>
-  <p class="lead">標準の操作で一投をたどります。画面をタップすると、拡大して順に見られます。</p>
+  <p class="lead">各画面をタップすると拡大できます。釣りを一時停止するには指を離して右上の三本線を押します。メニューの「詳しい表示」はゲームを開き直すとオフに戻ります。</p>
   <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">誘いと合わせ</a><a href="#record">取り込みと手帖</a></div>
   @SHOTS@
  </section>
  <aside id="retry">
   <div class="reply">
    <h3>次の一投で試すこと</h3>
-   <p><strong>狙いより手前や沖に外れたら</strong>　まずは指を左右に動かさず、「狙いどき」の合図で離します。装備を変える前に、同じ狙いで数投比べてみましょう。</p>
+   <p><strong>狙いより手前や沖に外れたら</strong>　指を左右に動かさず、目安が中央に来たら離します。投げ直すときは、巻き取り中にメニューから回収できます。</p>
    <p><strong>好投でも魚が釣れなかったら</strong>　魚が寄ったときに巻き続けていなかったか、短い引きで早く合わせていなかったかを振り返ります。</p>
   </div>
   <div class="save">
@@ -677,7 +677,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 09</span><a href="#top">先頭へ ↑</a></div></footer>
+<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 10</span><a href="#top">先頭へ ↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="caption">
  <div class="dialogBar"><button id="prev" type="button" aria-label="前の画面">‹</button><div id="caption" aria-live="polite"></div><button id="forward" type="button" aria-label="次の画面">›</button><button type="button" id="close" aria-label="閉じる" autofocus>×</button></div>
  <img id="large" alt="">

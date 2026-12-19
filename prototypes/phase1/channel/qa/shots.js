@@ -22,14 +22,14 @@ window.seekFrame=n=>{
  const use=id=>$(id).click()
  $('sounding').checked=false
  if(n===0){past();pass(400)}
- if(n===1){use('gearPort');use('tryMaster');use('rod2');use('stronger');use('stronger');use('equipCap');use('equipBag')}
+ if(n===1){use('menuToggle');use('gearPort');use('tryMaster');use('rod2');use('stronger');use('stronger');use('equipCap');use('equipBag')}
  if(n===2){use('port2');use('gearApply');use('scope');use('farWave');use('lens')}
  if(n===3){use('choose');g.charge();pass(490)}
  if(n===4){g.launch();pass(g.duration+310);g.slow();pass(500);g.stop('up');pass(650)}
  if(n===5){waitFor('bite');pass(740)}
  if(n===6){waitFor('hit');g.hook();for(let i=0;i<9;i++){if(!g.b.isRaging)g.reel();pass(250)}}
  if(n===7)catchNow()
- if(n===8)use('journalButton')
+ if(n===8){use('menuToggle');use('journalButton')}
  if(n===9){use('bookReturn');use('survey')}
  if(n===10){use('choose');g.charge();pass(150);g.launch();pass(1350)}
  if(n===11){pass(g.duration-1350+320)}

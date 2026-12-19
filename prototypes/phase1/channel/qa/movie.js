@@ -35,7 +35,7 @@ let opened=-1,lastReel=-999,firstResult=-1
 window.seekFrame=n=>{
  stillN=n
  if(n===0){past();g.time.now=40000;g.reset()}
- if(!$('logbook').open)pass(1000/24)
+ if(!overlayOpen())pass(1000/24)
  if(schedule[n+6])mark(schedule[n+6])
  if(schedule[n])$(schedule[n]).click()
  if(n===140){mark('act');g.charge();act.classList.add('pressed');hold=true}
@@ -51,6 +51,7 @@ window.seekFrame=n=>{
   lastReel=n;mark('act');windReel()
  }
  if(g.phase==='result'&&firstResult<0)firstResult=n
+ if(g.phase==='result'&&n-firstResult===31)show('menuToggle')
  if(g.phase==='result'&&n-firstResult>=43&&opened<0){show('journalButton');opened=n}
  if(opened>0&&n-opened===55)$('records').children[1].click()
  if(opened>0&&n-opened===95)$('bookReturn').click()

@@ -13,7 +13,7 @@ window.paused=true
  const go=ms=>{while(ms>0){const dt=Math.min(10,ms);g.step(dt);ms-=dt}render()}
  const click=id=>{
   const b=$(id)
-  if(b.closest('#gearBody'))b.scrollIntoView({block:'center'})
+  if(b.closest('#gearBody,.menuBody'))b.scrollIntoView({block:'center'})
   assert(visible(b)&&!b.disabled,'not available '+id)
   assert(b.contains(document.elementFromPoint(...center(b))),'input intercepted '+id)
   b.click()
@@ -57,6 +57,13 @@ window.paused=true
   }
   checks++
  }
+ function panel(expanded){
+  assert($('scDetails').getAttribute('aria-expanded')===String(expanded),'details state')
+  assert($('scDetails').getAttribute('aria-label')==='観察の詳細','details label')
+  for(const id of ['scPanel','gearScout','scRange','scSize','scSide','scLevel','scRod','scHelp']){
+   assert(visible($(id))===expanded,'details visibility '+id)
+  }
+ }
  function run(){
   canvas.setPointerCapture=act.setPointerCapture=()=>{}
   $('sounding').checked=false
@@ -64,13 +71,29 @@ window.paused=true
   click('survey')
   const initial={d:60,theta:0,rate:.15}
   assert(scout.open&&scout.mode==='drone'&&match(scout.draft,initial),'initial plan')
+  panel(false)
   layout('drone')
+  const map=scoutLayout()
+  assert(map.high/map.k>innerHeight*.52,'water too short')
+  for(const f of g.fishies){
+   const [x,y]=aerialPos(atFish(f),map)
+   assert(document.elementFromPoint(map.left+x/map.k,map.top+y/map.k)===canvas,'wave blocked '+f.id)
+  }
+  click('scDetails');panel(true);layout('drone details')
+  click('scHelp');assert(dialog.open&&$('scopeGuide').open,'missing observation guide');click('guideClose')
+  assert(scout.open&&match(scout.draft,initial),'guide changed draft')
+  window.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',cancelable:true}))
+  panel(false)
+  assert(scout.open&&match(scout.draft,initial),'escape lost aim')
+  click('scDetails');panel(true)
+  click('scDetails');panel(false)
   click('scope')
   assert(scout.mode==='scope'&&scout.zoom===2&&match(scout.draft,initial),'scope opening')
   layout('2x')
   click('lens')
   assert(scout.zoom===4&&match(scout.draft,initial),'4x changed target')
   assert($('scSize').textContent==='±4.50','initial readout')
+  click('scDetails');panel(true);layout('scope details')
   click('gearScout')
   assert($('gearDialog').open,'gear sheet')
   function sheet(){
@@ -103,6 +126,7 @@ window.paused=true
   layout('master')
   click('gearScout');click('tryMaster');click('gearApply')
   assert(match(scout.draft,initial)&&g.score===0,'trial revert')
+  click('scDetails');panel(false)
   click('lens');assert(scout.zoom===2&&match(scout.draft,initial),'zoom back')
   const L=scoutLayout(),x=L.left+195/L.k,y=L.top+L.cy/L.k
   assert(document.elementFromPoint(x,y)===canvas,'lens obscured')
@@ -137,7 +161,7 @@ window.paused=true
   for(const n of [1,2,3,4]){click('farWave');assert(same(scout.draft,waves[n]),'far ripple '+n)}
   assert($('farWave').disabled,'far boundary')
   layout('farthest')
-  click('scope');click('gearScout');click('tryMaster');click('rod2')
+  click('scope');click('scDetails');click('gearScout');click('tryMaster');click('rod2')
   for(let i=0;i<4;i++)click('stronger')
   assert($('stronger').disabled,'level 5 limit')
   click('equipCap');click('equipBag')
@@ -149,6 +173,7 @@ window.paused=true
   assert(!scout.open&&match(g.plan,selected),'commit aim')
   layout('locked')
   click('survey');assert(match(scout.draft,selected),'reopen did not restore lock')
+  panel(false);click('scDetails');panel(true)
   click('gearScout');click('rod0');click('gearCancel');click('nearWave')
   assert(match(g.plan,selected)&&!match(scout.draft,selected),'draft changed locked aim')
   click('leave');assert(!scout.open&&match(g.plan,selected),'back did not discard changes')
@@ -174,7 +199,7 @@ window.paused=true
   assert(close(g.deviation,Aim6.error(selected,g.castDist,g.angle)),'miss distance')
   assert($('state').textContent.includes('1 m以内'),'precise cast feedback')
   layout('landing')
-  click('again');go(1050)
+  click('menuToggle');click('again');go(1050)
   assert(g.phase==='result','return')
   assert($('tag').textContent==='好投','result feedback')
   layout('result')
@@ -184,10 +209,10 @@ window.paused=true
   click('unset')
   assert(!g.plan&&visible($('survey'))&&!visible($('unset')),'clear lock')
   layout('free')
-  click('gearPort');click('tryMaster');click('gearApply')
+  click('menuToggle');click('gearPort');click('tryMaster');click('gearApply')
   assert(scout.open&&!g.kit.trial&&close(scout.draft.rate,.10),'port to drone')
   click('choose')
-  click('gearPort');click('equipBag');click('gearApply')
+  click('menuToggle');click('gearPort');click('equipBag');click('gearApply')
   assert(!scout.open&&match(g.plan,{...initial,rate:.11}),'gear on locked plan')
   g.score=2;g.finish(true,'');assert(g.grew&&g.score===3,'level gain')
   g.reset();render()
@@ -201,8 +226,8 @@ window.paused=true
   assert(g.score===21&&$('note').textContent.includes('名人に到達')&&!$('note').textContent.includes('精度アップ'),'master reached during trial')
   g.reset();render()
   assert(!g.kit.trial&&close(g.plan.rate,rateAt20),'trial clears at skill 8')
-  click('gearPort');assert(!visible($('tryMaster')),'trial hidden after mastery');click('gearCancel')
-  console.error('SURVEY-OK',innerWidth,innerHeight,checks,'layouts',buttonCount,'button checks, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear')
+  click('menuToggle');click('gearPort');assert(!visible($('tryMaster')),'trial hidden after mastery');click('gearCancel')
+  console.error('SURVEY-OK',innerWidth,innerHeight,checks,'layouts',buttonCount,'button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 5 waves, edit, guided cast, landing, retry, clear')
  }
  let tries=0
  function checkReady(){

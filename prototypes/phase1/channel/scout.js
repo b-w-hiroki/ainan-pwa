@@ -1,7 +1,13 @@
 // One provisional mark for both instruments. Editing never mutates the committed mark.
 const scout={open:false,mode:'drone',zoom:2,draft:null,drag:null}
+function scoutDetails(expanded){
+ scout.drag=null
+ $('scPanel').hidden=!expanded
+ $('scDetails').setAttribute('aria-expanded',String(expanded))
+}
 function openScout(){
  if(!ready||g.phase!=='cast'||g.held||ptr!==null||dialog.open||$('logbook').open)return
+ scoutDetails(false)
  scout.open=true;scout.mode='drone';scout.zoom=2;scout.drag=null
  scout.draft=g.plan?{...g.plan}:Aim6.select(60,0,Growth.stats(g.score,g.kit,60).rate)
  render()
@@ -9,19 +15,20 @@ function openScout(){
 function closeScout(accept){
  if(!scout.open)return
  if(accept){g.plan={...scout.draft};g.aim=0;g.power=.55}
+ scoutDetails(false)
  scout.open=false;scout.drag=null;render()
 }
 function switchView(mode){
  scout.drag=null;scout.mode=mode;render()
 }
 function scoutLayout(){
- const {top,left,width,height}=canvas.getBoundingClientRect(),k=390/width
+ const {top,left,width}=canvas.getBoundingClientRect(),k=390/width
  const foot=$('finderFoot').getBoundingClientRect()
  const y1=($('viewHead').getBoundingClientRect().bottom-top)*k
- const y2=foot.left>left+width*.9?height*k:(foot.top-top)*k
+ const y2=(foot.top-top)*k
  const high=Math.max(32,y2-y1), cy=(y1+y2)/2, r=Math.min(175,high*.475)
- const base=y2-Math.min(24,.072*high),s=cap((base-y1-12)/72,.1,8.4)
- const sx=Math.max(.91,Math.min(1.48,7.25/s))*s
+ const base=y2-Math.min(24,.072*high),s=cap((base-y1-Math.min(14,.085*high))/72,.1,14)
+ const sx=cap(1.48*s,4.2,7.25)
  const lens=r*scout.zoom/26
  return {y1,y2,high,base,s,sx,cy,r,lens,k,left,top}
 }
@@ -74,7 +81,10 @@ function tapWave(q,L){
 function updateScoutChrome(){
  const on=scout.open,app=$('app')
  const tools=g.phase==='cast'&&!g.held&&!on
- app.classList.toggle('scouting',on);app.classList.toggle('locked',!!g.plan)
+ if($('surveyUI').hidden===on){
+  app.classList.toggle('scouting',on);fit()
+ }
+ app.classList.toggle('locked',!!g.plan)
  $('surveyUI').hidden=!on;$('surveyTools').hidden=$('survey').hidden=!tools
  $('unset').hidden=!tools||!g.plan
  if(!on)return
@@ -90,17 +100,24 @@ function updateScoutChrome(){
  fill('scLevel',(build.trial?'体験 ':'')+'Lv.'+build.level)
  fill('scRod',Growth.rods[g.kit.rod]+' Lv.'+g.kit.levels[g.kit.rod])
  const n=waveIndex(p)
- fill('tip',n<0?'波紋を選ぶ':'波紋　'+(n+1)+' / '+g.fishies.length)
+ fill('tip',p.d.toFixed(1)+' m'+(n<0?'':'、波紋 '+(n+1)+' / '+g.fishies.length))
  $('nearWave').disabled=!nearestWave(-1)
  $('farWave').disabled=!nearestWave(1)
 }
 function wireScout(){
  $('survey').onclick=openScout
+ $('scDetails').onclick=()=>{scoutDetails($('scPanel').hidden);render()}
  $('nearWave').onclick=()=>jumpWave(-1);$('farWave').onclick=()=>jumpWave(1)
  $('unset').onclick=()=>{if(g.phase==='cast'&&!g.held&&!scout.open){g.plan=null;g.aim=0;g.power=.55;render()}}
  $('leave').onclick=()=>closeScout(false)
  $('choose').onclick=()=>closeScout(true)
- $('scHelp').onclick=()=>{scout.drag=null;$('close').textContent='観察に戻る';dialog.showModal()}
+ $('scHelp').onclick=()=>{
+  scout.drag=null
+  $('close').textContent='観察に戻る'
+  $('scopeGuide').open=true
+  dialog.showModal()
+  $('scopeGuide').scrollIntoView({block:'start'})
+ }
  $('drone').onclick=()=>switchView('drone');$('scope').onclick=()=>switchView('scope')
  $('lens').onclick=()=>{scout.zoom=6-scout.zoom;scout.drag=null;render()}
  const hit=canvas.onpointerdown
@@ -134,7 +151,12 @@ function wireScout(){
  }
  window.onkeydown=e=>{
   if(!scout.open||dialog.open||$('logbook').open||$('gearDialog').open||scout.drag)return
-  if(e.key==='Escape'){closeScout(false);return}
+  if(e.key==='Escape'){
+   e.preventDefault()
+   if(!$('scPanel').hidden){scoutDetails(false);$('scDetails').focus();render()}
+   else closeScout(false)
+   return
+  }
   if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault()
   const p=scout.draft,unit=scout.mode==='scope'?.1:.5
@@ -222,7 +244,7 @@ function droneWater(L,p,t,still){
  glimmer(t,L,still)
  const [xx,yy]=loc(p)
  // Depth arcs are drawn at real ranges, not at equal positions in the UI.
- for(let d of [8,20,40,60,72]){
+ for(let d of $('scPanel').hidden?[72]:[8,20,40,60,72]){
   const y=base-s*d
   c.save();c.setLineDash(d===72?[]:[3,6])
   const b=d===72?'#def9ffc2':'#ddfcff8c'
@@ -233,7 +255,7 @@ function droneWater(L,p,t,still){
   }
   c.strokeStyle=b;c.lineWidth=d===72?1.55:1;c.stroke()
   c.restore()
-  if(d===8&&high<290)continue
+  if($('scPanel').hidden||high<270)continue
   const txt=d+' m'
   const ex=195-sx*d*sin(.205)
   const labelX=Math.min(ex-10,55)
@@ -242,7 +264,7 @@ function droneWater(L,p,t,still){
  }
  for(let side of [-1,1]){
   const [x,y]=loc({d:72,theta:side*.205})
-  line(195,base,x,y,'#e6ffff9c',1)
+  line(195,base,x,y,'#e6ffff68',1)
   line(x,y,x-side*6,y-4,'#edfffd',1.6)
  }
  c.save();c.setLineDash([4,5]);line(195,base,xx,yy,'#ffefa2e0',1.75);c.restore()
@@ -259,26 +281,28 @@ function droneWater(L,p,t,still){
  for(let k of [-1,1])ellipse(k*9,6,2.2,2.2,'#4b3e36')
  ellipse(0,0,7.6,7.6,'#002e4f');ellipse(0,0,6.2,6.2,'#fffff3');ellipse(0,0,4.3,4.3,'#208cb1')
  c.restore()
- const fade=c.createLinearGradient(0,y2-22,0,y2+78)
- fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233c')
- c.fillStyle=fade;c.fillRect(0,y2-22,390,110)
+ const fade=c.createLinearGradient(0,y2-22,0,viewHeight)
+ fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233caf')
+ c.fillStyle=fade;c.fillRect(0,y2-22,390,viewHeight-y2+22)
  markField(p,loc,6)
- if(high>290){
-  const fy=cap(yy,y1+19,y2-18),right=xx<288,x0=right?373:76
-  const side=right?1:-1
-  const off=Math.max(14,Aim6.size(p.d,p.rate)*sx/2+12)
-  if(Math.abs(x0-xx)>off+58)line(xx+side*off,yy,x0-side*60,fy,'#ffe789ae',1)
-  scopeType(p.d.toFixed(1)+' m',x0,fy,15,'#ffe779',right?'right':'left')
- }
+ // Draw one range tag, always on the open side of the landing ring.
+ const font=cap(16*L.k,8,17),side=xx>195?-1:1
+ const fy=cap(yy,y1+font,y2-font)
+ const dx=Math.max(14,Aim6.size(p.d,p.rate)*sx/2+10)
+ const x0=xx+side*(dx+2.5*font)
+ label(x0,fy,p.d.toFixed(1)+' m',font,'#ffe687','#032a44c9')
 }
 function lensWater(L,p,t,still){
  const {cy,r,lens}=L,loc=pt=>sightPos(pt,p,L)
  const sw=(scout.zoom===2?906:571)*Math.min(1,195/r)
  const sx=cap(30+(1536-sw-56)*(.55*p.d/72+.21+p.theta*1.1),0,1536-sw)
  const sh=sw*.97,sy=cap(307-sh*.201+(.62-p.d/100)*59,0,1024-sh)
- c.fillStyle='#001525';c.fillRect(0,0,390,viewHeight)
- Harbor.paint(c,art,Harbor.view(g),[sx,sy,sw,sh],[195-r,cy-r,2*r,2*r],t,still)
+ // Keep the shore visible around the eyepiece, without duplicating the fish cues.
+ const bgw=cap(1024*390/viewHeight,490,1536),bgh=Math.min(1024,bgw*viewHeight/390)
+ Harbor.paint(c,art,Harbor.view(g),[cap(sx+sw/2-bgw/2,0,1536-bgw),0,bgw,bgh],[0,0,390,viewHeight],t,still)
+ c.fillStyle='#03192bc7';c.fillRect(0,0,390,viewHeight)
  c.save();c.beginPath();c.arc(195,cy,r,0,2*pi);c.clip()
+ Harbor.paint(c,art,Harbor.view(g),[sx,sy,sw,sh],[195-r,cy-r,2*r,2*r],t,still)
  glimmer(t,L,still)
  // A double scale in the eyepiece. Distant silhouettes fade into the horizon.
  for(const f of g.fishies){
@@ -290,11 +314,11 @@ function lensWater(L,p,t,still){
  const grad=c.createRadialGradient(195,cy,r*.32,195,cy,r)
  grad.addColorStop(0,'#001c3500');grad.addColorStop(.8,'#001e391c');grad.addColorStop(1,'#011a33a5')
  c.fillStyle=grad;c.fillRect(195-r,cy-r,2*r,2*r)
- for(let j=0;j<96;j++){
-  const a=j*pi/48,l=j%8===0?10:j%2===0?5:2
-  line(195+cos(a)*(r-4),cy+sin(a)*(r-4),195+cos(a)*(r-4-l),cy+sin(a)*(r-4-l),'#fffffaaf',j%8===0?1.5:.79)
+ for(let j=0;j<24;j++){
+  const a=j*pi/12,l=j%6===0?8:3
+  line(195+cos(a)*(r-4),cy+sin(a)*(r-4),195+cos(a)*(r-4-l),cy+sin(a)*(r-4-l),'#fffffaaf',j%6===0?1.5:.79)
  }
- for(let sign of [-1,1]){
+ if(!$('scPanel').hidden&&r>80)for(let sign of [-1,1]){
   const edge=Aim6.size(p.d,p.rate)/2*lens
   for(let u=1;u<12;u++){
    const dx=.071*u*r
@@ -306,23 +330,20 @@ function lensWater(L,p,t,still){
  }
  markField(p,loc,9)
  const txt=p.d.toFixed(1)+' m'
- scopeType(txt,195,cy-r*.67,cap(.126*r,13,20),'#fffce3','center','Georgia,serif')
+ scopeType(txt,195,cy-r*.67,cap(.126*r,8,20),'#fffce3','center','Georgia,serif')
  // Angular scale is converted back to metres for the active magnification.
- const m=scout.zoom===2?5:2,w=lens*m
- const y=cy+r*.68
- line(195-w/2,y,195+w/2,y,'#efffff',1.5)
- for(let side of [-1,1])line(195+side*w/2,y,195+side*w/2,y-6,'white',1.5)
- scopeType(m+' m',195,y+10,11)
+ if(!$('scPanel').hidden&&r>80){
+  const m=scout.zoom===2?5:2,w=lens*m
+  const y=cy+r*.68
+  line(195-w/2,y,195+w/2,y,'#efffff',1.5)
+  for(let side of [-1,1])line(195+side*w/2,y,195+side*w/2,y-6,'white',1.5)
+  scopeType(m+' m',195,y+10,11)
+ }
  c.restore()
  // Physical rim, kept outside of the rectangular source.
- c.beginPath();c.rect(0,0,390,viewHeight);c.arc(195,cy,r,0,pi*2,true)
- c.fillStyle='#03192b';c.fill('evenodd')
  for(let [d,col,w] of [[4,'#608994',1],[2,'#00101c',4],[0,'#b1caca',1.4]])halo(195,cy,r+d,0,2*pi,col,w)
  for(let a of [0,pi/2,pi,1.5*pi])halo(195,cy,r+6,a-.11,a+.11,'#e0ae4d',2.3)
- if(L.high-2*r>77){
-  scopeType('×'+scout.zoom+'     ・     '+(p.d>=59?'沖の潮目':p.d>=33?'沖合':p.d>=18?'かけ上がり':'岸近く'),195,cy-r-24,14,'#b4dcdf')
-  scopeType('黄色の範囲に着水',195,cy+r+24,13,'#ffe9a2')
- }
+
 }
 function paintScout(){
  const L=scoutLayout(),p=scout.draft,t=g.time.now/1000,still=$('gentle').checked
@@ -339,7 +360,7 @@ function selectedTarget(po,h,t){
  c.save()
  c.setLineDash([3,6])
  for(let [col,width] of [['#042c4199',3.5],['#fff7cb',1.6]])
-  curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-60,x,y,col,width)
+  curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-Math.min(60,h*.08),x,y,col,width)
  c.setLineDash([])
  const pulse=(t*.9)%1
  c.save()
@@ -358,6 +379,6 @@ function selectedTarget(po,h,t){
  ellipse(x,y,2.5,2.5,'#ffe9a2')
  const xx=x+w*u,yy=y-w*.39*v
  ellipse(xx,yy,5.7,5.7,'#003150');ellipse(xx,yy,4,4,'#fffdeb')
- label(x,y-w*.39-24,p.d.toFixed(1)+' m',13,'#fff1a8')
+ if($('detailToggle').checked)label(x,y-w*.39-24,p.d.toFixed(1)+' m',13,'#fff1a8')
  c.restore()
 }

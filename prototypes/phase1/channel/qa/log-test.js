@@ -6,11 +6,17 @@ window.paused=true
  const pass=ms=>{while(ms>0){const h=Math.min(10,ms);g.step(h);ms-=h}}
  const tap=id=>{
   const el=typeof id==='string'?$(id):id
-  if(el.closest('#bookBody,#gearBody'))el.scrollIntoView({block:'center'})
+  const action=el.id==='journalButton'||el.id==='gearPort'
+  if(action){
+   tap('menuToggle')
+   assert($('quickMenu').open,'open menu for '+el.id)
+  }
+  if(el.closest('#bookBody,#gearBody,#quickMenu'))el.scrollIntoView({block:'center'})
   const b=el.getBoundingClientRect()
   assert(!el.disabled&&b.width>=43.99&&b.height>=43.99,'button '+el.id)
   assert(el.contains(document.elementFromPoint(b.left+b.width/2,b.top+b.height/2)),'blocked '+el.id)
   el.click();render()
+  if(action)assert(!$('quickMenu').open,'menu still open after '+el.id)
  }
  function test(){
   assert(g.score===0&&g.book.recent.length===0,'not fresh')

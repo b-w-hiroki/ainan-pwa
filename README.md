@@ -21,14 +21,14 @@
 - [素材全面再構築の親Issue #216](https://github.com/b-w-hiroki/ainan-pwa/issues/216) — 作業、優先順位、判断待ち、子Issueの進捗を集約
 - 旧グラフィックとセーブは新素材の画質・動作承認まで維持。本番・横画面・実機の各ゲートは個別判定
 
-## フェーズ1単体試作「潮目の手帖」v9
+## フェーズ1単体試作「潮目の手帖」v10
 
 リポジトリを取得し、[試作フォルダ](prototypes/phase1/channel/) の `index.html` をブラウザで開きます。ビルドやサーバーは不要です。
-港で「沖を見る」から波紋を選び、投げた後はウキを追います。釣り師の成長と装備で変わる衣装、4段階の港、着水のブレを試せます。
+港では「投げる」を長押し。双眼鏡で波紋を探し、右上の三本線で装備や手帖を開きます。必要に応じて「詳しい表示」をオンにします。釣り師の成長と装備で変わる衣装、4段階の港、着水のブレを試せます。
 
 - [操作マニュアル](prototypes/phase1/channel/README.md) ・ [画面と挙動の仕様](prototypes/phase1/channel/SCREEN-DESIGN.md) ・ [検証記録](prototypes/phase1/channel/QA.md)
 - 同じフォルダの `guide.html` で9画面とキャスト精度を比較できます。試作の記録は公開版と独立しています。
-- [遊びの広がりと実装順](prototypes/phase1/channel/EXPANSION-DESIGN.md) ・ [設計比較用の手帖](prototypes/phase1/channel/atlas/index.html) で本編の3釣り場・9魚種と新しい足場案を比較できます。v9の試遊は港1か所、アジとマダイです。
+- [遊びの広がりと実装順](prototypes/phase1/channel/EXPANSION-DESIGN.md) ・ [設計比較用の手帖](prototypes/phase1/channel/atlas/index.html) で本編の3釣り場・9魚種と新しい足場案を比較できます。v10の試遊は港1か所、アジとマダイです。
 
 ## 起動
 

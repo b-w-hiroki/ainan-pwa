@@ -5,6 +5,8 @@ const waterOrigin=190
 function seaPoint(lateral,depth,h){
  return [waterOrigin+17*depth+25*lateral, h*(.896-.019*depth+.01292*lateral)]
 }
+// In a wide view keep both the windup and the release pivot above the boards.
+function anglerScale(h){return Math.min(h/425,cap(h/623,.65,1.08))}
 function camera(scene,h,still=false){
  const phase=scene.phase,a=scene.age
  const cast=phase==='cast',air=phase==='flight',result=phase==='result',fight=phase==='fight'||result&&scene.fromPhase==='fight'
@@ -18,7 +20,7 @@ function camera(scene,h,still=false){
  const dist=mix(remain,Math.min(5.2,remain),fighting)
  const f=cast?0:scene.angle,lat=dist*sin(f),dep=dist*cos(f)
  const [seaX,seaY]=seaPoint(lat,dep,h)
- const k=cap(h/623,.65,1.08),sx=83+127*k*.68+135*k*cos(-.985),sy=h*.90-241*k*.68+135*k*sin(-.985)
+ const k=anglerScale(h),sx=83+127*k*.68+135*k*cos(-.985),sy=h*.90-241*k*.68+135*k*sin(-.985)
  const arc=4*u*(1-u),rise=h*(.065+.105*range/72)*arc
  const groundX=seaX+(sx-waterOrigin)*(1-traveled),groundY=seaY+(sy-.896*h)*(1-traveled)
  const floatX=groundX,floatY=groundY-rise

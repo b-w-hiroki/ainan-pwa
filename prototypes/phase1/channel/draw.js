@@ -32,15 +32,17 @@ function sea(m,t,h){
  const zoom=m.zoomIn*m.fade
  const horizon=.287-.058*q+.019*m.arc*glide-.072*zoom
  const sw=cap(1024*390/vh*(1.13+.22*m.arc*glide-.1*zoom),492,1120)
- const sy=cap(307-horizon*1024,0,260)
+ const sh=vh<300?Math.min(1024,sw*vh/390):1024
+ const sy=cap(307-horizon*sh,0,260)
+ const crop=Math.min(1024-sy,sh)
  const sx=cap(30+(1536-sw-42)*smooth(q)*(.98+m.lat*.002)*glide,0,1536-sw)
  const scene=Harbor.view(g)
- Harbor.paint(c,art,scene,[sx,sy,sw,1024-sy],[0,0,390,vh],t,m.still)
+ Harbor.paint(c,art,scene,[sx,sy,sw,crop],[0,0,390,vh],t,m.still)
  if(scene===3){
   const opacity=g.phase==='cast'?1:g.phase==='flight'?1-smooth(m.flight/.2):g.phase==='result'?1-m.fade:0
   Harbor.festival(c,390,Math.min(68,vh*.093),cap(vh/825,.64,1),t,m.still,opacity)
  }
- const coast=(307-sy)/(1024-sy)*vh
+ const coast=(307-sy)/crop*vh
  // Wake pinpricks outside the float's reading area.
  for(let i=0;i<3;i++){
   let x=319-i*23-((t*3.2)%505)-q*109,y=coast-vh*(.10+i*.023)+5*sin(t*.65+i)
@@ -132,14 +134,31 @@ function fishCue(f,m,h,t){
  if(y>h-8)return '手前から接近'
  return f.interest>=65?'じっと見ている':f.interest>43?'追ってきた':'気づいた'
 }
+// Replace explanatory water labels with a short ripple at the edge the fish approaches from.
+function approachCue(f,m,h,t,x,y){
+ if(f.spooked)return
+ const [u,v]=m.project(f.x/UNIT,-f.y/UNIT)
+ if(u>=5&&u<=385&&v>=h*.225&&v<=h-8)return
+ const angle=Math.atan2(v-y,u-x)
+ c.save()
+ c.translate(x,y);c.rotate(angle)
+ for(let i=0;i<2;i++){
+  const phase=m.still?.5:(t*1.3+i*.5)%1
+  const a=m.still?54+i*7:65-14*phase
+  c.globalAlpha=m.still?.86:Math.sin(Math.PI*phase)
+  curve(a,-7,a-11,0,a,7,'#043958aa',4)
+  curve(a,-7,a-11,0,a,7,'#fff4b4',2)
+ }
+ c.restore()
+}
 function target(po,h,t){
  if(g.plan)return selectedTarget(po,h,t)
  const d=castM(g.power),x=210+d*1.62+g.aim*1.38,y=h*(.701-.00342*d)
  const pulse=(t*1.1)%1
  c.save()
  c.setLineDash([2.8,6])
- curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-57,x,y,'#063c5b85',3.3)
- curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-57,x,y,'#fff9d8ef',1.65)
+ curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-Math.min(57,h*.08),x,y,'#063c5b85',3.3)
+ curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-Math.min(57,h*.08),x,y,'#fff9d8ef',1.65)
  c.setLineDash([])
  ellipse(x,y,28,10,'#05395326')
  ellipse(x,y,21+pulse*19,8+pulse*7,'rgba(225,255,255,'+(1-pulse)*.86+')',1.6)
@@ -172,11 +191,12 @@ function notice(x,y,str,accent=false){
 function souvenir(h,fish,a,still){
  const k=smooth((a-92)/(still?110:470)),top=cap(60*390/(canvas.clientWidth||390),49,75)
  const margin=viewHeight===h?8:Math.max(h*.023,(viewHeight<720?139:168)*390/(canvas.clientWidth||390)-(viewHeight-h))
- const room=Math.max(178,h-top-margin)
- const factor=Math.min(1,room/487,(viewHeight-92)/487)
+ const wide=viewHeight===h&&h<330
+ const room=wide?h*.86:Math.max(178,h-top-margin)
+ const factor=wide?room/500:Math.min(1,room/487,(viewHeight-92)/487)
  const scale=factor*(still?1:.93+.07*k)
  const w=335,ph=420,fh=486
- const y=top+room*.5+(still?0:35)*(1-k)
+ const y=(wide?h*.50:top+room*.5)+(still?0:wide?10:35)*(1-k)
  c.save();c.globalAlpha=k
  c.fillStyle='#002c4a75';c.fillRect(0,0,390,viewHeight)
  c.translate(195,y);c.scale(scale,scale);c.rotate(still?0:-.035-(1-k)*.06)
@@ -237,7 +257,7 @@ function paint(){
   spray(x,y,a/495,m.still?22:50)
  }
  if(cast){
-  target(po,h,t)
+  if(g.held||g.plan||detailed())target(po,h,t)
   leader(po,po.floatX,po.floatY,p,t,m,null)
   floatBody(po.floatX,po.floatY,t,m,0,true,false,po)
  }
@@ -268,11 +288,14 @@ function paint(){
     if(g.retrieveState.slowHeld||g.time.now-g.swirlAt<315){
      for(let i=0;i<5;i++){let u=(t*2+i/5)%1;ellipse(x+37*u,y-24*u,7+9*u,3+3*u,'rgba(223,253,255,'+(.88*(1-u))+')',1.4)}
     }
-    if(a>650&&focus.interest>=20)notice(x,y-86*cap(H/500,.84,1),fishCue(focus,m,h,t))
+    if(a>650&&focus.interest>=20){
+     if(detailed())notice(x,y-86*cap(H/500,.84,1),fishCue(focus,m,h,t))
+     else approachCue(focus,m,h,t,x,y)
+    }
    }
    floatBody(x,y,t,m,dip,air,p==='hit',po)
-   if(p==='hit')notice(x,y-64,'今！',true)
-   else if(ret&&a<620){c.globalAlpha=1-smooth((a-390)/230);notice(x,y-90,g.plan?g.castDist.toFixed(1)+' m 着水　ずれ '+missText(g.deviation):powerM(g.power)+(g.landedClose?' m　魚のそばに着水':' m　着水'))}
+   if(p==='hit')notice(x,Math.max(26,y-64),'今！',true)
+   else if(ret&&a<620&&detailed()){c.globalAlpha=1-smooth((a-390)/230);notice(x,y-90,g.plan?g.castDist.toFixed(1)+' m 着水　ずれ '+missText(g.deviation):powerM(g.power)+(g.landedClose?' m　魚のそばに着水':' m　着水'))}
   }
  }
  if(res){

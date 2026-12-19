@@ -11,7 +11,7 @@ function biteMotion(age){
  return {dip:one+two-rebound,roll:.011*(one-two),pull:one/24+two/28}
 }
 function rodPose(m,h,p,age,t,angry,mo){
- const sz=cap(h/623,.65,1.08), k=sz*.68,soft=m.still?.5:1
+ const sz=anglerScale(h), k=sz*.68,soft=m.still?.5:1
  const ox=83-159*k,oy=h*.90-394*k
  const held=p==='cast'&&g.held
  let pinX,pinY

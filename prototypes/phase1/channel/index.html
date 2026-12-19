@@ -113,95 +113,76 @@ main.watching #state{color:#ffdc74}
 main.watching #act:before{border-color:#21637670}
 main.watching #act:after{border-color:#e6ffff88}
 #surveyTools{position:absolute;top:calc(69px + env(safe-area-inset-top));right:var(--pad);display:flex;align-items:center}
-#survey,#unset,#viewHead>button,#lens{background:#052b47d6;border:1px solid #e3f4f6ac;box-shadow:0 2px 12px #00244025;border-radius:30px;font-size:14px;padding:0 15px;color:#fffcef}
+#survey,#unset{background:#052b47d6;border:1px solid #e3f4f6ac;box-shadow:0 2px 12px #00244025;border-radius:30px;font-size:14px;padding:0 15px;color:#fffcef}
 #survey svg{width:26px;height:24px;margin-right:7px;color:#ffda6b}
 #unset{padding:0 12px;margin-right:8px;font-size:13px}
 main.scouting header,main.scouting footer,main.scouting:before,main.scouting:after,main.scouting #again{display:none}
-#surveyUI{position:absolute;left:0;top:0;bottom:0;right:0;pointer-events:none}
-#surveyUI svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
-#viewHead{display:flex;justify-content:space-between;align-items:center;position:absolute;top:0;left:0;right:0;padding:calc(14px + env(safe-area-inset-top)) 15px 12px;background:linear-gradient(180deg,#021f36c7,transparent)}
-#viewHead>button{padding:0;font:italic 700 21px var(--serif);width:44px;height:44px}
-.viewModes{display:flex;background:#052842dc;border:1px solid #c0ede399;border-radius:28px;padding:2px}
-.viewModes button{padding:0 14px;font-size:14px;border-radius:25px}
-.viewModes [aria-pressed=true]{background:#faf9ee;color:#06374e}
-#viewHead .viewModes svg{margin-right:6px;width:20px}
-#lens{position:absolute;top:calc(78px + env(safe-area-inset-top));right:16px;color:#ffe787;font:italic 700 20px var(--serif);padding:0 10px}
-#finderFoot{position:absolute;bottom:0;left:0;right:0;padding:0 20px calc(17px + env(safe-area-inset-bottom));background:linear-gradient(transparent,#02233cb0 16%,#022238eb 42%,#031d30 94%);pointer-events:auto}
-#tip{font-size:13px;text-shadow:0 1px 4px #002744,0 0 7px #002744;text-align:center;margin:0;padding:8px 0 12px;color:#fffbdb;font-weight:700}
-.scRead{display:grid;grid-template-columns:1fr 1fr 1fr;align-items:end;font-family:var(--serif);line-height:1;color:#fffdf1}
-.scRead div{text-align:center;white-space:nowrap}
-.scRead div+div{border-left:1px solid #def6fd4f}
-.scRead small{font:600 12px var(--type);display:block;letter-spacing:1px;margin-bottom:4px;color:#d4eefa}
-.scRead strong{font-size:31px;font-style:italic}
-.scRead i{font-size:18px;margin-left:3px}
+main.scouting #sea{width:100%}
+#surveyUI{position:absolute;inset:0;top:0;left:0;right:0;bottom:0;pointer-events:none;--gutter:14px;--glass:rgba(4,39,62,.74)}
+#surveyUI svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round;stroke-linecap:round}
+#viewHead{position:absolute;left:0;top:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:calc(var(--gutter) + env(safe-area-inset-top)) calc(var(--gutter) + env(safe-area-inset-right)) 5px calc(var(--gutter) + env(safe-area-inset-left))}
+#viewHead>button,.viewModes,#lens,#quickWaves button,#scHelp{background:var(--glass);color:white;border-radius:30px;box-shadow:inset 0 0 0 1px #eaffff72,0 2px 9px #03243d30}
+#viewHead>button,#lens,#scHelp{width:44px;height:44px}
+.viewModes{display:flex;padding:2px}
+.viewModes button{width:52px;height:44px;border-radius:25px}
+#viewHead [aria-pressed=true],#viewHead [aria-expanded=true]{background:#fbfff0;color:#0d4254}
+#viewHead .viewModes svg{width:24px;height:24px}
+#lens{position:absolute;top:calc(var(--gutter) + 57px + env(safe-area-inset-top));right:calc(var(--gutter) + env(safe-area-inset-right));color:#ffe688;font:italic bold 19px var(--serif)}
+#finderFoot{position:absolute;bottom:calc(var(--gutter) + env(safe-area-inset-bottom));width:min(95%,364px);left:50%;transform:translateX(-50%)}
+#quickWaves{display:flex;align-items:center;justify-content:center}
+#quickWaves button{min-width:72px;padding:0 9px;font-size:14px}
+#quickWaves button:disabled{color:#dcefffc2;background:#092d4fb3;box-shadow:inset 0 0 0 1px #eaffff40}
+#quickWaves svg{width:18px;height:18px}
+#quickWaves #choose{margin:0 10px;background:#ffdc71;color:#06344a;font-weight:800;min-height:48px;padding:0 18px;box-shadow:inset 0 0 0 1px #fff3b9,0 2px 8px #02234357;font-size:16px}
+#quickWaves #choose svg{margin-right:6px}
+#tip{position:absolute;overflow:hidden;width:1px;height:1px;clip-path:inset(50%);white-space:nowrap}
+#scPanel{pointer-events:auto;border-radius:18px;background:rgba(2,29,48,.90);padding:11px 10px 9px;box-shadow:inset 0 0 0 1px #aeecfc5e;margin-bottom:9px}
+.scRead{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;font-family:var(--serif);line-height:1.25}
+.scRead div{white-space:nowrap}
+.scRead div+div{border-left:1px solid #aeecfc45}
+.scRead small{display:block;color:#caecf9;font:600 12px var(--type);margin-bottom:2px}
+.scRead strong,#scPanel #scSize{font-size:22px;font-style:italic}
+.scRead i{font-size:15px;margin-left:3px}
 .scRead div:nth-child(2){color:#ffe382}
-#scSide{font:800 18px/31px var(--type)}
-#ranks{margin:13px 0;display:flex;align-items:center;font-size:14px}
-#ranks span{padding:0 16px 0 4px;color:#d9e9ee;letter-spacing:2px}
-#ranks button{flex:1;background:#113e54;color:#c5e3ed;border:1px solid #a5edf43d;border-radius:10px}
-#ranks button+button{margin-left:6px}
-#ranks button[aria-pressed=true]{color:#ffde76;background:#604e2e70;border:1.6px solid #ffda70}
-#choose{border-radius:28px;background:linear-gradient(#ffe792,#ffcc54);color:#073349;font-size:17px;letter-spacing:1px;width:100%;min-height:50px;box-shadow:0 3px 0 #c48528}
-#choose svg{position:absolute;right:14px}
+#scPanel #scSide{font:700 15px/27px var(--type)}
+#scPanel #ranks{margin-top:8px;display:flex}
+#scPanel #ranks #gearScout{flex:1;border:1px solid #ade3f65c;border-radius:22px;padding:0 10px}
+#scPanel #ranks #gearScout span,#scPanel #ranks #gearScout #scRod{font-size:13px}
+#scHelp{margin-left:7px;font:italic 700 22px var(--serif)}
+@media(max-height:680px),(max-width:370px){
+ #surveyUI{--gutter:8px}
+ #quickWaves button{min-width:64px;font-size:13px;padding:0 5px}
+ #quickWaves #choose{margin:0 8px;font-size:15px;padding:0 14px;min-height:44px}
+}
+@media(max-width:370px){
+ #scPanel #ranks #gearScout svg{display:none}
+ #scPanel #ranks #gearScout span,#scPanel #ranks #gearScout #scRod{font-size:12px}
+ #scPanel #ranks #gearScout b{font-size:12px}
+}
+@media(max-height:420px) and (orientation:landscape){
+ #scPanel{padding:7px 10px;margin-bottom:5px}
+ #scPanel #ranks{margin-top:4px}
+ .scRead small{font-size:11px}
+ .scRead strong,#scPanel #scSize{font-size:18px}
+ #scPanel #scSide{line-height:22px}
+}
 main.locked[data-phase=cast] #meter{background:#ffffff4d}
 main.locked[data-phase=cast] #meter:before{content:'';position:absolute;top:-3px;bottom:-3px;left:50%;width:2px;background:white}
 main.locked[data-phase=cast] #bar{background:transparent}
 main.locked[data-phase=cast] #bar:after{width:10px;height:10px;top:-3px;right:-5px;border-radius:50%;background:#ffda70;border:1.5px solid #654325}
-@media (max-height:680px),(max-width:370px){
- #surveyTools{top:calc(55px + env(safe-area-inset-top))}
- #viewHead{padding:calc(6px + env(safe-area-inset-top)) 9px 5px}
- .viewModes button{padding:0 9px;font-size:13px}
- #viewHead .viewModes svg{margin-right:4px;width:17px}
- #lens{top:calc(60px + env(safe-area-inset-top));right:10px;font-size:16px;padding:0 8px}
- #finderFoot{padding:0 14px calc(10px + env(safe-area-inset-bottom))}
- #tip{padding:2px 0 6px;font-size:12px}
- .scRead small{font-size:11px;margin-bottom:2px}
- .scRead strong{font-size:24px}
- #scSide{font:800 15px/24px var(--type)}
- #ranks{margin:7px 0;font-size:13px}
- #choose{min-height:44px;font-size:16px}
-}
-@media (orientation:landscape) and (max-height:520px){
- #surveyTools{right:calc(42% + 12px)}
- #finderFoot{left:58%;top:0;padding:15px 12px;display:flex;flex-direction:column;justify-content:center;background:linear-gradient(135deg,#0c4458,#061f35)}
- #viewHead{right:42%}#lens{right:calc(42% + 9px)}
- #ranks span{padding:0 6px 0 0;font-size:12px}
- #ranks button{font-size:12px}#ranks button+button{margin-left:3px}
- #ranks{margin:16px 0}#tip{margin-bottom:10px}
- .scRead strong{font-size:20px}
- .scRead i{font-size:15px}
-}
-@media(max-width:345px),(orientation:landscape) and (max-height:520px) and (max-width:590px){
- .viewModes button{padding:0 8px}
- #viewHead .viewModes svg{display:none}
-}
-#quickWaves{display:flex;align-items:center;justify-content:space-between;background:#042740df;border-radius:26px;margin:4px 0 12px;border:1px solid #bcf1ff6e;box-shadow:0 2px 13px #0134483d}
-#quickWaves button{padding:0 12px;font-size:14px;min-width:84px}
-#quickWaves button:disabled{opacity:.4}
-#quickWaves svg{color:#ffdf77;width:19px}
-#quickWaves #tip{margin:0;padding:0;font-size:13px;color:#fffdeb;letter-spacing:1px}
-#ranks span{padding:0 10px 0 2px;letter-spacing:.5px}
 #surveyTools{top:auto;bottom:calc(var(--base) + var(--dial) + 22px)}
 main.locked[data-phase=cast] #meter{background:linear-gradient(90deg,#fff5 42%,#4efadead 42%,#4efadead 58%,#fff5 58%)}
 main.locked[data-phase=cast] #bar:after{top:-4px}
 main.aligned #act{background:radial-gradient(circle at 40% 20%,#fffde4,#78f4d1);border-color:#defbea;box-shadow:0 4px 0 #09836c,0 0 22px #70ffe8af}
 main.aligned #note{color:#86ffdb}
+main[data-phase=cast] #state,main[data-phase=flight] #state{line-height:1.16;padding-bottom:5px;margin-bottom:-3px}
+main.locked[data-phase=result] #step{font:700 12px var(--type);letter-spacing:0;white-space:nowrap}
 @media(max-height:680px),(max-width:370px){
- #quickWaves{margin:3px 0 6px}
- #quickWaves button{padding:0 7px;min-width:75px;font-size:13px}
- #quickWaves #tip{font-size:12px}
  #surveyTools{bottom:calc(var(--base) + var(--dial) + 12px)}
 }
 @media(orientation:landscape) and (max-height:520px){
  #surveyTools{bottom:12px;right:calc(42% + 12px)}
- #quickWaves{margin:0 0 14px}
- #quickWaves button{padding:0 4px;min-width:59px;font-size:12px}
- #quickWaves #tip{font-size:11px;letter-spacing:0}
- #ranks span{padding-right:5px;letter-spacing:0}
 }
-main[data-phase=cast] #state,main[data-phase=flight] #state{line-height:1.16;padding-bottom:5px;margin-bottom:-3px}
-.scRead div{padding-bottom:7px}.scRead{margin-bottom:-6px}
-main.locked[data-phase=result] #step{font:700 12px var(--type);letter-spacing:0;white-space:nowrap}
 
 #gearPort{background:#062f4ed9;border:1px solid #d6f6f4ae;box-shadow:0 2px 12px #00122526;padding:0 14px 0 10px;color:#fffcf1;border-radius:25px;margin-right:8px;font-size:14px}
 #gearPort svg,#ranks #gearScout svg{width:31px;height:31px;margin-right:5px;stroke:none;fill:initial}
@@ -440,6 +421,148 @@ main[data-phase=bite] footer{min-height:var(--dial)}
 #bookBody{padding-bottom:2px}
 #plotWrap{overflow:hidden}
 #logbook{max-width:96vw}
+/* The bay is the resting screen. Only a menu, binoculars and the main dial stay on it. */
+main:before{background:none}
+header{justify-content:flex-end;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right))}
+#menuToggle,#app:not(.detailed) #survey,#app:not(.detailed) .sub{
+ background:#022d45a6;border:1px solid #ecffff99;border-radius:50%;
+ box-shadow:0 2px 6px #002c4138,inset 0 1px 3px #a7ebff22;
+ color:#fff;backdrop-filter:blur(5px)
+}
+#menuToggle{height:44px;width:44px}
+#menuToggle svg{height:23px;width:23px}
+#menuToggle:active,#app:not(.detailed) #survey:active,#app:not(.detailed) .sub:active{background:#0c5978}
+main:not(.detailed){--dial:92px;--pad:22px;--base:calc(27px + env(safe-area-inset-bottom))}
+#app.ready:not(.detailed):after{height:calc(var(--base) + 96px);background:linear-gradient(transparent,#031f3338)}
+#app.ready:not(.detailed)[data-phase=flight]:after,#app.ready:not(.detailed)[data-phase=cast]:not(.charging):after{background:none}
+main.ready:not(.detailed) #brief,main.ready:not(.detailed) #note,main:not(.detailed) #resultOffset,
+main.ready:not(.detailed) #state,main.ready:not(.detailed) #meter,main:not(.detailed) #verb,
+main:not(.detailed) .sub span,main:not(.detailed) #patience span{display:none}
+main.ready:not(.detailed)[data-phase=cast]:not(.charging) #copy,
+main.ready:not(.detailed)[data-phase=flight] #copy,
+main.ready:not(.detailed)[data-phase=bite] #copy,
+main.ready:not(.detailed)[data-phase=hit] #copy{display:none}
+main:not(.detailed) #act{border-width:2px}
+main:not(.detailed) #act:after{top:-6px;bottom:-6px;left:-6px;right:-6px}
+main:not(.detailed) #act svg:not(#dialRing){height:29px;width:35px;margin-bottom:3px}
+main:not(.detailed) #acttext{font-size:16px}
+main:not(.detailed)[data-phase=hit] #acttext,main:not(.detailed)[data-phase=result] #acttext{font-size:14px}
+main:not(.detailed) #surveyTools{
+ top:auto;bottom:calc(var(--base) + var(--dial) / 2 - 26px);
+ right:calc(var(--pad) + var(--dial) + 21px)
+}
+#app:not(.detailed) #survey{padding:0;width:52px;height:52px;font-size:0}
+#app:not(.detailed) #survey svg{margin:0;color:white;width:28px}
+#app:not(.detailed) #unset{padding:0 13px;margin-right:10px;font-size:12px;background:#022d45ad}
+main:not(.detailed)[data-phase=retrieve] #alt{margin:0;justify-content:flex-end}
+#app:not(.detailed) .sub{flex:0 0 50px;height:50px;padding:0}
+#app:not(.detailed) .sub svg{color:white;width:23px;height:23px;margin:0}
+#app:not(.detailed) #twitch{margin-left:10px}
+main:not(.detailed) #patience{width:68px;height:68px;right:calc(var(--dial) / 2 - 34px);bottom:calc(var(--dial) / 2 - 34px);background:#022d4575}
+main:not(.detailed) #patience svg{width:68%;margin:0}
+main:not(.detailed) #milestone{font:700 19px var(--serif);text-align:center;color:#fff3bc;text-shadow:0 1px 6px #00192f}
+main.ready:not(.detailed).charging #state,main.ready:not(.detailed).charging #meter,main.ready:not(.detailed)[data-phase=fight] #meter{display:block}
+main.ready:not(.detailed).charging #state{font-size:24px;text-shadow:0 1px 4px #001e3d;text-align:center}
+main.ready:not(.detailed).charging #copy,
+main.ready:not(.detailed)[data-phase=fight] #copy{padding:6px 15px 8px;max-width:215px;background:#032c44b8;border-radius:20px;box-shadow:0 2px 6px #01274424}
+main.ready:not(.detailed).charging #meter{margin:9px 0 6px}
+.gaugeIcon{display:none}
+main.ready:not(.detailed)[data-phase=fight] #copy{padding:8px 14px 8px 41px;max-width:183px}
+main.ready:not(.detailed)[data-phase=fight] #meter,main.ready:not(.detailed)[data-phase=fight] #escape{
+ height:5px;overflow:visible;position:relative;margin:9px 0;border-radius:8px;background:#bcece24a}
+main.ready:not(.detailed)[data-phase=fight] #escape{margin-top:17px}
+main.ready:not(.detailed)[data-phase=fight] .gaugeIcon{display:block;position:absolute;left:-29px;top:-7px;height:19px;width:21px;fill:none;stroke:#98f4ed;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main.ready:not(.detailed) #escape .gaugeIcon{stroke:#ffad8d}
+main.ready:not(.detailed) #runaway{border-radius:8px;background:#ff916a}
+main.detailed #surveyTools{right:var(--pad)}
+main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial) + 19px)}
+@media(max-width:370px),(max-height:665px){
+ main:not(.detailed){--pad:16px;--dial:82px;--base:calc(18px + env(safe-area-inset-bottom))}
+ header{top:calc(9px + env(safe-area-inset-top));right:calc(10px + env(safe-area-inset-right))}
+ main:not(.detailed) #acttext{font-size:15px}
+ main:not(.detailed)[data-phase=hit] #acttext,main:not(.detailed)[data-phase=result] #acttext{font-size:13px}
+ main:not(.detailed) #act svg:not(#dialRing){width:30px;height:25px}
+ main:not(.detailed) #milestone{font-size:15px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ main:not(.detailed){--base:calc(15px + env(safe-area-inset-bottom));--pad:calc(17px + env(safe-area-inset-right))}
+ main:not(.detailed) #sea{width:100%}
+ main:not(.detailed):after{left:0;width:100%}
+ main:not(.detailed) footer{left:calc(17px + env(safe-area-inset-left));bottom:var(--base);height:auto;align-items:center;justify-content:flex-end}
+ main:not(.detailed) #act{right:0}
+ main:not(.detailed) #copy{margin:0 calc(var(--dial) + 18px) 0 0;width:160px}
+ main:not(.detailed).charging #copy,main:not(.detailed)[data-phase=fight] #copy{margin-right:auto}
+ main.detailed header{right:calc(42% + 12px)}
+ main.detailed[data-phase=cast] #surveyTools{right:calc(42% + 12px);bottom:12px}
+}
+/* Pausing puts the reference material one tap away. */
+#quickMenu,#guide{
+ position:fixed;left:0;right:0;top:env(safe-area-inset-top);bottom:env(safe-area-inset-bottom);margin:auto;
+ background:#fcf9ee;color:#0d3a4a;padding:0;border-radius:22px;line-height:1.45;
+ max-height:calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+ color-scheme:light;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin
+}
+#quickMenu{width:min(88vw,344px)}
+#quickMenu::backdrop,#guide::backdrop{background:#021c34a3;backdrop-filter:blur(4px)}
+.seaHead{position:relative;background:#103c52 center 23%/cover;color:white;padding:16px 18px 13px}
+.seaHead .wordmark{margin:0;text-shadow:0 1px 3px #00223e}
+.seaHead .wordmark small{font:700 12px/1.28 var(--type);letter-spacing:.1em;margin-top:2px}
+#quickMenu #menuClose,#guide #guideClose{width:44px;height:44px;border-radius:50%;font:400 26px/1 var(--type)}
+#quickMenu #menuClose{position:absolute;top:13px;right:12px;background:#022844a6;border:1px solid #ffffff9e}
+#quickMenu #menuClose:focus-visible,#guide #guideClose:focus-visible{outline-offset:-5px}
+.tripStats{display:flex;align-items:center;justify-content:space-between;margin-top:15px;font-size:14px;text-shadow:0 1px 4px #032538}
+.tripStats span{display:flex;align-items:center}
+.tripStats svg{width:23px;margin-right:7px}
+.tripStats b{margin-right:3px}
+.menuBody{padding:14px 16px 17px}
+.menuActions{display:flex}
+#quickMenu .menuActions button{
+ flex:1;justify-content:center;margin:0;padding:4px 5px;min-height:58px;background:#e4f1ec;color:#124951;border:1px solid #abcfc2;
+ border-radius:12px;font:700 15px var(--type);box-shadow:none;position:static;width:auto
+}
+#quickMenu .menuActions #gearPort:not([hidden])+#journalButton{margin-left:9px}
+#quickMenu .menuActions svg{width:39px;height:39px;margin-right:6px}
+#quickMenu .menuActions #again{min-height:46px}
+#quickMenu .menuActions #again svg{width:20px;height:20px}
+#pauseHint{padding:11px 0 12px;font-size:12px;color:#3b6069;border-bottom:1px solid #b6cfc8;text-align:center}
+#quickMenu #help,.detailsRow{font:700 15px var(--type);display:flex;justify-content:space-between;align-items:center;border-radius:0;margin:0;width:100%;min-height:53px;background:none;color:#103847;border:0;box-shadow:none}
+#quickMenu #help svg{width:20px;height:20px}
+#quickMenu .detailsRow{padding:12px 0;border-bottom:1px solid #d3dfd8}
+.detailsRow small{display:block;font-size:11px;color:#476670;font-weight:500;margin-top:3px}
+#detailToggle{margin:0;appearance:none;-webkit-appearance:none;width:46px;height:27px;border-radius:18px;background:#bdcdc9;cursor:pointer;position:relative;flex-shrink:0}
+#detailToggle:checked{background:#0b756b}
+#detailToggle:before{content:'';display:block;position:absolute;left:3px;top:3px;width:21px;height:21px;border-radius:50%;background:#fff;box-shadow:0 1px 4px #0023393d}
+#detailToggle:checked:before{left:22px}
+#resume,#close{background:linear-gradient(#ffe695,#ffce57);color:#063149;min-height:46px;border-radius:25px;box-shadow:0 3px 0 #ca913a}
+#guide .guideTop{display:flex;align-items:center;justify-content:space-between;padding:8px 12px 8px 19px;background:#073d50;color:#fff}
+#guide h2{font-size:19px}
+#guide #guideClose{background:none}
+#guide[open]{display:flex;flex-direction:column;overflow:hidden}
+.guideBody{min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:5px 18px 0;scrollbar-width:thin}
+.guideBody summary{padding:12px 0;min-height:46px;cursor:pointer;font-size:15px;color:#07595e}
+.guideBody details{border-bottom:1px solid #c5d5d2}
+.guideBody p{margin:0 0 13px;font-size:14px;line-height:1.7}
+.guideBody input{width:18px;height:18px;margin-right:9px;accent-color:#08796b}
+#guide #close{width:calc(100% - 36px);margin:12px 18px 18px;flex-shrink:0}
+#guide #mode{margin-bottom:15px}
+@media(max-height:520px) and (orientation:landscape){
+ #quickMenu{width:min(93vw,565px)}
+ #quickMenu[open]{display:grid;grid-template-columns:32% 68%;overflow:hidden}
+ #quickMenu .menuBody{overflow:auto;min-height:0;padding:10px 15px 14px}
+ .seaHead{padding:12px}
+ #quickMenu[open]{height:fit-content;align-content:start}
+ #quickMenu .menuBody{max-height:calc(100vh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+ .seaHead .wordmark{margin-top:42px}
+ .tripStats{flex-direction:column;align-items:flex-start;line-height:1.9}
+ #quickMenu #menuClose{top:5px;left:9px}
+ #quickMenu #help{min-height:44px}
+ #quickMenu .detailsRow{padding:7px 0}
+ #pauseHint{padding:7px 0}
+ #guide{width:min(92vw,555px)}
+}
+@supports(height:100dvh){
+ #quickMenu,#guide{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
+}
 
 </style>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -718,18 +841,11 @@ main[data-phase=bite] footer{min-height:var(--dial)}
 <main id="app" data-phase="cast">
 <div id="sea"><canvas width="780" height="1688" aria-label="愛南の海・ウキが沈んだらタップ"></canvas></div>
 <header>
-<div class="wordmark">
-<svg viewBox="0 0 45 44" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
- <circle cx="23" cy="10" r="5" fill="#ffda6b" stroke="none"/>
- <path d="M3 28 Q11 29 18 20 Q24 13 34 19 Q28 19 27 23 Q31 28 39 25 M6 33 Q11 36 19 31 T32 30 Q37 32 42 29 M13 38 Q18 40 24 36 T35 36"/>
- <path d="M2 10 Q8 9 11 14 Q12 9 16 8 M33 6 Q36 6 37 9 Q39 5 43 5" stroke-width="1.8"/>
-</svg><div><b>AINAN</b><small id="sceneName">愛南の港</small></div></div>
-<button class="tally" id="journalButton" aria-label="釣り手帖を開く"><b>手帖</b><svg viewBox="0 0 36 22" fill="white" aria-hidden="true"><path fill-rule="evenodd" d="M1 11Q10 0 20 4L16 1Q23 0 25 5L28 8L35 4L34 11L35 18L28 14Q24 18 17 18L20 21L13 18Q6 17 1 11M7 10a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"/></svg><span id="score" aria-label="釣果">0</span></button>
-<button id="help" aria-label="遊び方と設定">?</button>
+<button type="button" id="menuToggle" aria-label="メニューを開く" title="メニュー" aria-haspopup="dialog" aria-controls="quickMenu" aria-expanded="false" disabled>
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"/></svg>
+</button>
 </header>
-<button id="again" hidden><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 7a7 7 0 1 1 0 7M4 2v6h6"/></svg>回収</button>
 <div id="surveyTools" hidden>
- <button id="gearPort"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#b-tackle" width="64" height="64"/></svg>装備</button>
  <button id="unset" hidden>解除</button>
  <button id="survey" aria-label="沖を見る"><svg viewBox="0 0 32 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M2 17 7 5Q9 2 13 5L14 16M30 17 25 5Q23 2 19 5L18 16M14 10Q16 8 18 10M14 15H18"/><circle cx="8" cy="17" r="6"/><circle cx="24" cy="17" r="6"/><path d="M5 17q0-3 3-3m13 3q0-3 3-3"/></svg>沖を見る</button>
 </div>
@@ -737,33 +853,36 @@ main[data-phase=bite] footer{min-height:var(--dial)}
  <div id="viewHead">
   <button id="leave" aria-label="変更せず港に戻る"><svg viewBox="0 0 22 22"><path d="M13 4 6 11 13 18M7 11H20"/></svg></button>
   <div class="viewModes">
-  <button id="drone" aria-pressed="true"><svg viewBox="0 0 28 26"><circle cx="6" cy="5" r="4"/><circle cx="22" cy="5" r="4"/><circle cx="6" cy="21" r="4"/><circle cx="22" cy="21" r="4"/><path d="M6 5 22 21M22 5 6 21"/><rect x="10" y="8" width="8" height="10" rx="2" fill="currentColor"/></svg>ドローン</button>
-  <button id="scope" aria-pressed="false"><svg viewBox="0 0 28 26"><path d="m4 13 17-10 4 10-19 5zM15 15l-6 9m6-9 5 9M17 6l3 8M4 14l-2 1 1 3 2-1"/></svg>望遠鏡</button>
-  </div><button id="scHelp" aria-label="観察の手引き">?</button>
+  <button id="drone" title="ドローン" aria-label="ドローン" aria-pressed="true"><svg viewBox="0 0 28 26"><circle cx="6" cy="5" r="4"/><circle cx="22" cy="5" r="4"/><circle cx="6" cy="21" r="4"/><circle cx="22" cy="21" r="4"/><path d="M6 5 22 21M22 5 6 21"/><rect x="10" y="8" width="8" height="10" rx="2" fill="currentColor"/></svg></button>
+  <button id="scope" title="望遠鏡" aria-label="望遠鏡" aria-pressed="false"><svg viewBox="0 0 28 26"><path d="m4 13 17-10 4 10-19 5zM15 15l-6 9m6-9 5 9M17 6l3 8M4 14l-2 1 1 3 2-1"/></svg></button>
+  </div>
+  <button id="scDetails" aria-label="観察の詳細" title="観察の詳細" aria-expanded="false" aria-controls="scPanel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h3m5 0h10M3 12h10m5 0h3M3 18h4m5 0h9"/><circle cx="8.5" cy="6" r="2.4"/><circle cx="15.5" cy="12" r="2.4"/><circle cx="9.5" cy="18" r="2.4"/></svg></button>
  </div>
  <button id="lens" hidden>2×</button>
  <div id="finderFoot">
-  <div id="quickWaves">
-   <button id="nearWave"><svg viewBox="0 0 22 22"><path d="M5 8 11 14 17 8"/></svg>手前</button>
-   <span id="tip" aria-live="polite">波紋を選ぶ</span>
-   <button id="farWave">沖へ<svg viewBox="0 0 22 22"><path d="M5 14 11 8 17 14"/></svg></button>
-  </div>
+  <div id="scPanel" hidden>
   <div class="scRead">
    <div><small>狙う距離</small><strong id="scRange"></strong><i>m</i></div>
    <div><small>最大ブレ</small><strong id="scSize"></strong><i>m</i></div>
    <div><small>方向</small><b id="scSide"></b></div>
   </div>
-  <div id="ranks"><button id="gearScout"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#b-skill" width="64" height="64"/></svg><span id="scLevel"></span><span id="scRod"></span><b>装備 〉</b></button></div>
-  <button id="choose">ここを狙う<svg viewBox="0 0 22 22"><path d="m8 4 7 7-7 7"/></svg></button>
+  <div id="ranks"><button id="gearScout"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#b-skill" width="64" height="64"/></svg><span id="scLevel"></span><span id="scRod"></span><b>装備 〉</b></button><button id="scHelp" aria-label="観察の手引き">?</button></div>
+  </div>
+  <div id="quickWaves">
+   <button id="nearWave" aria-label="手前の波紋"><svg aria-hidden="true" viewBox="0 0 22 22"><path d="M5 8 11 14 17 8"/></svg>手前</button>
+   <button id="choose"><svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><path d="M12 1v5M12 18v5M1 12h5M18 12h5"/><circle cx="12" cy="12" r="1"/></svg>ここを狙う</button>
+   <button id="farWave" aria-label="沖の波紋">沖へ<svg aria-hidden="true" viewBox="0 0 22 22"><path d="M5 14 11 8 17 14"/></svg></button>
+  </div>
+  <span id="tip" aria-live="polite"></span>
  </div>
 </section>
 
 <footer>
 <div id="copy"><div id="brief"><span id="tag"></span><span id="step"></span></div>
-<div id="state" aria-live="polite">愛南の港</div><div id="meter"><div id="bar"></div></div><div id="escape"><div id="runaway"></div></div><div id="note">海を準備しています…</div><div id="resultOffset" hidden></div>
+<div id="state" aria-live="polite">愛南の港</div><div id="meter"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="11" r="8"/><circle cx="10" cy="11" r="4"/><path d="m10 11 8 7"/><circle cx="19" cy="19" r="2"/></svg><div id="bar"></div></div><div id="escape"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12q-8-10-16-2L1 7v10l5-3q8 8 16-2Z"/><path d="M16 11h.2"/></svg><div id="runaway"></div></div><div id="note">海を準備しています…</div><div id="resultOffset" hidden></div><div id="milestone" hidden></div>
 <div id="alt" hidden>
-<button class="sub" id="wait"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 5V17M15 5V17"/></svg>待つ</button>
-<button class="sub" id="twitch"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 11a7 7 0 1 1-7-7h5M12 1l4 3-4 4"/><circle cx="10" cy="11" r="2"/></svg>ちょい巻き</button>
+<button class="sub" id="wait" aria-label="待つ" title="待つ"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 5V17M15 5V17"/></svg><span>待つ</span></button>
+<button class="sub" id="twitch" aria-label="ちょい巻き" title="ちょい巻き"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 11a7 7 0 1 1-7-7h5M12 1l4 3-4 4"/><circle cx="10" cy="11" r="2"/></svg><span>ちょい巻き</span></button>
 </div></div>
 <div id="patience" hidden aria-hidden="true"><svg viewBox="0 0 52 38" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M6 27q10 6 20 0t20 0M11 33q7 3 16 0t14 0M26 4v12"/><path d="M23.5 5h5" stroke="#ffb254" stroke-width="6"/><ellipse cx="26" cy="21" rx="5" ry="7" fill="#ffd772"/></svg><span>まだ待つ</span></div>
 <button id="act" disabled>
@@ -775,8 +894,63 @@ main[data-phase=bite] footer{min-height:var(--dial)}
 <svg id="retryIcon" viewBox="0 0 40 34" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M9 12a12 12 0 1 1 0 12M9 4v9h9"/></svg>
 <span id="acttext">投げる</span><span id="verb">長押し</span></button></footer>
 </main>
-<dialog><h2>愛南の港</h2><p><b>沖を見る</b>　ドローンで波紋のそばをタップするか、「手前」「沖へ」で波紋を選びます。指でなぞると自由に動かせます。望遠鏡に切り替えて拡大し、細かく位置を合わせます。黄色は着水する範囲です。最大ブレは、狙いから前後・左右にずれる幅の目安です。</p><p><b>装備と成長</b>　3尾釣るたびにスキルが上がり、Lv.8までブレが小さくなります。竿と強化の飾り、帽子、バッグは「装備」で試着できます。6尾で帰り船、12尾で夕映え、21尾で灯まつり。服も一緒に変わります。「名人を体験」で全景色とLv.8の装いを試せます。体験中に釣った魚も記録され、成長に反映されます。試遊中は装備を自由に選べます。名人体験だけは再読み込みで終了します。補正は「ここを狙う」で投げるときに効きます。</p><p><b>ここを狙う</b>　港で「投げる」を長押し。目盛りは手前と沖を往復します。中央で離すと中心付近に投げられます。少し左右にずらして方向も調整できます。狙いから1 m以内は「好投」です。釣った後も狙いを維持します。「解除」で通常の投げ方に戻ります。</p><p><b>自由に投げるとき</b></p><p>①「投げる」を長押し。左右に指をずらして微調整し、狙う距離で離す。12m付近はアジ、69m付近はマダイが狙えます。</p><p>② 着水後「巻く」を半秒ほど押して離します。反応がなければ少し巻いて場所を変えましょう。近寄る魚を見ながら「待つ」と「ちょい巻き」も試せます。</p><p>③ 小さな引きは2回。ウキが大きく沈んだら水面か「合わせる」をタップ。「巻く」をタップするか、下へスワイプ。「STOP」が見えたらボタンから手を離します。巻き始めの好機を逃さずに。</p><p>投げる前に下のボタンで判定を比較できます。A は巻き始めから1.8秒以内に「待つ」を押すと停止の判断が入ります。B は0.15〜1.8秒巻いて離しても同じ扱いです。</p><p><b>釣り手帖</b>　港と結果画面の「手帖」で、釣果と直近5投の位置を確認できます。狙いを決めた投は「この狙いで港へ」で同じ距離・方向に戻せます。同じブラウザで同じ場所のファイルを開くと、釣果・装備・記録が残ります。保存できない環境では閉じるまで有効です。</p>
-<button id="mode">B　指を離しても待つ</button><label><input type="checkbox" id="gentle"> 背景と魚の動きを抑える</label><label><input id="sounding" type="checkbox" checked> 効果音を鳴らす</label><button id="close">釣りに戻る</button></dialog>
+<dialog id="guide" aria-labelledby="guideHeading">
+ <div class="guideTop"><h2 id="guideHeading">遊び方と設定</h2><button id="guideClose" aria-label="閉じる">×</button></div>
+ <div class="guideBody">
+  <details open><summary>釣りの流れ</summary>
+   <p>「投げる」を長押しし、狙う距離で離します。8〜12 mにアジ、69 m付近にマダイ。指を左右に動かすと方向が変わります。</p>
+   <p>着水したら「巻く」を半秒ほど押して離します。Ⅱ は待つ、丸い矢印はちょい巻き。動きがなければもう一度。仕掛けはメニューの「回収」で戻せます。</p>
+   <p>小さな引きは2回見送り、大きく沈んだら「今！」で水面をタップ。掛かったら「巻く」をタップするか下へスワイプ。STOPで手を離し、静まったら再開。青は巻き取り、赤は魚の逃走です。</p>
+  </details>
+  <details id="scopeGuide"><summary>双眼鏡で沖を見る</summary>
+   <p>波紋をタップするか手前・沖へ移動して狙いを選びます。望遠鏡は2倍と4倍。水面をなぞると細かく動かせます。「詳細」でブレと装備を確認できます。</p>
+   <p>黄色の輪は着水範囲です。「ここを狙う」で戻り、長押しした目盛りが中央に来たら離します。1 m以内で好投。次も同じ場所を狙えます。「解除」で自由投げに戻ります。</p>
+  </details>
+  <details><summary>装備と港の成長</summary>
+   <p>3尾ごとに腕前が上がり、Lv.8まで着水のブレが小さくなります。狙いを指定したときは竿、強化、帽子とバッグも精度に効きます。</p>
+   <p>6尾で帰り船、12尾で夕映え、21尾で灯まつり。試着中は「名人を体験」で全景色とLv.8を確認できます。体験中の釣果も記録されます。再読込で体験だけが終わります。</p>
+  </details>
+  <details><summary>手帖から投げ直す</summary>
+   <p>港と結果のメニューから「手帖」を開くと直近5投が見られます。「この狙いで港へ」で距離と方向を再利用できます。釣果と装備は同じブラウザ・同じ場所で保存します。保存できない場合はページを閉じるまで有効です。</p>
+  </details>
+  <label><input type="checkbox" id="gentle"> 背景と魚の動きを抑える</label>
+  <label><input id="sounding" type="checkbox" checked> 効果音を鳴らす</label>
+  <details><summary>試遊用の判定切替</summary>
+   <p>投げる前に変更できます。A は巻き始めから1.8秒以内に「待つ」を押すと停止の判断が入ります。B は0.15〜1.8秒巻いて離しても同じ扱いです。</p>
+   <button id="mode">B　指を離しても待つ</button>
+  </details>
+ </div>
+ <button id="close">釣りに戻る</button>
+</dialog>
+<dialog id="quickMenu" aria-label="釣りメニュー">
+ <div class="seaHead">
+  <div class="wordmark">
+<svg viewBox="0 0 45 44" fill="none" stroke="white" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+ <circle cx="23" cy="10" r="5" fill="#ffda6b" stroke="none"/>
+ <path d="M3 28 Q11 29 18 20 Q24 13 34 19 Q28 19 27 23 Q31 28 39 25 M6 33 Q11 36 19 31 T32 30 Q37 32 42 29 M13 38 Q18 40 24 36 T35 36"/>
+ <path d="M2 10 Q8 9 11 14 Q12 9 16 8 M33 6 Q36 6 37 9 Q39 5 43 5" stroke-width="1.8"/>
+</svg><div><b>AINAN</b><small id="sceneName">愛南の港</small></div></div>
+  <button id="menuClose" aria-label="閉じて釣りに戻る" autofocus>×</button>
+  <div class="tripStats">
+   <span id="menuLevel"></span><span id="menuThrow"></span>
+   <span><svg viewBox="0 0 36 22" fill="currentColor" aria-label="釣果"><path fill-rule="evenodd" d="M1 11Q10 0 20 4L16 1Q23 0 25 5L28 8L35 4L34 11L35 18L28 14Q24 18 17 18L20 21L13 18Q6 17 1 11M7 10a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0"/></svg><b id="score">0</b>尾</span>
+  </div>
+ </div>
+ <div class="menuBody">
+  <div class="menuActions">
+   <button id="gearPort"><svg viewBox="0 0 64 64" aria-hidden="true"><use href="#b-tackle" width="64" height="64"/></svg>装備</button>
+   <button id="journalButton"><svg viewBox="0 0 44 44" stroke="#123f52" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+    <path fill="#f8ebc4" d="M7 9q0-4 5-4h23v34H12q-5 0-5-5Z"/><path fill="#fff" d="M10 12h27v26H10q-4-3 0-6Z"/>
+    <path fill="#39afb3" d="M8 10q0-4 4-4h24v26H12q-3 0-4 3Z"/><path stroke="#0b5364" d="M13 7v25"/><path fill="#ffca57" d="M19 19q6-8 11-1l3-2v7l-3-2q-5 5-11-2Z"/><path fill="#f88b4e" d="M24 32v8l3-2 3 2v-8Z"/></svg>手帖</button>
+   <button id="again" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8a9 9 0 1 1 0 9M4 2v6h6"/></svg>回収</button>
+  </div>
+  <div id="pauseHint"></div>
+  <label class="detailsRow"><span>詳しい表示<small>距離・ゲージ・操作のヒント</small></span><input type="checkbox" role="switch" id="detailToggle"></label>
+  <button id="help">遊び方と設定<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
+  <button id="resume">釣りに戻る</button>
+ </div>
+</dialog>
+
 <dialog id="gearDialog" aria-labelledby="gearTitle">
  <div id="gearHead">
   <canvas id="gearPreview" width="400" height="420" role="img" aria-label="装備と港の試着"></canvas>
@@ -1524,6 +1698,8 @@ const waterOrigin=190
 function seaPoint(lateral,depth,h){
  return [waterOrigin+17*depth+25*lateral, h*(.896-.019*depth+.01292*lateral)]
 }
+// In a wide view keep both the windup and the release pivot above the boards.
+function anglerScale(h){return Math.min(h/425,cap(h/623,.65,1.08))}
 function camera(scene,h,still=false){
  const phase=scene.phase,a=scene.age
  const cast=phase==='cast',air=phase==='flight',result=phase==='result',fight=phase==='fight'||result&&scene.fromPhase==='fight'
@@ -1537,7 +1713,7 @@ function camera(scene,h,still=false){
  const dist=mix(remain,Math.min(5.2,remain),fighting)
  const f=cast?0:scene.angle,lat=dist*sin(f),dep=dist*cos(f)
  const [seaX,seaY]=seaPoint(lat,dep,h)
- const k=cap(h/623,.65,1.08),sx=83+127*k*.68+135*k*cos(-.985),sy=h*.90-241*k*.68+135*k*sin(-.985)
+ const k=anglerScale(h),sx=83+127*k*.68+135*k*cos(-.985),sy=h*.90-241*k*.68+135*k*sin(-.985)
  const arc=4*u*(1-u),rise=h*(.065+.105*range/72)*arc
  const groundX=seaX+(sx-waterOrigin)*(1-traveled),groundY=seaY+(sy-.896*h)*(1-traveled)
  const floatX=groundX,floatY=groundY-rise
@@ -2346,7 +2522,7 @@ function biteMotion(age){
  return {dip:one+two-rebound,roll:.011*(one-two),pull:one/24+two/28}
 }
 function rodPose(m,h,p,age,t,angry,mo){
- const sz=cap(h/623,.65,1.08), k=sz*.68,soft=m.still?.5:1
+ const sz=anglerScale(h), k=sz*.68,soft=m.still?.5:1
  const ox=83-159*k,oy=h*.90-394*k
  const held=p==='cast'&&g.held
  let pinX,pinY
@@ -2626,15 +2802,17 @@ function sea(m,t,h){
  const zoom=m.zoomIn*m.fade
  const horizon=.287-.058*q+.019*m.arc*glide-.072*zoom
  const sw=cap(1024*390/vh*(1.13+.22*m.arc*glide-.1*zoom),492,1120)
- const sy=cap(307-horizon*1024,0,260)
+ const sh=vh<300?Math.min(1024,sw*vh/390):1024
+ const sy=cap(307-horizon*sh,0,260)
+ const crop=Math.min(1024-sy,sh)
  const sx=cap(30+(1536-sw-42)*smooth(q)*(.98+m.lat*.002)*glide,0,1536-sw)
  const scene=Harbor.view(g)
- Harbor.paint(c,art,scene,[sx,sy,sw,1024-sy],[0,0,390,vh],t,m.still)
+ Harbor.paint(c,art,scene,[sx,sy,sw,crop],[0,0,390,vh],t,m.still)
  if(scene===3){
   const opacity=g.phase==='cast'?1:g.phase==='flight'?1-smooth(m.flight/.2):g.phase==='result'?1-m.fade:0
   Harbor.festival(c,390,Math.min(68,vh*.093),cap(vh/825,.64,1),t,m.still,opacity)
  }
- const coast=(307-sy)/(1024-sy)*vh
+ const coast=(307-sy)/crop*vh
  // Wake pinpricks outside the float's reading area.
  for(let i=0;i<3;i++){
   let x=319-i*23-((t*3.2)%505)-q*109,y=coast-vh*(.10+i*.023)+5*sin(t*.65+i)
@@ -2726,14 +2904,31 @@ function fishCue(f,m,h,t){
  if(y>h-8)return '手前から接近'
  return f.interest>=65?'じっと見ている':f.interest>43?'追ってきた':'気づいた'
 }
+// Replace explanatory water labels with a short ripple at the edge the fish approaches from.
+function approachCue(f,m,h,t,x,y){
+ if(f.spooked)return
+ const [u,v]=m.project(f.x/UNIT,-f.y/UNIT)
+ if(u>=5&&u<=385&&v>=h*.225&&v<=h-8)return
+ const angle=Math.atan2(v-y,u-x)
+ c.save()
+ c.translate(x,y);c.rotate(angle)
+ for(let i=0;i<2;i++){
+  const phase=m.still?.5:(t*1.3+i*.5)%1
+  const a=m.still?54+i*7:65-14*phase
+  c.globalAlpha=m.still?.86:Math.sin(Math.PI*phase)
+  curve(a,-7,a-11,0,a,7,'#043958aa',4)
+  curve(a,-7,a-11,0,a,7,'#fff4b4',2)
+ }
+ c.restore()
+}
 function target(po,h,t){
  if(g.plan)return selectedTarget(po,h,t)
  const d=castM(g.power),x=210+d*1.62+g.aim*1.38,y=h*(.701-.00342*d)
  const pulse=(t*1.1)%1
  c.save()
  c.setLineDash([2.8,6])
- curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-57,x,y,'#063c5b85',3.3)
- curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-57,x,y,'#fff9d8ef',1.65)
+ curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-Math.min(57,h*.08),x,y,'#063c5b85',3.3)
+ curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-Math.min(57,h*.08),x,y,'#fff9d8ef',1.65)
  c.setLineDash([])
  ellipse(x,y,28,10,'#05395326')
  ellipse(x,y,21+pulse*19,8+pulse*7,'rgba(225,255,255,'+(1-pulse)*.86+')',1.6)
@@ -2766,11 +2961,12 @@ function notice(x,y,str,accent=false){
 function souvenir(h,fish,a,still){
  const k=smooth((a-92)/(still?110:470)),top=cap(60*390/(canvas.clientWidth||390),49,75)
  const margin=viewHeight===h?8:Math.max(h*.023,(viewHeight<720?139:168)*390/(canvas.clientWidth||390)-(viewHeight-h))
- const room=Math.max(178,h-top-margin)
- const factor=Math.min(1,room/487,(viewHeight-92)/487)
+ const wide=viewHeight===h&&h<330
+ const room=wide?h*.86:Math.max(178,h-top-margin)
+ const factor=wide?room/500:Math.min(1,room/487,(viewHeight-92)/487)
  const scale=factor*(still?1:.93+.07*k)
  const w=335,ph=420,fh=486
- const y=top+room*.5+(still?0:35)*(1-k)
+ const y=(wide?h*.50:top+room*.5)+(still?0:wide?10:35)*(1-k)
  c.save();c.globalAlpha=k
  c.fillStyle='#002c4a75';c.fillRect(0,0,390,viewHeight)
  c.translate(195,y);c.scale(scale,scale);c.rotate(still?0:-.035-(1-k)*.06)
@@ -2831,7 +3027,7 @@ function paint(){
   spray(x,y,a/495,m.still?22:50)
  }
  if(cast){
-  target(po,h,t)
+  if(g.held||g.plan||detailed())target(po,h,t)
   leader(po,po.floatX,po.floatY,p,t,m,null)
   floatBody(po.floatX,po.floatY,t,m,0,true,false,po)
  }
@@ -2862,11 +3058,14 @@ function paint(){
     if(g.retrieveState.slowHeld||g.time.now-g.swirlAt<315){
      for(let i=0;i<5;i++){let u=(t*2+i/5)%1;ellipse(x+37*u,y-24*u,7+9*u,3+3*u,'rgba(223,253,255,'+(.88*(1-u))+')',1.4)}
     }
-    if(a>650&&focus.interest>=20)notice(x,y-86*cap(H/500,.84,1),fishCue(focus,m,h,t))
+    if(a>650&&focus.interest>=20){
+     if(detailed())notice(x,y-86*cap(H/500,.84,1),fishCue(focus,m,h,t))
+     else approachCue(focus,m,h,t,x,y)
+    }
    }
    floatBody(x,y,t,m,dip,air,p==='hit',po)
-   if(p==='hit')notice(x,y-64,'今！',true)
-   else if(ret&&a<620){c.globalAlpha=1-smooth((a-390)/230);notice(x,y-90,g.plan?g.castDist.toFixed(1)+' m 着水　ずれ '+missText(g.deviation):powerM(g.power)+(g.landedClose?' m　魚のそばに着水':' m　着水'))}
+   if(p==='hit')notice(x,Math.max(26,y-64),'今！',true)
+   else if(ret&&a<620&&detailed()){c.globalAlpha=1-smooth((a-390)/230);notice(x,y-90,g.plan?g.castDist.toFixed(1)+' m 着水　ずれ '+missText(g.deviation):powerM(g.power)+(g.landedClose?' m　魚のそばに着水':' m　着水'))}
   }
  }
  if(res){
@@ -2879,8 +3078,14 @@ function paint(){
 
 // One provisional mark for both instruments. Editing never mutates the committed mark.
 const scout={open:false,mode:'drone',zoom:2,draft:null,drag:null}
+function scoutDetails(expanded){
+ scout.drag=null
+ $('scPanel').hidden=!expanded
+ $('scDetails').setAttribute('aria-expanded',String(expanded))
+}
 function openScout(){
  if(!ready||g.phase!=='cast'||g.held||ptr!==null||dialog.open||$('logbook').open)return
+ scoutDetails(false)
  scout.open=true;scout.mode='drone';scout.zoom=2;scout.drag=null
  scout.draft=g.plan?{...g.plan}:Aim6.select(60,0,Growth.stats(g.score,g.kit,60).rate)
  render()
@@ -2888,19 +3093,20 @@ function openScout(){
 function closeScout(accept){
  if(!scout.open)return
  if(accept){g.plan={...scout.draft};g.aim=0;g.power=.55}
+ scoutDetails(false)
  scout.open=false;scout.drag=null;render()
 }
 function switchView(mode){
  scout.drag=null;scout.mode=mode;render()
 }
 function scoutLayout(){
- const {top,left,width,height}=canvas.getBoundingClientRect(),k=390/width
+ const {top,left,width}=canvas.getBoundingClientRect(),k=390/width
  const foot=$('finderFoot').getBoundingClientRect()
  const y1=($('viewHead').getBoundingClientRect().bottom-top)*k
- const y2=foot.left>left+width*.9?height*k:(foot.top-top)*k
+ const y2=(foot.top-top)*k
  const high=Math.max(32,y2-y1), cy=(y1+y2)/2, r=Math.min(175,high*.475)
- const base=y2-Math.min(24,.072*high),s=cap((base-y1-12)/72,.1,8.4)
- const sx=Math.max(.91,Math.min(1.48,7.25/s))*s
+ const base=y2-Math.min(24,.072*high),s=cap((base-y1-Math.min(14,.085*high))/72,.1,14)
+ const sx=cap(1.48*s,4.2,7.25)
  const lens=r*scout.zoom/26
  return {y1,y2,high,base,s,sx,cy,r,lens,k,left,top}
 }
@@ -2953,7 +3159,10 @@ function tapWave(q,L){
 function updateScoutChrome(){
  const on=scout.open,app=$('app')
  const tools=g.phase==='cast'&&!g.held&&!on
- app.classList.toggle('scouting',on);app.classList.toggle('locked',!!g.plan)
+ if($('surveyUI').hidden===on){
+  app.classList.toggle('scouting',on);fit()
+ }
+ app.classList.toggle('locked',!!g.plan)
  $('surveyUI').hidden=!on;$('surveyTools').hidden=$('survey').hidden=!tools
  $('unset').hidden=!tools||!g.plan
  if(!on)return
@@ -2969,17 +3178,24 @@ function updateScoutChrome(){
  fill('scLevel',(build.trial?'体験 ':'')+'Lv.'+build.level)
  fill('scRod',Growth.rods[g.kit.rod]+' Lv.'+g.kit.levels[g.kit.rod])
  const n=waveIndex(p)
- fill('tip',n<0?'波紋を選ぶ':'波紋　'+(n+1)+' / '+g.fishies.length)
+ fill('tip',p.d.toFixed(1)+' m'+(n<0?'':'、波紋 '+(n+1)+' / '+g.fishies.length))
  $('nearWave').disabled=!nearestWave(-1)
  $('farWave').disabled=!nearestWave(1)
 }
 function wireScout(){
  $('survey').onclick=openScout
+ $('scDetails').onclick=()=>{scoutDetails($('scPanel').hidden);render()}
  $('nearWave').onclick=()=>jumpWave(-1);$('farWave').onclick=()=>jumpWave(1)
  $('unset').onclick=()=>{if(g.phase==='cast'&&!g.held&&!scout.open){g.plan=null;g.aim=0;g.power=.55;render()}}
  $('leave').onclick=()=>closeScout(false)
  $('choose').onclick=()=>closeScout(true)
- $('scHelp').onclick=()=>{scout.drag=null;$('close').textContent='観察に戻る';dialog.showModal()}
+ $('scHelp').onclick=()=>{
+  scout.drag=null
+  $('close').textContent='観察に戻る'
+  $('scopeGuide').open=true
+  dialog.showModal()
+  $('scopeGuide').scrollIntoView({block:'start'})
+ }
  $('drone').onclick=()=>switchView('drone');$('scope').onclick=()=>switchView('scope')
  $('lens').onclick=()=>{scout.zoom=6-scout.zoom;scout.drag=null;render()}
  const hit=canvas.onpointerdown
@@ -3013,7 +3229,12 @@ function wireScout(){
  }
  window.onkeydown=e=>{
   if(!scout.open||dialog.open||$('logbook').open||$('gearDialog').open||scout.drag)return
-  if(e.key==='Escape'){closeScout(false);return}
+  if(e.key==='Escape'){
+   e.preventDefault()
+   if(!$('scPanel').hidden){scoutDetails(false);$('scDetails').focus();render()}
+   else closeScout(false)
+   return
+  }
   if(!['ArrowUp','ArrowDown','ArrowLeft','ArrowRight'].includes(e.key))return
   e.preventDefault()
   const p=scout.draft,unit=scout.mode==='scope'?.1:.5
@@ -3101,7 +3322,7 @@ function droneWater(L,p,t,still){
  glimmer(t,L,still)
  const [xx,yy]=loc(p)
  // Depth arcs are drawn at real ranges, not at equal positions in the UI.
- for(let d of [8,20,40,60,72]){
+ for(let d of $('scPanel').hidden?[72]:[8,20,40,60,72]){
   const y=base-s*d
   c.save();c.setLineDash(d===72?[]:[3,6])
   const b=d===72?'#def9ffc2':'#ddfcff8c'
@@ -3112,7 +3333,7 @@ function droneWater(L,p,t,still){
   }
   c.strokeStyle=b;c.lineWidth=d===72?1.55:1;c.stroke()
   c.restore()
-  if(d===8&&high<290)continue
+  if($('scPanel').hidden||high<270)continue
   const txt=d+' m'
   const ex=195-sx*d*sin(.205)
   const labelX=Math.min(ex-10,55)
@@ -3121,7 +3342,7 @@ function droneWater(L,p,t,still){
  }
  for(let side of [-1,1]){
   const [x,y]=loc({d:72,theta:side*.205})
-  line(195,base,x,y,'#e6ffff9c',1)
+  line(195,base,x,y,'#e6ffff68',1)
   line(x,y,x-side*6,y-4,'#edfffd',1.6)
  }
  c.save();c.setLineDash([4,5]);line(195,base,xx,yy,'#ffefa2e0',1.75);c.restore()
@@ -3138,26 +3359,28 @@ function droneWater(L,p,t,still){
  for(let k of [-1,1])ellipse(k*9,6,2.2,2.2,'#4b3e36')
  ellipse(0,0,7.6,7.6,'#002e4f');ellipse(0,0,6.2,6.2,'#fffff3');ellipse(0,0,4.3,4.3,'#208cb1')
  c.restore()
- const fade=c.createLinearGradient(0,y2-22,0,y2+78)
- fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233c')
- c.fillStyle=fade;c.fillRect(0,y2-22,390,110)
+ const fade=c.createLinearGradient(0,y2-22,0,viewHeight)
+ fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233caf')
+ c.fillStyle=fade;c.fillRect(0,y2-22,390,viewHeight-y2+22)
  markField(p,loc,6)
- if(high>290){
-  const fy=cap(yy,y1+19,y2-18),right=xx<288,x0=right?373:76
-  const side=right?1:-1
-  const off=Math.max(14,Aim6.size(p.d,p.rate)*sx/2+12)
-  if(Math.abs(x0-xx)>off+58)line(xx+side*off,yy,x0-side*60,fy,'#ffe789ae',1)
-  scopeType(p.d.toFixed(1)+' m',x0,fy,15,'#ffe779',right?'right':'left')
- }
+ // Draw one range tag, always on the open side of the landing ring.
+ const font=cap(16*L.k,8,17),side=xx>195?-1:1
+ const fy=cap(yy,y1+font,y2-font)
+ const dx=Math.max(14,Aim6.size(p.d,p.rate)*sx/2+10)
+ const x0=xx+side*(dx+2.5*font)
+ label(x0,fy,p.d.toFixed(1)+' m',font,'#ffe687','#032a44c9')
 }
 function lensWater(L,p,t,still){
  const {cy,r,lens}=L,loc=pt=>sightPos(pt,p,L)
  const sw=(scout.zoom===2?906:571)*Math.min(1,195/r)
  const sx=cap(30+(1536-sw-56)*(.55*p.d/72+.21+p.theta*1.1),0,1536-sw)
  const sh=sw*.97,sy=cap(307-sh*.201+(.62-p.d/100)*59,0,1024-sh)
- c.fillStyle='#001525';c.fillRect(0,0,390,viewHeight)
- Harbor.paint(c,art,Harbor.view(g),[sx,sy,sw,sh],[195-r,cy-r,2*r,2*r],t,still)
+ // Keep the shore visible around the eyepiece, without duplicating the fish cues.
+ const bgw=cap(1024*390/viewHeight,490,1536),bgh=Math.min(1024,bgw*viewHeight/390)
+ Harbor.paint(c,art,Harbor.view(g),[cap(sx+sw/2-bgw/2,0,1536-bgw),0,bgw,bgh],[0,0,390,viewHeight],t,still)
+ c.fillStyle='#03192bc7';c.fillRect(0,0,390,viewHeight)
  c.save();c.beginPath();c.arc(195,cy,r,0,2*pi);c.clip()
+ Harbor.paint(c,art,Harbor.view(g),[sx,sy,sw,sh],[195-r,cy-r,2*r,2*r],t,still)
  glimmer(t,L,still)
  // A double scale in the eyepiece. Distant silhouettes fade into the horizon.
  for(const f of g.fishies){
@@ -3169,11 +3392,11 @@ function lensWater(L,p,t,still){
  const grad=c.createRadialGradient(195,cy,r*.32,195,cy,r)
  grad.addColorStop(0,'#001c3500');grad.addColorStop(.8,'#001e391c');grad.addColorStop(1,'#011a33a5')
  c.fillStyle=grad;c.fillRect(195-r,cy-r,2*r,2*r)
- for(let j=0;j<96;j++){
-  const a=j*pi/48,l=j%8===0?10:j%2===0?5:2
-  line(195+cos(a)*(r-4),cy+sin(a)*(r-4),195+cos(a)*(r-4-l),cy+sin(a)*(r-4-l),'#fffffaaf',j%8===0?1.5:.79)
+ for(let j=0;j<24;j++){
+  const a=j*pi/12,l=j%6===0?8:3
+  line(195+cos(a)*(r-4),cy+sin(a)*(r-4),195+cos(a)*(r-4-l),cy+sin(a)*(r-4-l),'#fffffaaf',j%6===0?1.5:.79)
  }
- for(let sign of [-1,1]){
+ if(!$('scPanel').hidden&&r>80)for(let sign of [-1,1]){
   const edge=Aim6.size(p.d,p.rate)/2*lens
   for(let u=1;u<12;u++){
    const dx=.071*u*r
@@ -3185,23 +3408,20 @@ function lensWater(L,p,t,still){
  }
  markField(p,loc,9)
  const txt=p.d.toFixed(1)+' m'
- scopeType(txt,195,cy-r*.67,cap(.126*r,13,20),'#fffce3','center','Georgia,serif')
+ scopeType(txt,195,cy-r*.67,cap(.126*r,8,20),'#fffce3','center','Georgia,serif')
  // Angular scale is converted back to metres for the active magnification.
- const m=scout.zoom===2?5:2,w=lens*m
- const y=cy+r*.68
- line(195-w/2,y,195+w/2,y,'#efffff',1.5)
- for(let side of [-1,1])line(195+side*w/2,y,195+side*w/2,y-6,'white',1.5)
- scopeType(m+' m',195,y+10,11)
+ if(!$('scPanel').hidden&&r>80){
+  const m=scout.zoom===2?5:2,w=lens*m
+  const y=cy+r*.68
+  line(195-w/2,y,195+w/2,y,'#efffff',1.5)
+  for(let side of [-1,1])line(195+side*w/2,y,195+side*w/2,y-6,'white',1.5)
+  scopeType(m+' m',195,y+10,11)
+ }
  c.restore()
  // Physical rim, kept outside of the rectangular source.
- c.beginPath();c.rect(0,0,390,viewHeight);c.arc(195,cy,r,0,pi*2,true)
- c.fillStyle='#03192b';c.fill('evenodd')
  for(let [d,col,w] of [[4,'#608994',1],[2,'#00101c',4],[0,'#b1caca',1.4]])halo(195,cy,r+d,0,2*pi,col,w)
  for(let a of [0,pi/2,pi,1.5*pi])halo(195,cy,r+6,a-.11,a+.11,'#e0ae4d',2.3)
- if(L.high-2*r>77){
-  scopeType('×'+scout.zoom+'     ・     '+(p.d>=59?'沖の潮目':p.d>=33?'沖合':p.d>=18?'かけ上がり':'岸近く'),195,cy-r-24,14,'#b4dcdf')
-  scopeType('黄色の範囲に着水',195,cy+r+24,13,'#ffe9a2')
- }
+
 }
 function paintScout(){
  const L=scoutLayout(),p=scout.draft,t=g.time.now/1000,still=$('gentle').checked
@@ -3218,7 +3438,7 @@ function selectedTarget(po,h,t){
  c.save()
  c.setLineDash([3,6])
  for(let [col,width] of [['#042c4199',3.5],['#fff7cb',1.6]])
-  curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-60,x,y,col,width)
+  curve(po.tx,po.ty,(po.tx+x)/2,Math.min(po.ty,y)-Math.min(60,h*.08),x,y,col,width)
  c.setLineDash([])
  const pulse=(t*.9)%1
  c.save()
@@ -3237,7 +3457,7 @@ function selectedTarget(po,h,t){
  ellipse(x,y,2.5,2.5,'#ffe9a2')
  const xx=x+w*u,yy=y-w*.39*v
  ellipse(xx,yy,5.7,5.7,'#003150');ellipse(xx,yy,4,4,'#fffdeb')
- label(x,y-w*.39-24,p.d.toFixed(1)+' m',13,'#fff1a8')
+ if($('detailToggle').checked)label(x,y-w*.39-24,p.d.toFixed(1)+' m',13,'#fff1a8')
  c.restore()
 }
 
@@ -3465,7 +3685,74 @@ function pursuitWake(x,y,w,dir,tilt,t,intensity){
  c.restore()
 }
 
-const $=id=>document.getElementById(id),g=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=document.querySelector('dialog')
+// Only the explicit detail switch affects the fishing HUD. It never enters the journal.
+function detailed(){return !!$('detailToggle').checked}
+function overlayOpen(){
+ return dialog.open||$('quickMenu').open||$('gearDialog').open||$('logbook').open
+}
+function setFocusHUD(phase,castHeld,result,show){
+ const app=$('app'),menu=$('menuToggle')
+ app.classList.toggle('charging',castHeld)
+ app.classList.toggle('detailed',detailed())
+ app.classList.toggle('ready',ready)
+ menu.disabled=!ready||castHeld
+ menu.hidden=castHeld
+ $('gearPort').hidden=phase!=='cast'||castHeld
+ $('journalButton').hidden=$('journalButton').disabled
+ const marker=$('milestone')
+ marker.hidden=!(result&&g.win&&g.grew&&!detailed())
+ if(!marker.hidden){
+  const s=Growth.stats(g.score,g.kit,60)
+  const top=Harbor.stage(g.score,g.kit)
+  const unlock=top>Harbor.stage(g.score-1,g.kit)
+  show(marker,'Lv.'+s.earned+(unlock?'　'+Harbor.names[top]:''))
+ }
+}
+function wireMenu(){
+ const trigger=$('menuToggle'),menu=$('quickMenu')
+ const close=()=>{
+  if(!menu.open)return
+  menu.close()
+  trigger.setAttribute('aria-expanded','false')
+ }
+ trigger.onclick=()=>{
+  if(!ready||scout.open||ptr!==null||g.held||overlayOpen())return
+  render()
+  const status=Growth.stats(g.score,g.kit,60)
+  $('menuLevel').textContent=(status.trial?'体験 ':'')+'Lv.'+status.level
+  $('menuThrow').textContent='第 '+(g.throws+(g.phase==='cast'?1:0))+' 投'
+  $('pauseHint').textContent=g.phase==='cast'?
+    (g.plan?'狙い '+g.plan.d.toFixed(1)+' m　ブレ ±'+Growth.stats(g.score,g.kit,g.plan.d).radius.toFixed(2)+' m':'「投げる」を長押し。双眼鏡で沖を観察。'):
+    g.phase==='flight'?'ウキを追っています':$('note').textContent
+  if(!menu.querySelector('.seaHead').style.backgroundImage){
+   // Use the same bay already loaded for the game. No second request.
+   menu.querySelector('.seaHead').style.backgroundImage='linear-gradient(105deg,#012a42f7,#00395044),url("'+art.bay.src+'")'
+  }
+  menu.showModal()
+  menu.scrollTop=menu.querySelector('.menuBody').scrollTop=0
+  trigger.setAttribute('aria-expanded','true')
+ }
+ $('resume').onclick=$('menuClose').onclick=close
+ menu.oncancel=e=>{e.preventDefault();close()}
+ menu.onclick=e=>{
+  if(e.target!==menu)return
+  const b=menu.getBoundingClientRect()
+  if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()
+ }
+ $('detailToggle').onchange=()=>{
+  $('app').classList.toggle('detailed',detailed())
+  fit();render()
+ }
+ // Close first so native modal focus lands on the original menu button on return.
+ for(const id of ['gearPort','journalButton','help','again']){
+  const button=$(id),action=button.onclick
+  button.onclick=()=>{close();action();if(id==='again')render()}
+ }
+ $('guideClose').onclick=()=>dialog.close()
+ $('survey').title='沖を見る'
+}
+
+const $=id=>document.getElementById(id),g=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=$('guide')
 const act=$('act'),mode=$('mode')
 let viewHeight=810,H=660,ptr=null,from=0,fromX=0,swiped=false,kind='',last=performance.now(),audio,prev='',ready=false
 const art={}
@@ -3476,7 +3763,9 @@ if(window.matchMedia)$('gentle').checked=window.matchMedia('(prefers-reduced-mot
 function fit(){
  let w=canvas.clientWidth||390,h=canvas.clientHeight||660,dpr=Math.min(2,window.devicePixelRatio||1)
  viewHeight=h*390/w; H=viewHeight*(h>w*1.1?.82:1)
- canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)
+ const cw=Math.round(w*dpr),ch=Math.round(h*dpr)
+ if(canvas.width!==cw)canvas.width=cw
+ if(canvas.height!==ch)canvas.height=ch
  c.setTransform(canvas.width/390,0,0,canvas.height/viewHeight,0,0)
 }
 function audioStart(){
@@ -3500,7 +3789,7 @@ function end(e,cause){
  if(kind==='result'&&cause==='up'&&g.age>=950)g.reset()
 }
 act.onpointerdown=e=>{
- if(scout.open||ptr!==null||e.button!==0||dialog.open||$('logbook').open||$('gearDialog').open||!ready)return
+ if(scout.open||ptr!==null||e.button!==0||overlayOpen()||!ready)return
  e.preventDefault();ptr=e.pointerId;kind=g.phase;from=e.clientY;fromX=e.clientX;swiped=false;act.setPointerCapture(ptr);act.classList.add('pressed')
  audioStart()
  if(kind==='cast')g.charge()
@@ -3521,14 +3810,17 @@ act.onpointerup=e=>end(e,'up')
 act.onlostpointercapture=act.onpointercancel=e=>end(e,'cancel')
 window.onblur=document.onvisibilitychange=()=>{end(null,'cancel');scout.drag=null}
 window.onresize=()=>{end(null,'cancel');scout.drag=null;fit()}
-if(window.ResizeObserver)new ResizeObserver(fit).observe(canvas)
+if(window.ResizeObserver)new ResizeObserver(()=>{
+ fit()
+ if(ready&&overlayOpen())render()
+}).observe(canvas)
 $('wait').onclick=()=>{if(ptr===null&&g.phase==='retrieve'&&g.age>=240)g._setRetrieveIdle()}
 $('twitch').onclick=()=>{if(ptr===null&&g.phase==='retrieve'&&g.age>=240){const before=g.swirlAt;g._twitchRetrieve();if(g.swirlAt!==before)sfx('reel',2)}}
 $('again').onclick=()=>{if(g.phase==='retrieve'){end(null,'cancel');g.finish(false,'手元に回収。狙う距離を変えてみよう')}}
 mode.onclick=()=>{if(g.phase==='cast'&&!g.held)g.mode=g.mode==='A'?'B':'A'}
-$('help').onclick=()=>{end(null,'cancel');$('close').textContent='釣りに戻る';dialog.showModal()}
+$('help').onclick=()=>{end(null,'cancel');$('close').textContent='釣りに戻る';dialog.showModal();dialog.querySelector('.guideBody').scrollTop=0}
 $('close').onclick=()=>dialog.close()
-canvas.onpointerdown=()=>{if(g.phase==='hit')g.hook()}
+canvas.onpointerdown=()=>{if(!overlayOpen()&&g.phase==='hit')g.hook()}
 let lastClick=-1,wasRaging=false,lastTug=0,rageCycle=-1,turnSlot=-1
 function soundEvents(p,age,angry){
  if(prev!==p){
@@ -3631,7 +3923,7 @@ function render(){
  const turning=ret&&s.slowHeld,spin=fight&&g.last>=0?smooth((age-g.last)/228):turning?age/412:0
  $('spool').style.transform='rotate('+($('gentle').checked?0:360*spin)+'deg)'
  $('ringFill').style.strokeDashoffset=hit?100-cap(value,0,100):0
- const journalOK=(cast&&!g.held)||(res&&age>=950)
+ const journalOK=(cast&&!g.held)||res
  $('journalButton').disabled=!journalOK
  $('resultOffset').hidden=!(res&&g.plan&&g.report)
  if(res&&g.plan&&g.report)show($('resultOffset'),directionText(g.report))
@@ -3643,14 +3935,16 @@ function render(){
  $('meter').hidden=res||bite;$('escape').hidden=!fight
  $('bar').style.width=cap(value,0,100)+'%'
  if(fight)$('runaway').style.width=cap(b.escape,0,100)+'%'
+ setFocusHUD(p,cast&&g.held,res,show)
  $('patience').hidden=!bite
  act.hidden=air||bite;act.disabled=air||bite||ret&&age<240||res&&age<950
  return paint()
 }
-function frame(t){let dt=Math.min(100,t-last);last=t;if(!dialog.open&&!$('gearDialog').open&&!$('logbook').open&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}
+function frame(t){let dt=Math.min(100,t-last);last=t;if(!overlayOpen()&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}
 wireScout()
 wireGear()
 wireBook()
+wireMenu()
 Promise.all(Object.keys(assetData).map(k=>new Promise((ok,fail)=>{let im=art[k]=new Image();im.onload=ok;im.onerror=()=>fail(k);im.src=assetData[k]}))).then(()=>{ready=true;fit();render();requestAnimationFrame(frame)}).catch(e=>{$('note').textContent='初期化エラー '+e;console.error(e)})
 
 </script></html>
