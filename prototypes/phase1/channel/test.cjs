@@ -8,11 +8,11 @@ let {g,render,act}=context.api
 const step=ms=>{while(ms>0){g.step(Math.min(ms,10));ms-=10}render()}
 const e={pointerId:3,button:0,clientX:100,clientY:500,preventDefault:noop}
 const down=()=>act.onpointerdown(e),up=()=>act.onpointerup(e)
-const cast=(ms=0)=>{g.reset();render();down();step(ms);up();step(g.duration+260);assert.equal(g.phase,'retrieve')}
+const cast=(ms=1000)=>{g.reset();render();down();step(ms);up();step(g.duration+260);assert.equal(g.phase,'retrieve')}
 const slow=(ms=500)=>{down();step(ms);up()}
 const until=(p,n=15000)=>{while(g.phase!==p&&n>0){step(30);n-=30}assert.equal(g.phase,p)}
 render()
-for(let ms of [0,500,1500]){
+for(let ms of [1000,500,1500]){
  cast(ms);slow();assert.equal(g.retrieveState.decisionCount,2);until('hit');down();up();assert.equal(g.phase,'fight')
  for(let i=0;i<120&&g.phase==='fight';i++){if(!g.b.isRaging){down();up()}step(250)}
  assert.ok(g.win);step(990);console.log('caught',ms,g.target.fishDef.name);down();up();assert.equal(g.phase,'cast')

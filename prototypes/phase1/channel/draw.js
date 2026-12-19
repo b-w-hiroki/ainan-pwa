@@ -255,6 +255,7 @@ function paint(){
   if(interested&&ret){let u=(t*1.37+i)%1;ellipse(fx,fy-6,9+u*15,2+u*5,'rgba(212,253,255,'+(.58*(1-u))+')',1.3)}
   c.restore()
  }
+ if(res&&!g.win)Escape14.paint(g,m,h,t)
  pier(m,h)
  if(!res||!g.win||landing)drawActor(m,po,motionPhase,angry)
  if(landing){
@@ -314,7 +315,7 @@ function paint(){
  }
  if(res){
   if(g.win)souvenir(h,f.fishDef,Math.max(0,a-(m.still?280:485)),m.still)
-  else{c.globalAlpha=smooth((a-120)/380);notice(216,h*.43,g.fromPhase==='retrieve'?'仕掛けを回収':'逃げられた…')}
+  else if(detailed()&&a>760){c.globalAlpha=smooth((a-760)/380);notice(216,h*.43,g.fromPhase==='retrieve'?'仕掛けを回収':'逃げられた…')}
  }
  c.restore()
  return {x,y,m}

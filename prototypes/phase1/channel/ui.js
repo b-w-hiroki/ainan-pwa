@@ -1,7 +1,7 @@
 const $=id=>document.getElementById(id),voyage=new GameScene(),canvas=document.querySelector('canvas'),c=canvas.getContext('2d'),dialog=$('guide')
 const act=$('act'),mode=$('mode')
 let g=voyage
-let viewHeight=810,H=660,ptr=null,from=0,fromX=0,swiped=false,kind='',last=performance.now(),audio,prev='',ready=false
+let viewHeight=810,H=660,ptr=null,from=0,fromX=0,swiped=false,stopAtPress=false,kind='',last=performance.now(),audio,prev='',ready=false
 const art={}
 const tank=document.createElement('canvas');tank.width=480;tank.height=480
 const water=tank.getContext('2d')
@@ -23,6 +23,7 @@ $('sounding').onchange=()=>{
  if($('sounding').checked)audioStart()
  else if(audio&&audio.state!=='closed'){audio.close().catch(()=>{});audio=undefined}
 }
+function mustRest(){return g.b.isRaging||Fight13.warning(g)}
 function windReel(){
  if(g.reel())sfx(g.b.lastGain===0?'strain':'reel',Math.floor(g.last/70))
 }
@@ -31,19 +32,28 @@ function end(e,cause){
  ptr=null;act.classList.remove('pressed')
  if(kind!==g.phase)return
  if(kind==='retrieve')g.stop(cause)
- if(kind==='cast'){if(cause==='up')g.launch();else {g.held=false;g.aim=0;g.power=.55}}
- if(kind==='fight'&&!swiped&&cause==='up'){windReel()}
+ if(kind==='cast'){
+  if(cause==='up'&&g.age>=120)g.launch()
+  else{
+   g.held=false;g.aim=0;g.power=.55
+   if(cause==='up')showHoldHint()
+  }
+ }
+ // A press begun in calm water must not count as a new pull when
+ // the player lifts their finger in response to the stop signal.
+ if(kind==='fight'&&!swiped&&cause==='up'&&(stopAtPress||!mustRest()))windReel()
  if(kind==='result'&&cause==='up'&&g.age>=950)g.reset()
 }
 act.onpointerdown=e=>{
  if(scout.open||ptr!==null||e.button!==0||overlayOpen()||!ready)return
- if(g.practice){
+ if(g.practice&&(!g.fightPractice||g.done)){
   if(!g.done&&g.phase==='bite')g.early=true
   if(!g.done&&g.phase==='hit')g.hook()
   return
  }
  e.preventDefault();ptr=e.pointerId;kind=g.phase;from=e.clientY;fromX=e.clientX;swiped=false;act.setPointerCapture(ptr);act.classList.add('pressed')
  audioStart()
+ if(kind==='fight')stopAtPress=mustRest()
  if(kind==='cast')g.charge()
  if(kind==='retrieve')g.slow()
  if(kind==='hit')g.hook()
@@ -60,8 +70,9 @@ act.onpointermove=e=>{
 }
 act.onpointerup=e=>end(e,'up')
 act.onlostpointercapture=act.onpointercancel=e=>end(e,'cancel')
-window.onblur=document.onvisibilitychange=()=>{end(null,'cancel');scout.drag=null}
-window.onresize=()=>{end(null,'cancel');scout.drag=null;fit()}
+window.onblur=cancelGesture
+document.onvisibilitychange=()=>{if(document.hidden)interruptGame()}
+window.onresize=()=>{cancelGesture();fit()}
 if(window.ResizeObserver)new ResizeObserver(()=>{
  fit()
  if(ready&&overlayOpen())render()
@@ -79,6 +90,7 @@ canvas.onpointerdown=e=>{
 }
 let lastClick=-1,wasRaging=false,lastTug=0,rageCycle=-1,turnSlot=-1
 function soundEvents(p,age,angry){
+ if(g.fightPractice&&g.done)return
  if(prev!==p){
   if(p==='flight'){lastClick=-1;sfx('cast')}
   if(p==='retrieve'){turnSlot=-1;sfx('splash')}
@@ -199,8 +211,10 @@ function render(){
  setFocusHUD(p,cast&&g.held,res,show)
  app.classList.toggle('reading',bite||hit)
  $('patience').hidden=!bite||!detailed()
- act.hidden=air||bite&&detailed();act.disabled=air||bite||ret&&age<240||res&&age<950
+ act.hidden=air||bite&&detailed()||res&&age<950;act.disabled=air||bite||ret&&age<240||res&&age<950
  showDrill(show)
+ showReturnPath(show)
+ gestureHints()
  return paint()
 }
 function frame(t){let dt=Math.min(100,t-last);last=t;if(!overlayOpen()&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}
@@ -208,4 +222,5 @@ wireScout()
 wireGear()
 wireBook()
 wireMenu()
+wireReturnPath()
 Promise.all(Object.keys(assetData).map(k=>new Promise((ok,fail)=>{let im=art[k]=new Image();im.onload=ok;im.onerror=()=>fail(k);im.src=assetData[k]}))).then(()=>{ready=true;fit();render();requestAnimationFrame(frame)}).catch(e=>{$('note').textContent='初期化エラー '+e;console.error(e)})

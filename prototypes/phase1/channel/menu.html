@@ -22,8 +22,12 @@
   </div>
   <div id="pauseHint"></div>
   <details id="drillChoices">
-   <summary>アタリの練習</summary>
-   <p>赤い先が消えたら水面をタップ。練習は釣果や投数に含まれません。</p>
+   <summary>アタリ・ファイトの練習</summary>
+   <div class="drillModes" role="group" aria-label="練習する操作">
+    <button type="button" id="drillStrikeMode" aria-pressed="true">合わせ</button>
+    <button type="button" id="drillFightMode" aria-pressed="false">ファイト</button>
+   </div>
+   <p><span id="drillHint" aria-live="polite">赤い先が消えたら水面をタップ。</span><br>釣果・投数には含まれません。</p>
    <div class="drillPick">
     <button id="drillAji"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-aji" width="160" height="90"/></svg>アジ</button>
     <button id="drillSaba"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-saba" width="160" height="90"/></svg>サバ</button>

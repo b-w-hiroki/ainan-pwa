@@ -266,7 +266,7 @@ footer a{color:var(--gold)}
 .focusText a{display:inline-block;margin-top:8px;line-height:44px;color:var(--gold);font-size:14px;font-weight:700}
 .focusText a:hover{text-decoration:underline;text-underline-offset:5px}
 #screens,.calcIntro{padding-top:45px}
-.indexLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);font-weight:bold;font-size:14px;color:var(--sea)}
+.indexLinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);font-weight:bold;font-size:14px;color:var(--sea)}
 .indexLinks a{display:grid;place-items:center;text-align:center;min-height:46px}
 .indexLinks a+a{border-left:1px solid var(--line)}
 .indexLinks a:hover{background:#eff6ee}
@@ -703,7 +703,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
   </nav>
   <div class="spread">
    <div class="cover">
-    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 12</span>
+    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 14</span>
     <h1>潮目の手帖</h1>
     <p>釣果を重ねると、釣り師の装いも港の景色も変わっていく。</p>
    </div>
@@ -740,7 +740,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  <section id="screens">
   <div class="sectionTitle"><i>01</i><h2>港から手帖まで</h2></div>
   <p class="lead">各画面をタップすると拡大できます。釣りを一時停止するには指を離して右上の三本線を押します。メニューの「詳しい表示」はゲームを開き直すとオフに戻ります。</p>
-  <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">合わせ</a><a href="#record">釣果と手帖</a><a href="#crossing">灯台前</a></div>
+  <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">合わせ</a><a href="#record">釣果と手帖</a><a href="#crossing">灯台前</a><a href="#recover">再挑戦</a></div>
 
 <article id="prepare" class="chapter">
  <div class="chapterHead">
@@ -794,7 +794,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <img width="390" height="844" src="qa/cast.jpg" loading="lazy" alt="中央で指を離す">
     <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
    </button>
-   <div class="directions"><p>「投げる」を長押し。左右に指を動かし、目安が中央に来たら離す。</p><p>狙いを外すには港で「解除」。</p></div>
+   <div class="directions"><p>指と円弧を目印に「投げる」を長押し。目盛りが中央に来たら離す。</p><p>狙いを外すには港で「解除」。</p></div>
   </figure>
   <figure id="step-retrieve">
    <figcaption><i>05</i>巻いてから止める</figcaption>
@@ -802,7 +802,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <img width="390" height="844" src="qa/retrieve.jpg" loading="lazy" alt="巻いてから止める">
     <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
    </button>
-   <div class="directions"><p>「巻く」を半秒ほど押して離す。魚が寄ったら、そのまま待つ。</p><p>縦線2本は「待つ」、回転矢印は「ちょい巻き」。</p></div>
+   <div class="directions"><p>「巻く」を半秒ほど押して離す。魚が寄ったら、そのまま待つ。</p><p>Ⅱが光ったら「待つ」。魚影が遠く、指の絵が戻ったらもう一度巻く。</p></div>
   </figure>
   <figure id="step-bite">
    <figcaption><i>06</i>赤い先が消えたら</figcaption>
@@ -896,6 +896,42 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
     <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
    </button>
    <div class="directions"><p>Lv.5以上で潮風キャップを着けると、夕景の記念画に。名人体験でも試せる。</p><p>絵は3魚種に各2枚。実際の装備や景色のすべては反映しない。</p></div>
+  </figure>
+ </div>
+</article>
+<article id="recover" class="chapter">
+ <div class="chapterHead">
+  <div>
+   <span class="chapterNo">第 5 章</span>
+   <h3>逃した魚でもう一度</h3>
+   <p>釣れなかった一投を振り返って、苦手な操作だけを試せます。練習を何度繰り返しても手帖や釣果は変わりません。</p>
+  </div>
+  <dl><dt>合わせに遅れた</dt><dd>ウキの動きを練習</dd><dt>引きに負けた</dt><dd>ファイトを練習</dd><dt>仕掛けを回収した</dt><dd>着水点を見直す</dd></dl>
+ </div>
+ <div class="gallery">
+  <figure id="step-miss">
+   <figcaption><i>013</i>逃した場面に戻る</figcaption>
+   <button class="shot" data-scene="miss" type="button" aria-label="逃した場面に戻るを拡大" aria-haspopup="dialog">
+    <img width="390" height="844" src="qa/miss.jpg" loading="lazy" alt="逃した場面に戻る">
+    <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
+   </button>
+   <div class="directions"><p>水面に残る引き波が消えたら「ファイトを練習」。合わせに遅れたときは「合わせを練習」。</p><p>練習は逃したのと同じ種類の魚で始まる。</p></div>
+  </figure>
+  <figure id="step-drill">
+   <figcaption><i>014</i>引きが弱まるのを待つ</figcaption>
+   <button class="shot" data-scene="drill" type="button" aria-label="引きが弱まるのを待つを拡大" aria-haspopup="dialog">
+    <img width="390" height="844" src="qa/drill.jpg" loading="lazy" alt="引きが弱まるのを待つ">
+    <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
+   </button>
+   <div class="directions"><p>STOPが出たら手を止める。竿が戻り、巻くボタンが金色になった直後に一巻き。</p><p>「結果に戻る」で元の一投へ。港のメニューでは3魚種から選べる。</p></div>
+  </figure>
+  <figure id="step-revisit">
+   <figcaption><i>015</i>前の着水点を見直す</figcaption>
+   <button class="shot" data-scene="revisit" type="button" aria-label="前の着水点を見直すを拡大" aria-haspopup="dialog">
+    <img width="390" height="844" src="qa/revisit.jpg" loading="lazy" alt="前の着水点を見直す">
+    <span aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="white" stroke-width="1.5"><path d="M2 6V2H6 M10 2H14V6 M2 10V14H6 M10 14H14V10"/></svg></span>
+   </button>
+   <div class="directions"><p>回収後に「沖を見直す」。白い輪の朱色の点が前回の着水、黄色が次の狙い。</p><p>自由投げでも前の位置が分かる。矢印で取り消し、確定は「ここを狙う」。</p></div>
   </figure>
  </div>
 </article>
@@ -1058,7 +1094,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 12</span><a href="#top">先頭へ ↑</a></div></footer>
+<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 14</span><a href="#top">先頭へ ↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="caption">
  <div class="dialogBar"><button id="prev" type="button" aria-label="前の画面">‹</button><div id="caption" aria-live="polite"></div><button id="forward" type="button" aria-label="次の画面">›</button><button type="button" id="close" aria-label="閉じる" autofocus>×</button></div>
  <img id="large" alt="">

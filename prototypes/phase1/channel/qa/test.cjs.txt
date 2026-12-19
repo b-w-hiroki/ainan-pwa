@@ -1,4 +1,4 @@
-caught 0 マダイ
+caught 1000 マダイ
 caught 500 マダイ
 caught 1500 アジ
 A hold, explicit wait, missed HIT passed

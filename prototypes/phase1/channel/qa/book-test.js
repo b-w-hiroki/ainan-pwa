@@ -112,9 +112,9 @@
     check(img.naturalWidth>0&&Math.abs(img.naturalWidth/img.naturalHeight-390/844)<.002,'image '+img.alt)
   }
   const shots=list('.shot img')
-  check(shots.length===12,'twelve screenshots')
-  check(list('.chapter').length===4&&list('.gallery').every(group=>group.querySelectorAll('.shot').length===3),'four chapters of three')
-  check(list('.shot').map(x=>x.dataset.scene).join(',')==='port,equip,watch,cast,retrieve,bite,fight,success,journal,beacon,landing,saba','chapter order')
+  check(shots.length===15,'fifteen screenshots')
+  check(list('.chapter').length===5&&list('.gallery').every(group=>group.querySelectorAll('.shot').length===3),'five chapters of three')
+  check(list('.shot').map(x=>x.dataset.scene).join(',')==='port,equip,watch,cast,retrieve,bite,fight,success,journal,beacon,landing,saba,miss,drill,revisit','chapter order')
   for(const link of list('a[href^="#"]')){
     check(document.getElementById(link.hash.slice(1)),'unknown anchor '+link.hash)
   }
@@ -195,9 +195,9 @@
     tap('#forward')
   }
   tap('#prev')
-  check(q('#large').alt===shots[11].alt,'previous slide')
+  check(q('#large').alt===shots[14].alt,'previous slide')
   tap('#close')
   check(!q('#viewer').open,'dialog did not close')
   window.scrollTo(0,0)
-  console.error('BOOK-OK',innerWidth,innerHeight,'layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 4 chapters, 12 steps, 3 fish, 6 photos, matched audio, viewer')
+  console.error('BOOK-OK',innerWidth,innerHeight,'layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer')
 })().catch(e=>console.error('BOOK-FAIL',innerWidth,innerHeight,e.message))

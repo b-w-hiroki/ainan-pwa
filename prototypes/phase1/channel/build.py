@@ -10,7 +10,7 @@ RULES = ('fish.js', 'cast.js', 'fishInterest.js', 'battle.js',
          'installVerticalSliceAgency.js', 'variant.mjs')
 DRAW = ('camera.js', 'pier.js', 'growth.js', 'journal-data.js', 'aim.js',
         'spots.js', 'bites.js', 'lure13.js', 'fight13.js', 'sound5.js', 'harbor.js', 'wardrobe.js', 'motion.js', 'fish5.js', 'draw.js', 'scout.js',
-        'gear.js', 'channel.js', 'practice.js', 'focus.js')
+        'gear.js', 'channel.js', 'practice.js', 'focus.js', 'gesture.js', 'escape.js', 'return.js')
 ART = ('CastMid.png', 'FightMid.png', 'Idle.png', 'JoyHold.png', 'Release.png',
        'SadSlump.png', 'Windup.png', 'aerial.webp', 'bay.webp', 'sunset.webp',
        'catchSheet.png', 'portrait.webp', 'saba.webp', 'sabaPortrait.webp',
@@ -37,7 +37,8 @@ def game(standalone):
     logic = re.sub('^import .*', '', logic, flags=re.M).replace('export ', '')
     art = ','.join(f"{Path(p).stem}:'{image(p, standalone)}'" for p in ART)
     parts = {
-        'scoutCss': read('scout.css') + read('gear.css') + read('channel.css') + read('focus.css'),
+        'scoutCss': read('scout.css') + read('gear.css') + read('channel.css') + read('focus.css')
+                    + read('gesture.css') + read('drill.css') + read('return.css'),
         'menu': read('menu.html'),
         'scoutHtml': read('scout.html'),
         'badges': read('badges.html') + read('specimens.html'),

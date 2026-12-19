@@ -136,6 +136,10 @@ main.watching #act:after{border-color:#e6ffff88}
 <footer>
 <div id="copy"><div id="brief"><span id="tag"></span><span id="step"></span></div>
 <div id="state" aria-live="polite">愛南の港</div><div id="meter"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="11" r="8"/><circle cx="10" cy="11" r="4"/><path d="m10 11 8 7"/><circle cx="19" cy="19" r="2"/></svg><div id="bar"></div></div><div id="escape"><svg class="gaugeIcon" viewBox="0 0 24 24" aria-hidden="true"><path d="M22 12q-8-10-16-2L1 7v10l5-3q8 8 16-2Z"/><path d="M16 11h.2"/></svg><div id="runaway"></div></div><div id="note">海を準備しています…</div><div id="resultOffset" hidden></div><div id="milestone" hidden></div>
+<button id="retryLesson" hidden>
+<svg viewBox="0 0 30 30" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true">
+ <path d="M6 10a11 11 0 1 1-1 8M1 7l4 5 6-2"/><path d="M14 11v10l8-5z" fill="#ffe6a0" stroke="none"/>
+</svg><span id="lessonText"></span></button>
 <div id="alt" hidden>
 <button class="sub" id="wait" aria-label="待つ" title="待つ"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M7 5V17M15 5V17"/></svg><span>待つ</span></button>
 <button class="sub" id="twitch" aria-label="ちょい巻き" title="ちょい巻き"><svg viewBox="0 0 22 22" stroke="currentColor" stroke-width="2" fill="none"><path d="M17 11a7 7 0 1 1-7-7h5M12 1l4 3-4 4"/><circle cx="10" cy="11" r="2"/></svg><span>ちょい巻き</span></button>
@@ -154,15 +158,16 @@ main.watching #act:after{border-color:#e6ffff88}
 <svg id="retryIcon" viewBox="0 0 40 34" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M9 12a12 12 0 1 1 0 12M9 4v9h9"/></svg>
 <span id="acttext">投げる</span><span id="verb">長押し</span></button></footer>
 </main>
+<dialog id="intermission" aria-label="一時停止"><button autofocus id="continueGame"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16l13-8Z" fill="currentColor"/></svg>続きを遊ぶ</button></dialog>
 <dialog id="guide" aria-labelledby="guideHeading">
  <div class="guideTop"><h2 id="guideHeading">遊び方と設定</h2><button id="guideClose" aria-label="閉じる">×</button></div>
  <div class="guideBody">
   <details open><summary>釣りの流れ</summary>
    <p>「投げる」を長押しし、狙う距離で離します。桟橋から12 mにアジ、33 mにサバ、69 mにマダイ。指を左右に動かすと方向が変わります。</p>
-   <p>着水したら「巻く」を半秒ほど押して離します。Ⅱ は待つ、丸い矢印はちょい巻き。動きがなければもう一度。仕掛けはメニューの「回収」で戻せます。</p>
+   <p>着水したら「巻く」を半秒ほど押して離します。Ⅱ は待つ、丸い矢印はちょい巻き。動きがなければもう一度。仕掛けはメニューの「回収」で戻せます。「沖を見直す」で前の着水点（白い輪と朱色の点）を見ながら次の狙いを決められます。</p>
    <p>サバは横切る銀色の筋が目印。少し先へ投げ、仕掛けを短く引いて止めます。</p>
    <p>アジは軽く3回、サバは左右に2回、マダイは深く1回。ウキの赤い先が残るうちは待ちましょう。赤が消え、竿がしなったら、水面か右下の竿をタップ。</p>
-   <p>港のメニューから「アタリの練習」で好きな魚を選べます。「おまかせ」はどの魚が来るかを動きと音から予想してみてください。</p>
+   <p>港のメニューにある「アタリ・ファイトの練習」で魚を選びます。逃したときは「もう一投」の隣から、同じ魚で失敗した場面だけ練習できます。「おまかせ」はどの魚が来るかを動きと音から予想してみてください。</p>
    <p>掛かったら「巻く」をタップするか下へスワイプ。竿が引かれSTOPが出たら早めに指を離します。魚が静まった直後の一巻きがチャンス。青は巻き取り、赤は魚の逃走です。</p>
   </details>
   <details id="scopeGuide"><summary>双眼鏡で沖を見る</summary>

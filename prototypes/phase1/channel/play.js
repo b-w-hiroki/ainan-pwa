@@ -8,7 +8,7 @@ class GameScene{
   this.book=saved.book;this.kit=saved.kit;this.saveStatus=saved.status
   this.spot=0;this.score=Journal.total(this.book);this.throws=this.book.throws;this.reset()}
  reset(){
-  this.grew=false;this.report=null;this.deviation=null;this.castDist=0;this.warnUntil=0
+  this.departure=null;this.grew=false;this.report=null;this.deviation=null;this.castDist=0;this.warnUntil=0
   if(this.score>=21)this.kit.trial=false
   if(this.plan)this.plan.rate=Growth.stats(this.score,this.kit,this.plan.d).rate
   this.aim=0;this.b=null;this.drawReel=48;this.drawX=this.drawY=undefined
@@ -30,6 +30,7 @@ class GameScene{
  _beginRetrieveBite(f){this.target=f;this.phase='bite';this.age=0;this.retrieveState.slowHeld=false}
  finish(win,why){
   if(this.phase==='result')return
+  if(!win&&this.target)this.departure={reel:this.drawReel,x:this.drawX,y:this.drawY,now:this.time.now}
   this.endAge=this.age;this.fromPhase=this.phase;this.phase='result';this.age=0;this.win=win;this.reason=why
   if(win){this.score++;this.grew=this.score%3===0}
   if(this.castDist>=8&&(!win||this.target)){

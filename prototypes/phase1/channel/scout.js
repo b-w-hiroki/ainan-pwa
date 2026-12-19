@@ -1,35 +1,43 @@
 // One provisional mark for both instruments. Editing never mutates the committed mark.
-const scout={open:false,mode:'drone',zoom:2,draft:null,drag:null,spot:0,fishies:[]}
+const scout={open:false,review:null,mode:'drone',zoom:2,draft:null,drag:null,spot:0,fishies:[]}
 function scoutDetails(expanded){
  scout.drag=null
  $('scPanel').hidden=!expanded
  $('scDetails').setAttribute('aria-expanded',String(expanded))
 }
-function openScout(){
- if(!ready||g.phase!=='cast'||g.held||ptr!==null||dialog.open||$('logbook').open)return
+function openScout(review=false){
+ const revisit=review===true
+ if(!ready||scout.open||g.held||ptr!==null||overlayOpen())return
+ if(revisit?(g.phase!=='result'||g.fromPhase!=='retrieve'||g.practice||g.win):g.phase!=='cast')return
  scoutDetails(false)
  scout.open=true;scout.mode='drone';scout.zoom=2;scout.drag=null
- scout.spot=g.spot;scout.fishies=g.fishies
- scout.draft=g.plan?{...g.plan}:Aim6.select(60,0,Growth.stats(g.score,g.kit,60).rate)
+ scout.spot=g.spot;scout.fishies=revisit?Spots.fish(g.spot):g.fishies
+ const rate=Growth.stats(g.score,g.kit,60).rate
+ scout.review=revisit?{d:g.castDist,theta:g.angle,rate}:null
+ scout.draft=revisit?Aim6.select(g.castDist,g.angle,rate):g.plan?{...g.plan}:Aim6.select(60,0,rate)
+ $('gearScout').hidden=revisit
+ $('previousSplash').hidden=!revisit
+ $('leave').setAttribute('aria-label',revisit?'変更せず結果に戻る':'変更せず港に戻る')
  render()
 }
 function closeScout(accept){
  if(!scout.open)return
  if(accept){
   if(!Spots.reachable(scout.draft))return
-  if(g.spot!==scout.spot){
+  if(scout.review){g.spot=scout.spot;g.reset();g.lastMark=null}
+  else if(g.spot!==scout.spot){
    g.spot=scout.spot;g.fishies=scout.fishies;g.lastMark=null
   }
   g.plan={...scout.draft};g.aim=0;g.power=.55
  }
  scoutDetails(false)
- scout.open=false;scout.drag=null;render()
+ scout.open=false;scout.review=null;scout.drag=null;render()
 }
 function switchStance(){
  if(!scout.open||scout.drag||dialog.open||$('gearDialog').open)return
  const to=1-scout.spot
  scout.draft=Spots.convert(scout.draft,scout.spot,to)
- scout.spot=to;scout.fishies=to===g.spot?g.fishies:Spots.fish(to)
+ scout.spot=to;scout.fishies=to===g.spot&&!scout.review?g.fishies:Spots.fish(to)
  render()
 }
 function switchView(mode){
@@ -128,7 +136,7 @@ function updateScoutChrome(){
  $('farWave').disabled=!nearestWave(1)
 }
 function wireScout(){
- $('survey').onclick=openScout
+ $('survey').onclick=()=>openScout()
  $('stance').onclick=switchStance
  $('scDetails').onclick=()=>{scoutDetails($('scPanel').hidden);render()}
  $('nearWave').onclick=()=>jumpWave(-1);$('farWave').onclick=()=>jumpWave(1)
@@ -345,6 +353,7 @@ function droneWater(L,p,t,still){
  fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233caf')
  c.fillStyle=fade;c.fillRect(0,y2-22,390,viewHeight-y2+22)
  markField(p,loc,6)
+ lastSplash(loc)
  // Draw one range tag, always on the open side of the landing ring.
  const font=cap(16*L.k,8,17),side=xx>195?-1:1
  const fy=cap(yy,y1+font,y2-font)
@@ -389,6 +398,7 @@ function lensWater(L,p,t,still){
   line(195+(r-15)*sign,cy,195+(edge+15)*sign,cy,'#f1ffff95',.85)
  }
  markField(p,loc,9)
+ lastSplash(loc)
  const txt=p.d.toFixed(1)+' m'
  scopeType(txt,195,cy-r*.67,cap(.126*r,8,20),'#fffce3','center','Georgia,serif')
  // Angular scale is converted back to metres for the active magnification.

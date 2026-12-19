@@ -12,7 +12,7 @@ function camera(scene,h,still=false){
  const cast=phase==='cast',air=phase==='flight',result=phase==='result',fight=phase==='fight'||result&&scene.fromPhase==='fight'
  const u=cast?0:air?cap((a-158)/(scene.duration-158)):1
  const traveled=u*(1.17-.17*u)
- const fade=result?1-(scene.win?smooth((a-345)/540):smooth(a/1120)):1
+ const fade=result?1-(scene.win?smooth((a-345)/540):smooth((a-(scene.fromPhase==='retrieve'?0:320))/1120)):1
  const zoomIn=cast||air?0:phase==='retrieve'?smooth(a/460):result&&scene.fromPhase==='retrieve'?smooth(scene.endAge/460):1
  const range=cast?0:scene.castDist
  const fighting=fight?smooth((scene.drawReel-48)/52):0

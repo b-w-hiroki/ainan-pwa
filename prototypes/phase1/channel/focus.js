@@ -1,7 +1,7 @@
 // Only the explicit detail switch affects the fishing HUD. It never enters the journal.
 function detailed(){return !g.practice&&!!$('detailToggle').checked}
 function overlayOpen(){
- return dialog.open||$('quickMenu').open||$('gearDialog').open||$('logbook').open
+ return $('intermission').open||dialog.open||$('quickMenu').open||$('gearDialog').open||$('logbook').open
 }
 function setFocusHUD(phase,castHeld,result,show){
  const app=$('app'),menu=$('menuToggle')
