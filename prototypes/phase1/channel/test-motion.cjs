@@ -104,3 +104,22 @@ for(let d of [8,72])for(let relaxed of [false,true]){
  for(let j=0;j<1040;j+=16){const shot=paint();ok(shot.x,shot.y);advance(16)}
 }
 console.log('Winning transition: 8m and 72m, normal and reduced')
+
+// Sample close, transitional and distant casts at multiple points in the
+// real strike window. Motion and reduced-motion modes must agree at hook.
+let handoffs=0,tipError=0
+for(const h of [180,425,680,790])for(const still of [false,true])
+ for(const aim of [-18,0,18])for(const d of [8,10,12,14,16,25,40,72])
+ for(const a of [0,90,180,540,920]){
+  launch(d,aim);advance(g.duration+640)
+  g.target=g.fishies[d<20?0:4];g.phase='hit';g.age=a
+  const t=g.time.now*.001,m=camera(g,h,still),loaded=rodPose(m,h,'hit',a,t,false,null)
+  assert(loaded.tx>0&&loaded.tx<390&&loaded.ty>0&&loaded.ty<h)
+  g.hook()
+  const start=camera(g,h,still),mo=fightMotion(g,start,t,0,h,false)
+  const lift=rodPose(start,h,g.phase,g.age,t,false,mo)
+  tipError=Math.max(tipError,Math.hypot(loaded.tx-lift.tx,loaded.ty-lift.ty))
+  handoffs++
+ }
+assert(tipError<1e-6)
+console.log('Tip position across hook',handoffs,'cases, maximum discrepancy',tipError)

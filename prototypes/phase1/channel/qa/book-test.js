@@ -120,6 +120,23 @@
   }
   check(pressed('[data-focus="journal"]'),'journal is the main topic')
   await Promise.all(shots.map(decode))
+  await Promise.all(list('#listen img').map(decode))
+  check(list('#listen img').length===2&&q('#takeImage').src===shots[5].src,'take samples')
+  const played=[]
+  window.AudioContext=class {
+    get state(){return 'running'}
+    createBuffer(ch,n,hz){
+      const data=new Float32Array(n)
+      return {data,hz,getChannelData:()=>data}
+    }
+    createBufferSource(){return {connect(){},stop(){},start(){played.push(this.buffer)}}}
+  }
+  tap('#listenNibble');tap('#listenHit')
+  check(played.length===2&&played[0].hz===48000&&played[1].hz===48000,'guide playback')
+  for(const [buf,name,slot,offset] of [[0,'nibble',0,0],[0,'nibble',3,25632],[1,'hit',0,0]]){
+    check(sounds.render(name,slot).every((v,i)=>played[buf].data[offset+i]===v),'guide sound mismatch')
+  }
+  checkLayout()
   for(const name of ['retrieve','success','journal']){
     tap('[data-focus="'+name+'"]')
     check(pressed('[data-focus="'+name+'"]')&&list('.focusTabs button[aria-pressed=true]').length===1,'topic selection '+name)
@@ -146,5 +163,5 @@
   tap('#close')
   check(!q('#viewer').open,'dialog did not close')
   window.scrollTo(0,0)
-  console.error('BOOK-OK',innerWidth,innerHeight,'layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 images, viewer')
+  console.error('BOOK-OK',innerWidth,innerHeight,'layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 3 chapters, 9 steps, matched audio, viewer')
 })().catch(e=>console.error('BOOK-FAIL',innerWidth,innerHeight,e.message))

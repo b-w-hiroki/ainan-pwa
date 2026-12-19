@@ -13,8 +13,8 @@ BASE = Path(__file__).resolve().parent
 CHAPTERS = [
     ('prepare', '波紋を探す', '双眼鏡で沖を見るか、そのまま投げてみましょう。ここでは名人の装いで夕映えの海を狙います。',
      [('ドローン', '広く見渡す'), ('望遠鏡', '魚影を確かめる'), ('黄色い輪', '着水する範囲')]),
-    ('read', '魚の反応を読む', '着水したら、魚が寄っているかを見て、巻くか待つかを決めます。',
-     [('魚が遠い', '巻いて移動'), ('反応なし', '少し巻く'), ('魚が寄る', '指を離す'), ('警戒', '動かさずに待つ')]),
+    ('read', '魚の反応を読む', '魚が寄ったら巻くのを止め、ウキの赤い先に注目します。右下の竿のマークは、前アタリも本アタリも同じです。',
+     [('魚が遠い', '巻いて移動'), ('魚が寄る', '指を離す'), ('赤が戻る', 'まだ待つ'), ('赤が消える', '水面をタップ')]),
     ('record', '釣果を残す', '狙いを決めて投げた回数と、そのうちの好投数を手帖で比べます。釣れなくても好投は記録されます。',
      [('釣果', 'アジとマダイの数'), ('好投', '狙いから1 m以内'), ('最小ずれ', '狙いに最も近い一投'), ('履歴', '直近5投の着水')])
 ]
@@ -24,7 +24,7 @@ SHOTS = [
     ('watch', '沖に狙いを定める', '「手前」「沖へ」で波紋を選び、「ここを狙う」で港に戻る。', '右上の調整ボタンで距離、ブレ、装備を確認。'),
     ('cast', '中央で指を離す', '「投げる」を長押し。左右に指を動かし、目安が中央に来たら離す。', '狙いを外すには港で「解除」。'),
     ('retrieve', '巻いてから止める', '「巻く」を半秒ほど押して離す。魚が寄ったら、そのまま待つ。', '縦線2本は「待つ」、回転矢印は「ちょい巻き」。'),
-    ('bite', '深い沈みを待つ', '小さな引きが2回。まだ押さず、ウキが大きく沈むのを待つ。', '沈んだ瞬間に「合わせる」か水面をタップ。'),
+    ('bite', '赤い先が消えたら', '小さな引きは2回見送る。竿がしなり、白い引き波が残ったら水面か右下の竿をタップ。', '短い音が2回、続いて深い水音と糸鳴り。'),
     ('fight', '暴れたら手を止める', '「巻く」をタップし、STOPで手を離す。静まったらすぐに一巻き。', '青は巻き取り、赤は魚の逃走。'),
     ('success', '結果を確かめる', '釣果を確認する。記念写真の衣装と背景は固定。', '「もう一投」で同じ狙いを引き継げる。'),
     ('journal', '手帖をひらく', '港か結果画面のメニューで「手帖」を開き、投げ直したい一投を選ぶ。', '「この狙いで港へ」で同じ地点を狙える。')
@@ -73,7 +73,16 @@ def figures(folder, preview, standalone):
    </button>
    <div class="directions"><p>{caption}</p><p>{cue}</p></div>
   </figure>''')
-        chapters.append(''.join(markup) + '\n </div>\n</article>')
+        markup.append('\n </div>')
+        if anchor == 'read' and not preview:
+            first = photo(folder/'nibble.jpg', standalone)
+            markup.append(f'''
+ <div class="listen" id="listen">
+  <div><h3>音を聞き分ける</h3><p id="listenHelp" role="status">写真を押すと、ゲームと同じ音が鳴ります。</p></div>
+  <button id="listenNibble" type="button"><img alt="赤い先が残る" src="{first}"><span>▶　前アタリ</span>まだ待つ</button>
+  <button id="listenHit" type="button"><img id="takeImage" alt="竿がしなり白い波が広がる"><span>▶　本アタリ</span>水面をタップ</button>
+ </div>''')
+        chapters.append(''.join(markup) + '\n</article>')
     return ''.join(chapters)
 
 
@@ -83,6 +92,7 @@ def build(folder, preview=False, standalone=True):
     return (HTML
             .replace('@LOGO@', logo)
             .replace('@BADGES@', (BASE/'badges.html').read_text(encoding='utf-8'))
+            .replace('@SOUND@', (BASE/'sound5.js').read_text(encoding='utf-8'))
             .replace('@GROWTH@', (BASE/'growth.js').read_text(encoding='utf-8'))
             .replace('@AIM@', (BASE/'aim.js').read_text(encoding='utf-8'))
             .replace('@SEA@', photo(BASE/'qa/aerial.jpg', standalone))
@@ -467,6 +477,21 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  .spec{padding:18px 0}
  .rules{grid-template-columns:1fr 1fr}
 }
+.listen{grid-column:1/-1;display:grid;grid-template-columns:1fr 1.15fr 1.15fr;gap:16px;margin-top:26px;padding:22px;background:#05314a;border-radius:18px;color:white;align-items:center}
+.listen p{font-size:14px;margin-top:9px;color:#cff4f3}
+.listen button{background:#fffdf6;border-radius:12px;overflow:hidden;color:var(--ink);font-size:14px;padding-bottom:10px}
+.listen button:active{opacity:.8}
+.listen img{display:block;width:100%;height:130px;object-fit:cover;object-position:center 39%;margin-bottom:10px}
+.listen span{display:block;font-size:15px;color:var(--sea);margin-bottom:4px}
+.listen button:focus-visible{outline:3px solid #ffdc7b}
+#read{row-gap:0}
+@media(max-width:760px){
+ .listen{grid-template-columns:1fr 1fr;gap:12px;padding:16px}
+ .listen>div{grid-column:1/-1}
+ .listen img{height:clamp(80px,24vw,135px)}
+ .listen span{font-size:14px}
+ .listen button{font-size:13px}
+}
 </style>
 </head>
 <body id="top">
@@ -677,13 +702,14 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 10</span><a href="#top">先頭へ ↑</a></div></footer>
+<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 11</span><a href="#top">先頭へ ↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="caption">
  <div class="dialogBar"><button id="prev" type="button" aria-label="前の画面">‹</button><div id="caption" aria-live="polite"></div><button id="forward" type="button" aria-label="次の画面">›</button><button type="button" id="close" aria-label="閉じる" autofocus>×</button></div>
  <img id="large" alt="">
 </dialog>
 <script>
 @GROWTH@
+@SOUND@
 ;(()=>{
 'use strict'
 const {PI:pi,cos,sin}=Math,cap=(value,a=0,b=1)=>Math.min(b,Math.max(a,value))
@@ -691,6 +717,31 @@ const {PI:pi,cos,sin}=Math,cap=(value,a=0,b=1)=>Math.min(b,Math.max(a,value))
 const by=id=>document.getElementById(id), all=selector=>[...document.querySelectorAll(selector)]
 const out=(id,text)=>{by(id).textContent=text}
 const active=(node,flag)=>node.setAttribute('aria-pressed',String(flag))
+// Render directly from the in-game samples, including the 534 ms gap.
+// Replacing the source prevents overlapping cues during rapid comparison.
+if(by('listen')){
+ by('takeImage').src=by('step-bite').querySelector('img').src
+ let ctx,voice
+ const listen=async early=>{
+  const tip=by('listenHelp')
+  try{
+   if(!ctx)ctx=new AudioContext()
+   if(ctx.state!=='running')await ctx.resume()
+   if(voice)voice.stop()
+   const samples=early?sounds.render('nibble',0):sounds.render('hit')
+   const second=early?sounds.render('nibble',3):null
+   const offset=Math.round(.534*sounds.rate)
+   const b=ctx.createBuffer(1,early?offset+second.length:samples.length,sounds.rate)
+   b.getChannelData(0).set(samples)
+   if(early)b.getChannelData(0).set(second,offset)
+   voice=ctx.createBufferSource()
+   voice.buffer=b;voice.connect(ctx.destination);voice.start()
+   tip.textContent=early?'軽い音が2回。赤い先は水面に残ります。':'深い水音の直後に糸が鳴ります。水面をタップ。'
+  }catch{tip.textContent='音が再生できません。赤い先が消えたら水面をタップ。'}
+ }
+ by('listenNibble').onclick=()=>listen(true)
+ by('listenHit').onclick=()=>listen(false)
+}
 const presets=[
  {count:0,rod:1,level:1,cap:false,bag:false},
  {count:12,rod:1,level:3,cap:true,bag:false},

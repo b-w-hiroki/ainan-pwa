@@ -134,9 +134,9 @@ function render(){
   }
   btn='巻く';verb='長押し'
  }else if(bite){
-  tag=zone(m.dist);step=m.dist.toFixed(1)+' m';title='コツ、コツ…';sub='大きく沈んだらタップ'
+  tag=zone(m.dist);step=m.dist.toFixed(1)+' m';title='コツ、コツ…';sub='赤い先が消えたら水面をタップ';btn='合わせる'
  }else if(hit){
-  tag='本アタリ';title='竿を上げよう';sub='水面でも合わせられます'
+  tag='本アタリ';title='竿を上げよう';sub='糸が張っている間に水面をタップ'
   btn='合わせる';verb='タップ';value=100-age*f.fishDef.stamina/12
  }else if(fight){
   tag=f.fishDef.name;step=m.dist.toFixed(1)+' m'
@@ -182,8 +182,9 @@ function render(){
  $('bar').style.width=cap(value,0,100)+'%'
  if(fight)$('runaway').style.width=cap(b.escape,0,100)+'%'
  setFocusHUD(p,cast&&g.held,res,show)
- $('patience').hidden=!bite
- act.hidden=air||bite;act.disabled=air||bite||ret&&age<240||res&&age<950
+ app.classList.toggle('reading',bite||hit)
+ $('patience').hidden=!bite||!detailed()
+ act.hidden=air||bite&&detailed();act.disabled=air||bite||ret&&age<240||res&&age<950
  return paint()
 }
 function frame(t){let dt=Math.min(100,t-last);last=t;if(!overlayOpen()&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}

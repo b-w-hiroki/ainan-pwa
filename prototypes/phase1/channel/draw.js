@@ -85,10 +85,10 @@ function sea(m,t,h){
  c.globalAlpha=1
 }
 function floatBody(x,y,t,m,dip,air,hit,po){
- const waiting=g.phase==="cast"||air&&g.age<158,tug=g.phase==="bite"?biteMotion(g.age):null
+ const waiting=g.phase==="cast"||air&&g.age<158,tug=g.phase==="bite"?biteMotion(g.age):hit?takeMotion(g.age,m.still):null
  c.save();c.translate(x,y)
  const k=(waiting?po.zoom*.72:air?mix(.72*po.zoom,1.08,smooth(m.flight/.19)):1.12+.47*m.zoomIn)*cap(H/500,.87,1)
- if(!air){
+ if(!air&&!hit){
   ellipse(0,1,16,4,'#03365e73')
   for(let i=0;i<3;i++){
    let u=(t*.62+i/3)%1
@@ -121,7 +121,8 @@ function floatBody(x,y,t,m,dip,air,hit,po){
  ellipse(-1.9,-15,1.05,2.5,'#fff0d9');line(-5.55,-6,5.55,-6,'#122f45',1.8)
  line(-5.2,-4,5.2,-4,'#ffbe40',1.35)
  c.restore()
- if(!air){curve(-11,0,0,3,11,0,'#fff',1.8);if(tug)surfaceTug(0,0,g.age,m.still);if(hit)spray(0,0,g.age/500,64)}
+ if(hit)takeWake(g.age,m.still,tug)
+ else if(!air){curve(-11,0,0,3,11,0,'#fff',1.8);if(tug)surfaceTug(0,0,g.age,m.still)}
  c.restore()
 }
 function fishCue(f,m,h,t){
@@ -169,22 +170,16 @@ function target(po,h,t){
  poly([-6,-12,0,-10,6,-12,0,-3],'#ffdc5a')
  c.restore()
 }
-function notice(x,y,str,accent=false){
+function notice(x,y,str){
  c.save()
- c.font='bold '+(accent?25:14)+'px "Noto Sans CJK JP", sans-serif'
+ c.font='bold 14px "Noto Sans CJK JP", sans-serif'
  c.textAlign='center';c.textBaseline='middle'
  const w=c.measureText(str).width+28
  x=cap(x,w/2+5,385-w/2)
  c.translate(x,y)
- if(accent){
-  c.rotate(-.066)
-  poly([-w/2,-16,w/2+8,-20,w/2-2,-11,w/2,14,-w/2-6,18,-w/2+2,8],'#ffdf72')
-  c.fillStyle='#062e44'
- }else{
-  c.shadowColor='#023452';c.shadowBlur=5;c.shadowOffsetY=1.6
-  c.strokeStyle='#003f69a0';c.lineWidth=3.7;c.strokeText(str,0,0)
-  c.fillStyle='#fffce5'
- }
+ c.shadowColor='#023452';c.shadowBlur=5;c.shadowOffsetY=1.6
+ c.strokeStyle='#003f69a0';c.lineWidth=3.7;c.strokeText(str,0,0)
+ c.fillStyle='#fffce5'
  c.fillText(str,0,0)
  c.restore()
 }
@@ -224,7 +219,8 @@ function paint(){
  const po=rodPose(m,h,motionPhase,motionAge,t,angry,mo)
  c.save();c.lineCap='round';c.lineJoin='round'
  sea(m,t,h)
- let x=m.fx,y=m.fy
+ const take=p==='hit'?takeMotion(a,m.still):null
+ let x=m.fx+(take?take.dx:0),y=m.fy+(take?take.dy:0)
  if(air&&a<158){x=po.floatX;y=po.floatY}
  if(mo){x=mo.x;y=mo.y}
  const focus=g.fishies.reduce((a,b)=>a.interest>=b.interest?a:b)
@@ -234,16 +230,17 @@ function paint(){
   const baseX=fx
   fx+=sin(t*1.4+3*i)*5;fy+=cos(t*2+i)*3
   if(fx<-70||fx>460||fy<h*(air||cast?.33:.242)||fy>h+48)continue
-  const interested=q.interest>=20,large=q.fishDef.id==='tai',dir=interested?(x>baseX?1:-1):i%2?1:-1
+  const interested=q.interest>=20,large=q.fishDef.id==='tai',dir=interested?(m.fx>baseX?1:-1):i%2?1:-1
   let tilt=interested?Math.atan2(y-fy,Math.abs(x-fx))*dir*.7:.18*sin(t+i)
   let w=(large?88:70)*cap(.86*m.z,.52,1.2)
   if(p==='bite'||p==='hit'){
    const u=p==='hit'?1:smooth(a/312),peck=p==='hit'?1:biteMotion(a).pull
    fx=mix(fx,x-dir*(37-peck*8),u);fy=mix(fy,y+12-peck*6,u)
    tilt=mix(tilt,-.21*dir,u)
+   if(take){fy+=take.pull*10;tilt+=.38*dir*take.pull}
   }
   c.save()
-  fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9),tilt)
+  fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt)
   if(interested&&ret&&!m.still&&!q.spooked)pursuitWake(fx,fy,w,dir,tilt,t+i,q.interest/100)
   if(interested&&ret){let u=(t*1.37+i)%1;ellipse(fx,fy-6,9+u*15,2+u*5,'rgba(212,253,255,'+(.58*(1-u))+')',1.3)}
   c.restore()
@@ -262,10 +259,16 @@ function paint(){
   floatBody(po.floatX,po.floatY,t,m,0,true,false,po)
  }
  else if(!res){
-  const dip=air?0:p==='hit'?mix(0,65,smooth(a/152)):p==='bite'?biteMotion(a).dip:
+  const dip=air?0:take?take.dip:p==='bite'?biteMotion(a).dip:
       ret?1.5*sin(t*3)+13*Math.exp(-a/205)*sin(a*.023):0
   const opponent=fight?battling(x,y,t,a,h,angry,f.fishDef,mo):null
-  const attachX=fight?opponent.mouthX:x,attachY=fight?opponent.mouthY:y
+  // As the fish breaks the surface, move the line from its last contact
+  // on the water to the emerging jaw. Avoid jumping the full fish length.
+  let attachX=fight?opponent.mouthX:x,attachY=fight?opponent.mouthY:y
+  if(fight&&a<190){
+   const entry=takeMotion(g.strikeAge,m.still),lift=smooth(a/190)
+   attachX=mix(m.fx+entry.dx,attachX,lift);attachY=mix(m.fy+entry.dy,attachY,lift)
+  }
   leader(po,attachX,attachY,p,t,m,mo)
   if(fight){
    opponent.draw()
@@ -294,8 +297,7 @@ function paint(){
     }
    }
    floatBody(x,y,t,m,dip,air,p==='hit',po)
-   if(p==='hit')notice(x,Math.max(26,y-64),'今！',true)
-   else if(ret&&a<620&&detailed()){c.globalAlpha=1-smooth((a-390)/230);notice(x,y-90,g.plan?g.castDist.toFixed(1)+' m 着水　ずれ '+missText(g.deviation):powerM(g.power)+(g.landedClose?' m　魚のそばに着水':' m　着水'))}
+   if(ret&&a<620&&detailed()){c.globalAlpha=1-smooth((a-390)/230);notice(x,y-90,g.plan?g.castDist.toFixed(1)+' m 着水　ずれ '+missText(g.deviation):powerM(g.power)+(g.landedClose?' m　魚のそばに着水':' m　着水'))}
   }
  }
  if(res){

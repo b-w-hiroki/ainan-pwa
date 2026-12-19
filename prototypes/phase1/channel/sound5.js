@@ -3,8 +3,8 @@
 const sounds=(()=>{
  const rate=48000, tau=2*Math.PI
  const specs={
-  cast:[.38,.23],click:[.055,.094],splash:[.60,.33],nibble:[.125,.15],
-  hit:[.32,.42],hook:[.25,.31],reel:[.155,.18],rage:[.68,.34],
+  cast:[.38,.23],click:[.055,.094],splash:[.60,.33],nibble:[.105,.16],
+  hit:[.285,.43],hook:[.25,.31],reel:[.155,.18],rage:[.68,.34],
   opening:[.41,.23],win:[1.02,.32],lose:[.61,.22]
  }
  const slot=(name,d)=>['click','nibble','reel','rage'].includes(name)?(d|0)&3:0
@@ -72,14 +72,26 @@ const sounds=(()=>{
    case 'click':tick(0,1,detune);break
    case 'splash':wash(0,1,1.07);air(.073,.51,.38,100,1800,.24);drops(.18,.28,15,.6,1.32);break
    case 'nibble':
-    mode(0,.049,.10,479*detune,555*detune)
-    mode(.002,.071,.065,1053*detune,880*detune)
-    air(.001,.042,.26,450,3900)
-    drops(.012,.036,3,.39,1.35);break
+    // Hollow float taps. The deeper second dip (slot 3) carries a little more water.
+    air(0,.018,.31,1100,5200)
+    mode(0,.040,.15,926/detune,809/detune)
+    mode(0,.023,.073,1984/detune,1916/detune)
+    air(.004,.046,.18+.047*v,540,2600,.09)
+    mode(.013,.041+.011*v,.056+.011*v,638/detune,958/detune,.002)
+    break
    case 'hit':
-    air(0,.19,.46,640,4600)
-    mode(.003,.138,.25,325,136);mode(.007,.16,.20,660,996)
-    drops(.009,.092,12,1,1.13);tick(.002,.87,1.23);break
+    // Immediate gulp, then a taut line. Keep an audible upper partial on small speakers.
+    air(0,.117,.71,370,3100,.025,2.8)
+    mode(0,.116,.32,318,106)
+    mode(.001,.084,.165,637,220)
+    air(.006,.215,1.12,135,1170,.125,2.7)
+    mode(.023,.072,.101,401,645,.004)
+    drops(.027,.092,9,.71,.92)
+    air(.038,.138,.30,1300,4700,.09)
+    mode(.039,.236,.131,486,563,.004)
+    mode(.039,.151,.080,975,1129,.003)
+    mode(.039,.098,.032,1483,1704,.002)
+    break
    case 'hook':
     air(0,.187,1.1,290,3560,.18);tick(.026,1.14,.75)
     mode(.03,.205,.154,193,279);mode(.034,.127,.065,911,1407)

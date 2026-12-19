@@ -16,7 +16,9 @@ window.paused=true
  }
  const advance=ms=>{while(ms>0){let dt=Math.min(ms,10);g.step(dt);ms-=dt}render()}
  const three=['act','menuToggle','survey']
- const wait=ms=>new Promise(ok=>setTimeout(ok,ms))
+ // Sample animation frames so a busy compositor cannot turn a fixed
+ // timeout into a false pass during pause or a false failure on resume.
+ const twoFrames=()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok)))
  async function run(){
   $('sounding').checked=false
   Math.random=()=>.34
@@ -55,19 +57,19 @@ window.paused=true
   g.slow();advance(500);g.stop('up')
   for(let n=0;n<1000&&g.phase==='retrieve';n++)g.step(10);render()
   check(g.phase==='bite','fish did not approach')
-  expect('patience','copy act wait')
+  expect('act liftIcon','copy patience wait dialRing')
   for(let n=0;n<240&&g.phase==='bite';n++)g.step(10);render()
   check(g.phase==='hit','no strike')
-  expect('act dialRing','copy patience')
+  expect('act liftIcon','copy patience dialRing strikeIcon')
   tap('menuToggle')
   const age=g.age,clock=g.time.now
   window.paused=false
-  await wait(170)
+  await twoFrames()
   check(g.age===age&&g.time.now===clock&&g.phase==='hit','menu consumed strike time')
   canvas.onpointerdown()
   check(g.phase==='hit','tap through menu')
   tap('resume')
-  await wait(130)
+  await twoFrames()
   window.paused=true
   check(g.time.now>clock&&g.phase==='hit','clock did not resume')
   canvas.onpointerdown();advance(200)

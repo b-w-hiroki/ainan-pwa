@@ -59,7 +59,7 @@ class GameScene{
  }
  stop(cause){if(this.phase!=='retrieve')return;if(this.mode==='A')this._stopSlowRetrieve();else release(this,{cause,owner:true,moved:this.y>this.startY})}
  slow(){if(this.phase==='retrieve'&&this.age>=240){this.startY=this.y;this._startSlowRetrieve()}}
- hook(){if(this.phase!=='hit')return;this.phase='fight';this.age=0;this.tick=0;this.last=-500;this.b=createBattleState(this.target.fishDef,{pullPower:1});this.b.nextRageAt=this.time.now+1800}
+ hook(){if(this.phase!=='hit')return;this.strikeAge=this.age;this.phase='fight';this.age=0;this.tick=0;this.last=-500;this.b=createBattleState(this.target.fishDef,{pullPower:1});this.b.nextRageAt=this.time.now+1800}
  reel(){if(this.phase!=='fight'||this.age-this.last<220)return false;this.last=this.age;let v=applySwipe(this.b,this.b.isRaging,this.time.now);if(v===8)this.bonus=true;this.out(v===0);return true}
  out(bad){let o=battleOutcome(this.b);if(o)this.finish(o==='caught',o==='caught'?(this.bonus?'暴れた直後の一巻きが効いた！':'最後まで巻き切った！'):bad?'暴れている間に巻いた。次は待とう':'魚に走られた。静かな間に巻こう')}
  step(ms){

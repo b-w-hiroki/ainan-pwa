@@ -563,6 +563,18 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
 @supports(height:100dvh){
  #quickMenu,#guide{max-height:calc(100dvh - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom))}
 }
+/* Same thumb target throughout the two little dips and the sustained take.
+   Only the water, tackle and sound should mark the instant to strike. */
+#app:not(.detailed).reading #act{
+ opacity:1;appearance:none;-webkit-appearance:none;
+ background:#022d456b;color:#f2ffff;border:1px solid #d0f4ff95;
+ box-shadow:0 2px 5px #03284030;cursor:pointer;
+ width:68px;height:68px;right:calc(var(--dial) / 2 - 34px);bottom:calc(var(--dial) / 2 - 34px)
+}
+#app:not(.detailed).reading #act:before,#app:not(.detailed).reading #act:after,
+#app:not(.detailed).reading #act #dialRing,#app:not(.detailed).reading #act #strikeIcon{display:none}
+#app:not(.detailed).reading #act #liftIcon{display:block;width:38px;height:34px;margin:0}
+#app:not(.detailed).reading #acttext{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 
 </style>
 <svg aria-hidden="true" width="0" height="0" style="position:absolute;overflow:hidden" xmlns="http://www.w3.org/2000/svg"><defs>
@@ -890,6 +902,10 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
 <svg id="castIcon" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round"><path d="M5 30Q11 10 28 4" stroke-width="3"/><path d="M5 30L7 24" stroke-width="5"/><path d="M13 18Q18 15 20 9M20 9Q25 8 28 4Q33 6 31 19" stroke-width="1.4"/><circle cx="12" cy="25" r="3.8" stroke-width="2.5"/><path d="M31 16v12" stroke-width="1.5"/><ellipse cx="31" cy="22" rx="3" ry="4.5" fill="#f25b35" stroke-width="1.7"/></svg>
 <svg id="reelIcon" viewBox="0 0 40 34" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><circle cx="17" cy="16" r="12"/><circle cx="17" cy="16" r="7"/><path d="M10 27l-4 4m19-24 6-5"/><g id="spool"><path d="M17 16l11 5"/><circle cx="28" cy="21" r="3.2" fill="currentColor"/></g></svg>
 <svg id="pauseIcon" viewBox="0 0 40 34" stroke="currentColor" stroke-width="6" stroke-linecap="round"><path d="M14 8V26M26 8V26"/></svg>
+<svg id="liftIcon" viewBox="0 0 40 36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M4 32L9 25" stroke-width="4.3"/><path d="M9 25Q22 3 34 11Q37 13 36 18"/><circle cx="14" cy="26" r="3.3"/>
+ <path d="M27 32V19M22 24L27 19L32 24" stroke="#ffe099" stroke-width="2.7"/>
+</svg>
 <svg id="strikeIcon" viewBox="0 0 40 34" fill="currentColor"><path d="M21 1L8 20H18L15 33L32 12H22L27 1Z"/></svg>
 <svg id="retryIcon" viewBox="0 0 40 34" stroke="currentColor" stroke-width="3" stroke-linecap="round" fill="none"><path d="M9 12a12 12 0 1 1 0 12M9 4v9h9"/></svg>
 <span id="acttext">投げる</span><span id="verb">長押し</span></button></footer>
@@ -900,7 +916,8 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
   <details open><summary>釣りの流れ</summary>
    <p>「投げる」を長押しし、狙う距離で離します。8〜12 mにアジ、69 m付近にマダイ。指を左右に動かすと方向が変わります。</p>
    <p>着水したら「巻く」を半秒ほど押して離します。Ⅱ は待つ、丸い矢印はちょい巻き。動きがなければもう一度。仕掛けはメニューの「回収」で戻せます。</p>
-   <p>小さな引きは2回見送り、大きく沈んだら「今！」で水面をタップ。掛かったら「巻く」をタップするか下へスワイプ。STOPで手を離し、静まったら再開。青は巻き取り、赤は魚の逃走です。</p>
+   <p>ウキの赤い先が戻るうちは待ちます。赤が消え、竿がしなって白い引き波が走ったら、水面か右下の竿をタップ。音を出すと、短い「コツ、コツ」の後に深い水音と糸の鳴る音がします。</p>
+   <p>掛かったら「巻く」をタップするか下へスワイプ。STOPで手を離し、静まったら再開。青は巻き取り、赤は魚の逃走です。</p>
   </details>
   <details id="scopeGuide"><summary>双眼鏡で沖を見る</summary>
    <p>波紋をタップするか手前・沖へ移動して狙いを選びます。望遠鏡は2倍と4倍。水面をなぞると細かく動かせます。「詳細」でブレと装備を確認できます。</p>
@@ -945,7 +962,7 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
    <button id="again" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 8a9 9 0 1 1 0 9M4 2v6h6"/></svg>回収</button>
   </div>
   <div id="pauseHint"></div>
-  <label class="detailsRow"><span>詳しい表示<small>距離・ゲージ・操作のヒント</small></span><input type="checkbox" role="switch" id="detailToggle"></label>
+  <label class="detailsRow"><span>詳しい表示<small>距離・合わせの残り時間・操作のヒント</small></span><input type="checkbox" role="switch" id="detailToggle"></label>
   <button id="help">遊び方と設定<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <button id="resume">釣りに戻る</button>
  </div>
@@ -1629,7 +1646,7 @@ class GameScene{
  }
  stop(cause){if(this.phase!=='retrieve')return;if(this.mode==='A')this._stopSlowRetrieve();else release(this,{cause,owner:true,moved:this.y>this.startY})}
  slow(){if(this.phase==='retrieve'&&this.age>=240){this.startY=this.y;this._startSlowRetrieve()}}
- hook(){if(this.phase!=='hit')return;this.phase='fight';this.age=0;this.tick=0;this.last=-500;this.b=createBattleState(this.target.fishDef,{pullPower:1});this.b.nextRageAt=this.time.now+1800}
+ hook(){if(this.phase!=='hit')return;this.strikeAge=this.age;this.phase='fight';this.age=0;this.tick=0;this.last=-500;this.b=createBattleState(this.target.fishDef,{pullPower:1});this.b.nextRageAt=this.time.now+1800}
  reel(){if(this.phase!=='fight'||this.age-this.last<220)return false;this.last=this.age;let v=applySwipe(this.b,this.b.isRaging,this.time.now);if(v===8)this.bonus=true;this.out(v===0);return true}
  out(bad){let o=battleOutcome(this.b);if(o)this.finish(o==='caught',o==='caught'?(this.bonus?'暴れた直後の一巻きが効いた！':'最後まで巻き切った！'):bad?'暴れている間に巻いた。次は待とう':'魚に走られた。静かな間に巻こう')}
  step(ms){
@@ -1944,8 +1961,8 @@ const Aim6=(()=>{
 const sounds=(()=>{
  const rate=48000, tau=2*Math.PI
  const specs={
-  cast:[.38,.23],click:[.055,.094],splash:[.60,.33],nibble:[.125,.15],
-  hit:[.32,.42],hook:[.25,.31],reel:[.155,.18],rage:[.68,.34],
+  cast:[.38,.23],click:[.055,.094],splash:[.60,.33],nibble:[.105,.16],
+  hit:[.285,.43],hook:[.25,.31],reel:[.155,.18],rage:[.68,.34],
   opening:[.41,.23],win:[1.02,.32],lose:[.61,.22]
  }
  const slot=(name,d)=>['click','nibble','reel','rage'].includes(name)?(d|0)&3:0
@@ -2013,14 +2030,26 @@ const sounds=(()=>{
    case 'click':tick(0,1,detune);break
    case 'splash':wash(0,1,1.07);air(.073,.51,.38,100,1800,.24);drops(.18,.28,15,.6,1.32);break
    case 'nibble':
-    mode(0,.049,.10,479*detune,555*detune)
-    mode(.002,.071,.065,1053*detune,880*detune)
-    air(.001,.042,.26,450,3900)
-    drops(.012,.036,3,.39,1.35);break
+    // Hollow float taps. The deeper second dip (slot 3) carries a little more water.
+    air(0,.018,.31,1100,5200)
+    mode(0,.040,.15,926/detune,809/detune)
+    mode(0,.023,.073,1984/detune,1916/detune)
+    air(.004,.046,.18+.047*v,540,2600,.09)
+    mode(.013,.041+.011*v,.056+.011*v,638/detune,958/detune,.002)
+    break
    case 'hit':
-    air(0,.19,.46,640,4600)
-    mode(.003,.138,.25,325,136);mode(.007,.16,.20,660,996)
-    drops(.009,.092,12,1,1.13);tick(.002,.87,1.23);break
+    // Immediate gulp, then a taut line. Keep an audible upper partial on small speakers.
+    air(0,.117,.71,370,3100,.025,2.8)
+    mode(0,.116,.32,318,106)
+    mode(.001,.084,.165,637,220)
+    air(.006,.215,1.12,135,1170,.125,2.7)
+    mode(.023,.072,.101,401,645,.004)
+    drops(.027,.092,9,.71,.92)
+    air(.038,.138,.30,1300,4700,.09)
+    mode(.039,.236,.131,486,563,.004)
+    mode(.039,.151,.080,975,1129,.003)
+    mode(.039,.098,.032,1483,1704,.002)
+    break
    case 'hook':
     air(0,.187,1.1,290,3560,.18);tick(.026,1.14,.75)
     mode(.03,.205,.154,193,279);mode(.034,.127,.065,911,1407)
@@ -2521,6 +2550,52 @@ function biteMotion(age){
  const rebound=tug(398,65,111,2.6)+tug(1031,75,126,3)
  return {dip:one+two-rebound,roll:.011*(one-two),pull:one/24+two/28}
 }
+// All visible signs share the game's hit clock. The red stem clears the
+// surface even in the tallest view. The tip stays loaded until the player lifts.
+function takeMotion(age,still){
+ const fall=smooth(age/132),set=smooth(age/116)
+ const wobble=still?0:Math.exp(-age/320)*sin((age-82)*.032)
+ const pull=set*(.91+.21*wobble)
+ const drift=still?0:8*smooth(age/150)+23*smooth(age/960)
+ return {dip:64*fall,roll:.31*set,dx:drift,dy:-drift*.20,pull,taut:smooth(age/98)}
+}
+// Continue to project the bank-side tip at short range. Far offshore, as
+// the wrist leaves the frame, blend to the same rig in the left foreground.
+// Both projections use the same quadratic rod, line attachment and equipment.
+function waterRod(po,m,h,p,a,t,mo){
+ const nearX=m.X(83+(127*.68+135*cos(-.985))*anglerScale(h))
+ const framed=smooth((113-nearX)/90)
+ // Ease in from the frame edge even when the world-space wrist is a
+ // thousand pixels offshore. Start the transition during late flight.
+ const arrival=p==='flight'?smooth((m.flight-.79)/.38):p==='retrieve'?smooth(.21/.38+a/510):1
+ const view=framed*arrival*m.fade
+ const tug=p==='bite'?biteMotion(a):null,hit=p==='hit'?takeMotion(a,m.still):null
+ const lifting=mo?1-smooth(a/240):0
+ const held=lifting?takeMotion(g.strikeAge||0,m.still):null
+ const force=hit?hit.pull:tug?tug.pull*.29:mo?mix(mo.tension*.75,held?held.pull:0,lifting):0
+ const soft=m.still?.58:1
+ const sway=soft*(p==='retrieve'&&g.retrieveState.slowHeld?sin(t*12)*.12:sin(t*2)*.047)
+ const lift=mo?soft*(.38*mo.pull+.87*sin(pi*cap(a/300))):0
+ const flex=force-lift
+ const s=cap(h/480,.48,1)
+ // Near the pier the angler's hand stays attached. At longer range the
+ // hidden butt can be brought closer, keeping the last three guides visible.
+ const out=smooth(-po.hx/65)
+ const edge=mix(po.hx,-78,out),base=mix(po.hy,h*.73,out)
+ const endX=91+21*flex+8*sway
+ const endY=h*.45+s*(59*flex+28*sway)
+ const bendX=mix(edge,endX,.52)-s*(11+14*force)
+ const bendY=mix(base,endY,.50)-s*(21+53*force)
+ // Trim only the offscreen part of the line along its original ray.
+ const crop=po.tx<-120?(m.fx+120)/(m.fx-po.tx):1
+ const join=(key,to)=>{
+  const origin=key.endsWith('x')?m.fx:key.endsWith('y')?m.fy:po[key]
+  return mix(mix(origin,po[key],crop),to,view)
+ }
+ return {...po,hx:join('hx',edge),hy:join('hy',base),
+  bx:join('bx',bendX),by:join('by',bendY),tx:join('tx',endX),ty:join('ty',endY),
+  zoom:join('zoom',1.51*s),angle:join('angle',Math.atan2(endY-base,endX-edge))}
+}
 function rodPose(m,h,p,age,t,angry,mo){
  const sz=anglerScale(h), k=sz*.68,soft=m.still?.5:1
  const ox=83-159*k,oy=h*.90-394*k
@@ -2545,7 +2620,7 @@ function rodPose(m,h,p,age,t,angry,mo){
   sway=-.95*sin(pi*u)*soft+(.41*wind+.61*sin(wind*pi)+.16*sin(start*2.1)*soft)*(1-pos)
   length=45*(1-smooth((u-.22)/.78))
   trail=sin(u*pi)
- }else if(p==='fight'||p==='hit'){
+ }else if(p==='fight'){
   pose='FightMid';hx=252;hy=193
   let tension=mo?mo.tension:.6*smooth(age/140),pull=mo?mo.pull:0
   const snap=p==='fight'?Math.exp(-age/230)*sin(age*.016):0
@@ -2556,10 +2631,10 @@ function rodPose(m,h,p,age,t,angry,mo){
  else if(p!=='cast'){
   pose='Release';hx=286;hy=153
   let snap=p==='flight'?Math.exp(-(age-158)/139)*sin((age-158)*.025):0
-  let pull=p==='bite'?biteMotion(age).pull:0
+  const pull=p==='bite'?biteMotion(age).pull:p==='hit'?takeMotion(age,m.still).pull:0
   let turning=p==='retrieve'&&g.retrieveState.slowHeld
-  angle=-.985+soft*(snap*.29+pull*.12+(p==='flight'?0:.021*sin(t*2))+(turning?.044*sin(t*12):0))
-  flex=.08+.19*pull+.32*snap
+  angle=-.985+soft*(snap*.29+pull*(p==='hit'?.35:.085)+(p==='flight'?0:.021*sin(t*2))+(turning?.044*sin(t*12):0))
+  flex=.08+(p==='hit'?.56:.13)*pull+.32*snap
   if(turning)spin=13*t
  }
  const x0=ox+hx*k,y0=oy+hy*k, len=135*sz, ll=len*(1-.36*flex*flex)
@@ -2568,11 +2643,21 @@ function rodPose(m,h,p,age,t,angry,mo){
  const tipX=pinX??(x0+radius*cos(angle)),tipY=pinY??(y0+radius*sin(angle))
  if(pinX!==undefined)angle=Math.atan2(tipY-y0,tipX-x0)
  const tx=m.X(tipX),ty=m.Y(tipY)
- return {pose,ox,oy,k,hx:m.X(x0),hy:m.Y(y0),tx,ty,angle,
+ const po={pose,ox,oy,k,hx:m.X(x0),hy:m.Y(y0),tx,ty,angle,
    bx:m.X((x0+tipX)*.5+sin(angle)*flex*len*.52),
    by:m.Y((y0+tipY)*.5-cos(angle)*flex*len*.52),
    floatX:tx+sin(sway)*length*sz*m.z,floatY:ty+cos(sway)*length*sz*m.z,
    sway,spin,trail,zoom:sz*m.z}
+ if(p==='cast'||p==='result'||p==='flight'&&age<158)return po
+ const rig=waterRod(po,m,h,p,age,t,mo)
+ if(p==='fight'&&age<120){
+  // The sprite changes its grip as soon as the hook sets. Let the shaft
+  // follow from its loaded position without teleporting the near tip.
+  const loaded=rodPose(m,h,'hit',g.strikeAge||0,t-age*.001,false,null)
+  const u=smooth(age/120)
+  for(const key of ['bx','by','tx','ty'])rig[key]=mix(loaded[key],rig[key],u)
+ }
+ return rig
 }
 function drawActor(m,po,p,angry){
  const {pose,ox,oy,k,tx,ty,zoom:z}=po
@@ -2593,14 +2678,14 @@ function drawActor(m,po,p,angry){
 // One span follows the tip all the way to the mouth. Keep curvature perceptible in long shots.
 function leader(po,x,y,p,t,m,mo){
  const dx=x-po.tx,dy=y-po.ty,d=Math.hypot(dx,dy)
- const paid=p==='flight'&&g.age>=158, taut=p==='hit'||p==='fight'
- const slack=mo?1-mo.tension:taut?0:p==='bite'?1-biteMotion(g.age).pull:p==='retrieve'&&g.retrieveState.slowHeld?.27:1
+ const paid=p==='flight'&&g.age>=158, taut=p==='fight',take=p==='hit'?takeMotion(g.age,m.still):null
+ const slack=mo?(1-mo.tension)*smooth(g.age/190):take?1-take.taut:taut?0:p==='bite'?1-biteMotion(g.age).pull*.47:p==='retrieve'&&g.retrieveState.slowHeld?.27:1
  const scale=Math.min(1,240/Math.max(d,1)),z=m.still?.48:1
  const sag=Math.min(55,.14*d)*(taut?.54:1)*slack
  const lateral=p==='cast'?.42:paid?m.arc*(15*sin(t*11)+19)*z:taut?0:slack*6*sin(t*2)*z
  const mx=(po.tx+x)*.5+lateral,my=(po.ty+y)*.5+sag/scale
  const color=mo&&g.b.isRaging?'#ffe096':'#fffdf2'
- const width=mo?1.3+.89*mo.tension:p==='cast'?1:1.2
+ const width=mo?1.3+.89*mo.tension:take?1.2+.85*take.taut:p==='cast'?1:1.2
  curve(po.tx,po.ty,mx,my,x,y,'#04334c66',width+1.34)
  curve(po.tx,po.ty,mx,my,x,y,color,width)
 }
@@ -2618,6 +2703,55 @@ function surfaceTug(x,y,age,still){
   }
   c.restore()
  }
+}
+// A wake trails behind the moving point where line enters water. Unlike
+// the two short round ripples, it persists for the entire open window.
+function takeWake(a,still,motion){
+ const {dx,dy}=motion
+ const fade=smooth(a/92),k=still?.76:1
+ c.save()
+ c.translate(-dx,-dy)
+ for(let j=0;j<3;j++){
+  const u=(a-j*79)/(still?520:694)
+  if(u<0||u>=1)continue
+  const r=9+(j?75:95)*k*(1-(1-u)**2)
+  c.globalAlpha=(1-u)*.94
+  ellipse(0,0,r,r*.29,'#00395399',3.8-u)
+  ellipse(0,-1,r,r*.29,'#eaffff',2.3-u)
+  for(const side of [-1,1]){
+   c.globalAlpha=(1-u)**1.4
+   curve(r*side*.96,0,r*side*.98,r*.19,r*side*.43,r*.28,'#fffdeb',3-u)
+  }
+ }
+ if(!still&&a<384){
+  for(let j=0;j<16;j++){
+   const u=cap((a-j%4*18)/318)
+   const side=j%2?1:-1,px=side*(4+u*(13+(j*11)%38))
+   const py=-4*u*(1-u)*(10+(j*17)%23)+8*u*sin(j*5)
+   c.globalAlpha=(1-u*u)*.96
+   ellipse(px,py,1.2+j%3*.60,1.7+j%4*.57,'#ebffff')
+  }
+ }
+ c.translate(dx,dy)
+ c.globalAlpha=fade
+ ellipse(-2,2,15,5,'#00324fd9')
+ ellipse(-2,1,13,3.4,'#7eeaf8',2)
+ ellipse(0,0,8,2.2,'#e5ffff',1.7)
+ for(const side of [-1,1]){
+  for(let i=0;i<3;i++){
+   const u=still?i/3:(i/3+a/560)%1
+   const len=(23+56*u)*k
+   c.globalAlpha=fade*(1-u*u)*.98
+   const y=side*(4+11*u)
+   curve(6,y,-len*.27,2+y*1.4,-len,7+y*1.9,'#003f6999',4.4)
+   curve(6,y-1,-len*.27,1+y*1.4,-len,6+y*1.9,i?'#a1fbff':'#fffbea',2.7-u)
+   if(!still){
+    ellipse(-len*.74,4+y*2.15,2.5,1.1,'#ebffff')
+    ellipse(-len*.57,4+y*1.8,1.2,1,'#fff6dc')
+   }
+  }
+ }
+ c.restore()
 }
 
 // Positions are analytic in battle time. Old samples describe the trail even after a dropped frame.
@@ -2855,10 +2989,10 @@ function sea(m,t,h){
  c.globalAlpha=1
 }
 function floatBody(x,y,t,m,dip,air,hit,po){
- const waiting=g.phase==="cast"||air&&g.age<158,tug=g.phase==="bite"?biteMotion(g.age):null
+ const waiting=g.phase==="cast"||air&&g.age<158,tug=g.phase==="bite"?biteMotion(g.age):hit?takeMotion(g.age,m.still):null
  c.save();c.translate(x,y)
  const k=(waiting?po.zoom*.72:air?mix(.72*po.zoom,1.08,smooth(m.flight/.19)):1.12+.47*m.zoomIn)*cap(H/500,.87,1)
- if(!air){
+ if(!air&&!hit){
   ellipse(0,1,16,4,'#03365e73')
   for(let i=0;i<3;i++){
    let u=(t*.62+i/3)%1
@@ -2891,7 +3025,8 @@ function floatBody(x,y,t,m,dip,air,hit,po){
  ellipse(-1.9,-15,1.05,2.5,'#fff0d9');line(-5.55,-6,5.55,-6,'#122f45',1.8)
  line(-5.2,-4,5.2,-4,'#ffbe40',1.35)
  c.restore()
- if(!air){curve(-11,0,0,3,11,0,'#fff',1.8);if(tug)surfaceTug(0,0,g.age,m.still);if(hit)spray(0,0,g.age/500,64)}
+ if(hit)takeWake(g.age,m.still,tug)
+ else if(!air){curve(-11,0,0,3,11,0,'#fff',1.8);if(tug)surfaceTug(0,0,g.age,m.still)}
  c.restore()
 }
 function fishCue(f,m,h,t){
@@ -2939,22 +3074,16 @@ function target(po,h,t){
  poly([-6,-12,0,-10,6,-12,0,-3],'#ffdc5a')
  c.restore()
 }
-function notice(x,y,str,accent=false){
+function notice(x,y,str){
  c.save()
- c.font='bold '+(accent?25:14)+'px "Noto Sans CJK JP", sans-serif'
+ c.font='bold 14px "Noto Sans CJK JP", sans-serif'
  c.textAlign='center';c.textBaseline='middle'
  const w=c.measureText(str).width+28
  x=cap(x,w/2+5,385-w/2)
  c.translate(x,y)
- if(accent){
-  c.rotate(-.066)
-  poly([-w/2,-16,w/2+8,-20,w/2-2,-11,w/2,14,-w/2-6,18,-w/2+2,8],'#ffdf72')
-  c.fillStyle='#062e44'
- }else{
-  c.shadowColor='#023452';c.shadowBlur=5;c.shadowOffsetY=1.6
-  c.strokeStyle='#003f69a0';c.lineWidth=3.7;c.strokeText(str,0,0)
-  c.fillStyle='#fffce5'
- }
+ c.shadowColor='#023452';c.shadowBlur=5;c.shadowOffsetY=1.6
+ c.strokeStyle='#003f69a0';c.lineWidth=3.7;c.strokeText(str,0,0)
+ c.fillStyle='#fffce5'
  c.fillText(str,0,0)
  c.restore()
 }
@@ -2994,7 +3123,8 @@ function paint(){
  const po=rodPose(m,h,motionPhase,motionAge,t,angry,mo)
  c.save();c.lineCap='round';c.lineJoin='round'
  sea(m,t,h)
- let x=m.fx,y=m.fy
+ const take=p==='hit'?takeMotion(a,m.still):null
+ let x=m.fx+(take?take.dx:0),y=m.fy+(take?take.dy:0)
  if(air&&a<158){x=po.floatX;y=po.floatY}
  if(mo){x=mo.x;y=mo.y}
  const focus=g.fishies.reduce((a,b)=>a.interest>=b.interest?a:b)
@@ -3004,16 +3134,17 @@ function paint(){
   const baseX=fx
   fx+=sin(t*1.4+3*i)*5;fy+=cos(t*2+i)*3
   if(fx<-70||fx>460||fy<h*(air||cast?.33:.242)||fy>h+48)continue
-  const interested=q.interest>=20,large=q.fishDef.id==='tai',dir=interested?(x>baseX?1:-1):i%2?1:-1
+  const interested=q.interest>=20,large=q.fishDef.id==='tai',dir=interested?(m.fx>baseX?1:-1):i%2?1:-1
   let tilt=interested?Math.atan2(y-fy,Math.abs(x-fx))*dir*.7:.18*sin(t+i)
   let w=(large?88:70)*cap(.86*m.z,.52,1.2)
   if(p==='bite'||p==='hit'){
    const u=p==='hit'?1:smooth(a/312),peck=p==='hit'?1:biteMotion(a).pull
    fx=mix(fx,x-dir*(37-peck*8),u);fy=mix(fy,y+12-peck*6,u)
    tilt=mix(tilt,-.21*dir,u)
+   if(take){fy+=take.pull*10;tilt+=.38*dir*take.pull}
   }
   c.save()
-  fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9),tilt)
+  fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt)
   if(interested&&ret&&!m.still&&!q.spooked)pursuitWake(fx,fy,w,dir,tilt,t+i,q.interest/100)
   if(interested&&ret){let u=(t*1.37+i)%1;ellipse(fx,fy-6,9+u*15,2+u*5,'rgba(212,253,255,'+(.58*(1-u))+')',1.3)}
   c.restore()
@@ -3032,10 +3163,16 @@ function paint(){
   floatBody(po.floatX,po.floatY,t,m,0,true,false,po)
  }
  else if(!res){
-  const dip=air?0:p==='hit'?mix(0,65,smooth(a/152)):p==='bite'?biteMotion(a).dip:
+  const dip=air?0:take?take.dip:p==='bite'?biteMotion(a).dip:
       ret?1.5*sin(t*3)+13*Math.exp(-a/205)*sin(a*.023):0
   const opponent=fight?battling(x,y,t,a,h,angry,f.fishDef,mo):null
-  const attachX=fight?opponent.mouthX:x,attachY=fight?opponent.mouthY:y
+  // As the fish breaks the surface, move the line from its last contact
+  // on the water to the emerging jaw. Avoid jumping the full fish length.
+  let attachX=fight?opponent.mouthX:x,attachY=fight?opponent.mouthY:y
+  if(fight&&a<190){
+   const entry=takeMotion(g.strikeAge,m.still),lift=smooth(a/190)
+   attachX=mix(m.fx+entry.dx,attachX,lift);attachY=mix(m.fy+entry.dy,attachY,lift)
+  }
   leader(po,attachX,attachY,p,t,m,mo)
   if(fight){
    opponent.draw()
@@ -3064,8 +3201,7 @@ function paint(){
     }
    }
    floatBody(x,y,t,m,dip,air,p==='hit',po)
-   if(p==='hit')notice(x,Math.max(26,y-64),'今！',true)
-   else if(ret&&a<620&&detailed()){c.globalAlpha=1-smooth((a-390)/230);notice(x,y-90,g.plan?g.castDist.toFixed(1)+' m 着水　ずれ '+missText(g.deviation):powerM(g.power)+(g.landedClose?' m　魚のそばに着水':' m　着水'))}
+   if(ret&&a<620&&detailed()){c.globalAlpha=1-smooth((a-390)/230);notice(x,y-90,g.plan?g.castDist.toFixed(1)+' m 着水　ずれ '+missText(g.deviation):powerM(g.power)+(g.landedClose?' m　魚のそばに着水':' m　着水'))}
   }
  }
  if(res){
@@ -3888,9 +4024,9 @@ function render(){
   }
   btn='巻く';verb='長押し'
  }else if(bite){
-  tag=zone(m.dist);step=m.dist.toFixed(1)+' m';title='コツ、コツ…';sub='大きく沈んだらタップ'
+  tag=zone(m.dist);step=m.dist.toFixed(1)+' m';title='コツ、コツ…';sub='赤い先が消えたら水面をタップ';btn='合わせる'
  }else if(hit){
-  tag='本アタリ';title='竿を上げよう';sub='水面でも合わせられます'
+  tag='本アタリ';title='竿を上げよう';sub='糸が張っている間に水面をタップ'
   btn='合わせる';verb='タップ';value=100-age*f.fishDef.stamina/12
  }else if(fight){
   tag=f.fishDef.name;step=m.dist.toFixed(1)+' m'
@@ -3936,8 +4072,9 @@ function render(){
  $('bar').style.width=cap(value,0,100)+'%'
  if(fight)$('runaway').style.width=cap(b.escape,0,100)+'%'
  setFocusHUD(p,cast&&g.held,res,show)
- $('patience').hidden=!bite
- act.hidden=air||bite;act.disabled=air||bite||ret&&age<240||res&&age<950
+ app.classList.toggle('reading',bite||hit)
+ $('patience').hidden=!bite||!detailed()
+ act.hidden=air||bite&&detailed();act.disabled=air||bite||ret&&age<240||res&&age<950
  return paint()
 }
 function frame(t){let dt=Math.min(100,t-last);last=t;if(!overlayOpen()&&!document.hidden&&!window.paused){while(dt>0){let h=Math.min(dt,16);g.step(h);dt-=h}render()}requestAnimationFrame(frame)}

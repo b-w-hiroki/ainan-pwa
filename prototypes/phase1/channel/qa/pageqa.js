@@ -17,7 +17,7 @@ function qa(){
   }
   const state=$('state'),note=$('note'),copy=$('copy')
   if(state.scrollWidth>state.clientWidth+1||note.scrollWidth>note.clientWidth+1)throw Error('text overflow '+label+' '+state.textContent)
-  if((s==='flight'||s==='bite')!==act.hidden)throw Error('action visibility '+label)
+  if((s==='flight'||s==='bite'&&detailed)!==act.hidden)throw Error('action visibility '+label)
   if(s==='bite'&&visible(copy)){
    const circle=$('patience').getBoundingClientRect(),text=copy.getBoundingClientRect()
    if(circle.x<text.right-.1&&circle.top<text.bottom-.1)throw Error('wait cue overlap '+label)

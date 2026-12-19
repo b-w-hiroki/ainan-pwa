@@ -4,3 +4,4 @@ Two dips during pre-bite [ms, logical px] [ [ 196, 10 ], [ 742, 22 ] ]
 Fish motion 25872 samples, x bounds [ 139.7615230130724, 277.5986380175319 ] max delta per 16ms [standard, reduced] [ 9.54882394413447, 4.678923732625886 ]
 Audio: 11 deterministic signals, mock playback, mute, no duplicate pre-bite/hit on 97ms frames
 Winning transition: 8m and 72m, normal and reduced
+Tip position across hook 960 cases, maximum discrepancy 0
