@@ -35,6 +35,16 @@
     <button id="drillMix"><svg viewBox="0 0 64 36" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9h6c14 0 14 18 28 18h6m-6-6 6 6-6 6M12 27h6q6 0 10-6m8-6q5-6 10-6h6m-6-6 6 6-6 6"/></svg>おまかせ</button>
    </div>
   </details>
+  <details id="seaConditions">
+   <summary>海況 <span id="seaConditionName">穏やか</span></summary>
+   <label for="seaCondition">この一投からの海況</label>
+   <select id="seaCondition">
+    <option value="calm">穏やか</option>
+    <option value="cross">横風</option>
+    <option value="tide">沖潮</option>
+   </select>
+   <p id="seaConditionHint" aria-live="polite"></p>
+  </details>
   <label class="detailsRow"><span>詳しい表示<small>距離・合わせの残り時間・操作のヒント</small></span><input type="checkbox" role="switch" id="detailToggle"></label>
   <button id="help">遊び方と設定<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
   <button id="resume">釣りに戻る</button>

@@ -11,6 +11,7 @@ function setFocusHUD(phase,castHeld,result,show){
  menu.disabled=!ready||castHeld
  menu.hidden=castHeld
  $('gearPort').hidden=phase!=='cast'||castHeld
+ $('seaConditions').hidden=phase!=='cast'||castHeld||!!g.practice
  $('journalButton').hidden=$('journalButton').disabled
  const marker=$('milestone')
  marker.hidden=!(result&&g.win&&g.grew&&!detailed())
@@ -41,6 +42,11 @@ function wireMenu(){
    // Use the same bay already loaded for the game. No second request.
    menu.querySelector('.seaHead').style.backgroundImage='linear-gradient(105deg,#012a42f7,#00395044),url("'+(art[shoreName(Harbor.view(g),g.spot)]||shoreFallback).src+'")'
   }
+  const sea=Environment19.profile(g.condition)
+  $('seaConditions').open=false
+  $('seaCondition').value=g.condition
+  $('seaConditionName').textContent=sea.name
+  $('seaConditionHint').textContent=sea.hint
   menu.showModal()
   menu.scrollTop=menu.querySelector('.menuBody').scrollTop=0
   trigger.setAttribute('aria-expanded','true')
@@ -51,6 +57,13 @@ function wireMenu(){
   if(e.target!==menu)return
   const b=menu.getBoundingClientRect()
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()
+ }
+ $('seaCondition').onchange=()=>{
+  if(!menu.open||!Environment19.select(g,$('seaCondition').value))return
+  const p=Environment19.profile(g.condition)
+  $('seaConditionName').textContent=p.name
+  $('seaConditionHint').textContent=p.hint
+  render()
  }
  $('detailToggle').onchange=()=>{
   $('app').classList.toggle('detailed',detailed())

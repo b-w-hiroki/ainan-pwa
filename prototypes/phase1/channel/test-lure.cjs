@@ -3,7 +3,7 @@
 const fs=require('node:fs'),path=require('node:path'),vm=require('node:vm'),assert=require('node:assert/strict')
 const read=file=>fs.readFileSync(path.join(__dirname,file),'utf8')
 const src=['rules/fish.js','rules/cast.js','rules/fishInterest.js','rules/battle.js',
- 'rules/installVerticalSliceAgency.js','rules/variant.mjs','play.js','camera.js','growth.js',
+ 'rules/installVerticalSliceAgency.js','rules/variant.mjs','play.js','environment19.js','camera.js','growth.js',
  'journal-data.js','aim.js','bites.js','sound5.js','spots.js','lure13.js','fight13.js','channel.js','practice.js']
  .map(read).join('\n').replace('///METHODS',read('rules/methods.js')).replace(/^import .*/gm,'').replaceAll('export ','')
 const {GameScene,PracticeRound,Spots,Lure13,Bites,sounds,UNIT,seed}=vm.runInNewContext(src+

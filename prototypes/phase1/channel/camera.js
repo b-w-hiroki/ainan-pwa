@@ -18,7 +18,7 @@ function camera(scene,h,still=false){
  const fighting=fight?smooth((scene.drawReel-48)/52):0
  const remain=cast?0:air?range*traveled:Math.hypot(scene.drawX,scene.drawY)/UNIT
  const dist=mix(remain,Math.min(5.2,remain),fighting)
- const f=cast?0:scene.angle,lat=dist*sin(f),dep=dist*cos(f)
+ const f=Environment19.bearing(scene,cast,air),lat=dist*sin(f),dep=dist*cos(f)
  const [seaX,seaY]=seaPoint(lat,dep,h)
  const k=anglerScale(h),sx=83+127*k*.68+135*k*cos(-.985),sy=h*.90-241*k*.68+135*k*sin(-.985)
  const arc=4*u*(1-u),rise=h*(.065+.105*range/72)*arc

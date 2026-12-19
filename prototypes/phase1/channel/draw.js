@@ -98,7 +98,7 @@ function surface(m,t,h,vh,coast,scene,q,src,dst){
   for(let j of [-1,1])curve(x,y,x+j*2,y-4,x+j*(7+i),y-1+sin(t*3+i)*2,'#ffffffed',1.45)
  }
  // The moving wave field shares the exact source crop with the bay.
- Water16.paint(c,src,dst,t,m.still,g.spot,scene,[m.fx,m.fy])
+ Water16.paint(c,src,dst,t,m.still,g.spot,scene,[m.fx,m.fy],Environment19.profile(g.condition).waves)
  for(let j=0;j<8;j++){
   const d=5+10*j,side=j%2===0?-4.8:4.5
   let [x,y]=m.project(side,d)
@@ -124,6 +124,22 @@ function floatBody(x,y,t,m,dip,air,hit,po){
    curve(-rx*.8,ry*.58+1,-rx*.48,ry*1.1,-rx*.24,ry+1,'#fffcea',1.7)
   }
   c.globalAlpha=1
+  // A low-contrast downstream tail reads as continuous current, not a bite.
+  // The new drift ceases at the bounded displacement; the strike still
+  // starts only from the held fish and the red stem's existing motion.
+  if(g.phase==='retrieve'&&!g.practice&&g.driftCarry<Environment19.maxCarry){
+   const flow=Environment19.profile(g.condition)
+   if(flow.dx||flow.dy){
+    const [ux,uy]=m.project(flow.dx,-flow.dy),[zx,zy]=m.project(0,0)
+    const angle=Math.atan2(uy-zy,ux-zx)
+    c.save();c.rotate(angle)
+    const u=m.still?.4:(t*.65)%1
+    c.globalAlpha=.32*(1-u)
+    curve(-12-u*12,-3,-29-u*18,-7,-44-u*16,-4,'#b2e9ec',1.1)
+    curve(-12-u*12,3,-28-u*16,7,-42-u*14,4,'#b2e9ec',1.1)
+    c.restore()
+   }
+  }
   for(let i=0;i<9;i++){
    c.globalAlpha=cap(1-dip/45-i*.04)
    const v=sin(t*6+i)*3

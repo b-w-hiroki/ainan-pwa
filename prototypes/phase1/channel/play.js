@@ -6,9 +6,9 @@ const SHOALS=[[12,1,0],[26,-2,0],[40,3,1],[54,-3.8,0],[69,2,1],[33,0,2]]
 class GameScene{
  constructor(saved=Journal.load()){this.time={now:1};this.mode='B';this.plan=null;this.lastMark=null
   this.book=saved.book;this.kit=saved.kit;this.saveStatus=saved.status
-  this.spot=0;this.score=Journal.total(this.book);this.throws=this.book.throws;this.reset()}
+  this.spot=0;this.condition='calm';this.score=Journal.total(this.book);this.throws=this.book.throws;this.reset()}
  reset(){
-  this.departure=null;this.grew=false;this.report=null;this.deviation=null;this.castDist=0;this.warnUntil=0
+  this.driftCarry=0;this.departure=null;this.grew=false;this.report=null;this.deviation=null;this.castDist=0;this.warnUntil=0
   if(this.score>=21)this.kit.trial=false
   if(this.plan)this.plan.rate=Growth.stats(this.score,this.kit,this.plan.d).rate
   this.aim=0;this.b=null;this.drawReel=48;this.drawX=this.drawY=undefined
@@ -78,6 +78,7 @@ class GameScene{
    if(s.slowHeld){this.move(ms*.054);s.appeal+=(.55-s.appeal)*ms*.0035}
    else s.appeal=Math.max(.12,s.appeal-ms*.000025)
    if(this.phase!=='retrieve')return
+   Environment19.drift(this,ms,UNIT)
    Lure13.move(this,ms)
    this.tick+=ms;if(this.tick>=150){this.tick-=150;this.blocked=false
     for(let f of this.fishies){

@@ -6,7 +6,7 @@ import uuid
 
 BASE = Path(__file__).resolve().parent.parent
 VIEWS = [(390, 844), (844, 390), (932, 430), (320, 480), (360, 640), (430, 932), (568, 320), (1280, 800)]
-STANDALONE = ('layers-test', 'return-test', 'gesture-test', 'fight-practice-test', 'escape-test',
+STANDALONE = ('conditions-test', 'layers-test', 'return-test', 'gesture-test', 'fight-practice-test', 'escape-test',
               'landing-test', 'practice-test', 'strike-test', 'focus-test', 'appearance-test')
 TESTS = STANDALONE + ('survey-test', 'pageqa', 'log-test', 'extra', 'book-test', 'reload')
 MEMORY = """const memory=new Map(); const localStorage={getItem:k=>memory.get(k)??null,setItem:(k,v)=>memory.set(k,v)};

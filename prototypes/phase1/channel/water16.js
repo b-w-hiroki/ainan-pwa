@@ -4,9 +4,9 @@
 const Water16=(()=>{
  const hash=(x,y)=>{const f=Math.sin(x*127.1+y*311.7)*43758.5453;return f-Math.floor(f)}
  const wind=(spot,scene)=> (spot?1.15:.76)*(scene===3?.72:1)
- function ribbons(src,dst,t,still,spot,scene,focus){
+ function ribbons(src,dst,t,still,spot,scene,focus,waveSpeed=1){
   const [sx,sy,sw,sh]=src,[dx,dy,dw,dh]=dst,scaleX=dw/sw,scaleY=dh/sh
-  const time=still?0:t, speed=wind(spot,scene),warm=scene>=2, sun=warm?(spot?1182:1275):1465
+  const time=still?0:t, speed=wind(spot,scene)*waveSpeed,warm=scene>=2, sun=warm?(spot?1182:1275):1465
   const rows=[]
   // Each cell is fixed in the shoreline painting. Parallel crests travel
   // together, with a gentle diagonal and widening spacing toward the camera.
@@ -31,8 +31,8 @@ const Water16=(()=>{
   }
   return rows
  }
- function paint(ctx,src,dst,t,still,spot,scene,focus){
-  const rows=ribbons(src,dst,t,still,spot,scene,focus),warm=scene>=2
+ function paint(ctx,src,dst,t,still,spot,scene,focus,waveSpeed=1){
+  const rows=ribbons(src,dst,t,still,spot,scene,focus,waveSpeed),warm=scene>=2
   ctx.save();ctx.lineCap='round'
   // Batch paths by weight; retain fine painted waves underneath, no filters,
   // extra bitmap, full-screen alpha tint or per-cell gradient allocation.

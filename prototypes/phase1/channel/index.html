@@ -656,6 +656,14 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
  .drillPick{gap:4px}
  .drillPick button{font-size:12px;min-width:0}
 }
+
+/* Sea settings are exposed only in the collapsed port menu. */
+#seaConditions{border-bottom:1px solid #d3dfd8}
+#seaConditions summary{font-size:14px;font-weight:750;padding:12px 0;min-height:44px;cursor:pointer;color:#07595e}
+#seaConditions summary span{float:right;font-size:12px;font-weight:500;color:#476670}
+#seaConditions label{display:block;font-size:12px;color:#476670;margin-bottom:5px}
+#seaCondition{width:100%;min-height:44px;border:1px solid #9cbfba;border-radius:10px;background:#f7fbf8;color:#124c59;font:inherit;padding:8px 10px}
+#seaConditionHint{font-size:12px;line-height:1.6;color:#385e66;margin:6px 0 12px}
 /* The guide shares the existing icon slot and never intercepts a touch. */
 #app:not(.detailed) #act[data-gesture]:not([data-gesture=""]) #gestureHint{
  display:block;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;
@@ -1155,6 +1163,16 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
     <button id="drillTai"><svg viewBox="0 0 160 90" aria-hidden="true"><use href="#fish-tai" width="160" height="90"/></svg>マダイ</button>
     <button id="drillMix"><svg viewBox="0 0 64 36" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9h6c14 0 14 18 28 18h6m-6-6 6 6-6 6M12 27h6q6 0 10-6m8-6q5-6 10-6h6m-6-6 6 6-6 6"/></svg>おまかせ</button>
    </div>
+  </details>
+  <details id="seaConditions">
+   <summary>海況 <span id="seaConditionName">穏やか</span></summary>
+   <label for="seaCondition">この一投からの海況</label>
+   <select id="seaCondition">
+    <option value="calm">穏やか</option>
+    <option value="cross">横風</option>
+    <option value="tide">沖潮</option>
+   </select>
+   <p id="seaConditionHint" aria-live="polite"></p>
   </details>
   <label class="detailsRow"><span>詳しい表示<small>距離・合わせの残り時間・操作のヒント</small></span><input type="checkbox" role="switch" id="detailToggle"></label>
   <button id="help">遊び方と設定<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m9 6 6 6-6 6"/></svg></button>
@@ -1804,9 +1822,9 @@ const SHOALS=[[12,1,0],[26,-2,0],[40,3,1],[54,-3.8,0],[69,2,1],[33,0,2]]
 class GameScene{
  constructor(saved=Journal.load()){this.time={now:1};this.mode='B';this.plan=null;this.lastMark=null
   this.book=saved.book;this.kit=saved.kit;this.saveStatus=saved.status
-  this.spot=0;this.score=Journal.total(this.book);this.throws=this.book.throws;this.reset()}
+  this.spot=0;this.condition='calm';this.score=Journal.total(this.book);this.throws=this.book.throws;this.reset()}
  reset(){
-  this.departure=null;this.grew=false;this.report=null;this.deviation=null;this.castDist=0;this.warnUntil=0
+  this.driftCarry=0;this.departure=null;this.grew=false;this.report=null;this.deviation=null;this.castDist=0;this.warnUntil=0
   if(this.score>=21)this.kit.trial=false
   if(this.plan)this.plan.rate=Growth.stats(this.score,this.kit,this.plan.d).rate
   this.aim=0;this.b=null;this.drawReel=48;this.drawX=this.drawY=undefined
@@ -1876,6 +1894,7 @@ class GameScene{
    if(s.slowHeld){this.move(ms*.054);s.appeal+=(.55-s.appeal)*ms*.0035}
    else s.appeal=Math.max(.12,s.appeal-ms*.000025)
    if(this.phase!=='retrieve')return
+   Environment19.drift(this,ms,UNIT)
    Lure13.move(this,ms)
    this.tick+=ms;if(this.tick>=150){this.tick-=150;this.blocked=false
     for(let f of this.fishies){
@@ -1917,6 +1936,46 @@ class GameScene{
 
 installVerticalSliceAgency(GameScene)
 
+// Opt-in, session-only sea conditions. Coordinates are the existing metre
+// water plane; only retrieve drift changes, never the cast mark or the
+// strike/battle window, save format, growth, or encounter random stream.
+const Environment19=(()=>{
+ const profiles=Object.freeze({
+  calm:Object.freeze({name:'穏やか',hint:'今までと同じ海。ウキは流されません。',dx:0,dy:0,waves:1}),
+  cross:Object.freeze({name:'横風',hint:'右へ流されます。魚の少し左に投げ、流れを見て誘います。',dx:.31,dy:0,waves:1.65}),
+  tide:Object.freeze({name:'沖潮',hint:'沖へ流されます。魚の少し手前に投げ、巻きすぎずに待ちます。',dx:.045,dy:-.34,waves:1.27})
+ })
+ const profile=id=>Object.prototype.hasOwnProperty.call(profiles,id)?profiles[id]:profiles.calm
+ const maxCarry=2.8
+ function select(scene,id){
+  if(scene.practice||scene.phase!=='cast'||scene.held||!Object.prototype.hasOwnProperty.call(profiles,id))return false
+  scene.condition=id
+  return true
+ }
+ function drift(scene,ms,unit){
+  const p=profile(scene.condition)
+  if(scene.phase!=='retrieve'||scene.practice||p===profiles.calm||!Number.isFinite(ms)||ms<=0)return
+  const speed=Math.hypot(p.dx,p.dy),left=Math.max(0,maxCarry-(scene.driftCarry||0))
+  const distance=Math.min(left,speed*ms/1000)
+  if(!distance)return
+  const x=scene.x+unit*p.dx*distance/speed,y=scene.y+unit*p.dy*distance/speed
+  const r=Math.hypot(x,y),bound=Math.max(unit*2.8,Math.min(unit*72,r))
+  if(r===0)return
+  scene.driftCarry=(scene.driftCarry||0)+distance
+  scene.x=x*bound/r;scene.y=y*bound/r
+  // Subsequent winding follows the new line, rather than snapping the float
+  // back to the original bearing. Keep scene.angle as the recorded cast.
+  scene.sinA=x/r;scene.cosA=-y/r
+ }
+ function bearing(scene,cast,air){
+  if(cast)return 0
+  if(!air&&profile(scene.condition)!==profiles.calm&&scene.driftCarry>0&&Number.isFinite(scene.drawX)&&Number.isFinite(scene.drawY))
+   return Math.atan2(scene.drawX,-scene.drawY)
+  return scene.angle
+ }
+ return {profiles,profile,maxCarry,select,drift,bearing}
+})()
+
 const cap=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)),mix=(a,b,u)=>a+(b-a)*u,smooth=x=>{x=cap(x);return x*x*(3-2*x)}
 const pi=Math.PI,sin=Math.sin,cos=Math.cos,powerM=p=>Math.round(castM(p))
 // Orthogonal axes on the water, projected onto the oblique view from the jetty.
@@ -1937,7 +1996,7 @@ function camera(scene,h,still=false){
  const fighting=fight?smooth((scene.drawReel-48)/52):0
  const remain=cast?0:air?range*traveled:Math.hypot(scene.drawX,scene.drawY)/UNIT
  const dist=mix(remain,Math.min(5.2,remain),fighting)
- const f=cast?0:scene.angle,lat=dist*sin(f),dep=dist*cos(f)
+ const f=Environment19.bearing(scene,cast,air),lat=dist*sin(f),dep=dist*cos(f)
  const [seaX,seaY]=seaPoint(lat,dep,h)
  const k=anglerScale(h),sx=83+127*k*.68+135*k*cos(-.985),sy=h*.90-241*k*.68+135*k*sin(-.985)
  const arc=4*u*(1-u),rise=h*(.065+.105*range/72)*arc
@@ -3961,9 +4020,9 @@ function liftWater(motion,x,y,w,height,dy){
 const Water16=(()=>{
  const hash=(x,y)=>{const f=Math.sin(x*127.1+y*311.7)*43758.5453;return f-Math.floor(f)}
  const wind=(spot,scene)=> (spot?1.15:.76)*(scene===3?.72:1)
- function ribbons(src,dst,t,still,spot,scene,focus){
+ function ribbons(src,dst,t,still,spot,scene,focus,waveSpeed=1){
   const [sx,sy,sw,sh]=src,[dx,dy,dw,dh]=dst,scaleX=dw/sw,scaleY=dh/sh
-  const time=still?0:t, speed=wind(spot,scene),warm=scene>=2, sun=warm?(spot?1182:1275):1465
+  const time=still?0:t, speed=wind(spot,scene)*waveSpeed,warm=scene>=2, sun=warm?(spot?1182:1275):1465
   const rows=[]
   // Each cell is fixed in the shoreline painting. Parallel crests travel
   // together, with a gentle diagonal and widening spacing toward the camera.
@@ -3988,8 +4047,8 @@ const Water16=(()=>{
   }
   return rows
  }
- function paint(ctx,src,dst,t,still,spot,scene,focus){
-  const rows=ribbons(src,dst,t,still,spot,scene,focus),warm=scene>=2
+ function paint(ctx,src,dst,t,still,spot,scene,focus,waveSpeed=1){
+  const rows=ribbons(src,dst,t,still,spot,scene,focus,waveSpeed),warm=scene>=2
   ctx.save();ctx.lineCap='round'
   // Batch paths by weight; retain fine painted waves underneath, no filters,
   // extra bitmap, full-screen alpha tint or per-cell gradient allocation.
@@ -4113,7 +4172,7 @@ function surface(m,t,h,vh,coast,scene,q,src,dst){
   for(let j of [-1,1])curve(x,y,x+j*2,y-4,x+j*(7+i),y-1+sin(t*3+i)*2,'#ffffffed',1.45)
  }
  // The moving wave field shares the exact source crop with the bay.
- Water16.paint(c,src,dst,t,m.still,g.spot,scene,[m.fx,m.fy])
+ Water16.paint(c,src,dst,t,m.still,g.spot,scene,[m.fx,m.fy],Environment19.profile(g.condition).waves)
  for(let j=0;j<8;j++){
   const d=5+10*j,side=j%2===0?-4.8:4.5
   let [x,y]=m.project(side,d)
@@ -4139,6 +4198,22 @@ function floatBody(x,y,t,m,dip,air,hit,po){
    curve(-rx*.8,ry*.58+1,-rx*.48,ry*1.1,-rx*.24,ry+1,'#fffcea',1.7)
   }
   c.globalAlpha=1
+  // A low-contrast downstream tail reads as continuous current, not a bite.
+  // The new drift ceases at the bounded displacement; the strike still
+  // starts only from the held fish and the red stem's existing motion.
+  if(g.phase==='retrieve'&&!g.practice&&g.driftCarry<Environment19.maxCarry){
+   const flow=Environment19.profile(g.condition)
+   if(flow.dx||flow.dy){
+    const [ux,uy]=m.project(flow.dx,-flow.dy),[zx,zy]=m.project(0,0)
+    const angle=Math.atan2(uy-zy,ux-zx)
+    c.save();c.rotate(angle)
+    const u=m.still?.4:(t*.65)%1
+    c.globalAlpha=.32*(1-u)
+    curve(-12-u*12,-3,-29-u*18,-7,-44-u*16,-4,'#b2e9ec',1.1)
+    curve(-12-u*12,3,-28-u*16,7,-42-u*14,4,'#b2e9ec',1.1)
+    c.restore()
+   }
+  }
   for(let i=0;i<9;i++){
    c.globalAlpha=cap(1-dip/45-i*.04)
    const v=sin(t*6+i)*3
@@ -5230,6 +5305,7 @@ function setFocusHUD(phase,castHeld,result,show){
  menu.disabled=!ready||castHeld
  menu.hidden=castHeld
  $('gearPort').hidden=phase!=='cast'||castHeld
+ $('seaConditions').hidden=phase!=='cast'||castHeld||!!g.practice
  $('journalButton').hidden=$('journalButton').disabled
  const marker=$('milestone')
  marker.hidden=!(result&&g.win&&g.grew&&!detailed())
@@ -5260,6 +5336,11 @@ function wireMenu(){
    // Use the same bay already loaded for the game. No second request.
    menu.querySelector('.seaHead').style.backgroundImage='linear-gradient(105deg,#012a42f7,#00395044),url("'+(art[shoreName(Harbor.view(g),g.spot)]||shoreFallback).src+'")'
   }
+  const sea=Environment19.profile(g.condition)
+  $('seaConditions').open=false
+  $('seaCondition').value=g.condition
+  $('seaConditionName').textContent=sea.name
+  $('seaConditionHint').textContent=sea.hint
   menu.showModal()
   menu.scrollTop=menu.querySelector('.menuBody').scrollTop=0
   trigger.setAttribute('aria-expanded','true')
@@ -5270,6 +5351,13 @@ function wireMenu(){
   if(e.target!==menu)return
   const b=menu.getBoundingClientRect()
   if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)close()
+ }
+ $('seaCondition').onchange=()=>{
+  if(!menu.open||!Environment19.select(g,$('seaCondition').value))return
+  const p=Environment19.profile(g.condition)
+  $('seaConditionName').textContent=p.name
+  $('seaConditionHint').textContent=p.hint
+  render()
  }
  $('detailToggle').onchange=()=>{
   $('app').classList.toggle('detailed',detailed())

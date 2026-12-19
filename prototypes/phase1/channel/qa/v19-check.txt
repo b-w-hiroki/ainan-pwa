@@ -1,0 +1,211 @@
+2026-12-19 Qt WebEngine 5.15.2 browser simulation; DPR1
+PASS fight-practice-test.html 390 844 js: FIGHT-PRACTICE-OK 390 844 3 fish, mixed retry, overpull, opening, held pointer, result + port restored
+PASS return-test.html 390 844 js: RETURN-OK 390 844 free retarget, cancel, stance, strike, fight, stop, isolation, pause, both display modes
+PASS gesture-test.html 390 844 js: GESTURE-OK 390 844 idle, retry, reduced motion, 119/120 ms, 100/500/1801 ms, wait, details, no strike prompt
+PASS layers-test.html 390 844 js: LAYERS-OK 390 844 0.105 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+PASS escape-test.html 390 844 js: ESCAPE-OK 390 844 3 species, 2 causes, 2 motion settings, no extra record, clean recall
+PASS conditions-test.html 390 844 js: CONDITIONS-OK 390 844 collapsed menu, 3 controls, crosswind and tide, actual camera, no snapping, cast mark, session, practice
+PASS landing-test.html 390 844 js: LANDING-OK 390 844 three fish, braced pull, two stances, five unique rewards
+PASS strike-test.html 390 844 js: STRIKE-OK 390 844 red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout
+PASS survey-test.html 390 844 js: SURVEY-OK 390 844 20 layouts 132 button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear
+PASS focus-test.html 390 844 js: FOCUS-OK 390 844 idle 3, compact / details, target, pause, strike, fight, catch, journal, retry
+PASS practice-test.html 390 844 js: PRACTICE-OK 390 844 aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact
+PASS appearance-test.html 390 844 js: APPEARANCE-OK 390 844 3 rods, 5 levels, cap, bag, cancel, trial, restored kit, 4 ports, locks, selection, unlock at 6/12/21
+PASS pageqa.html 390 844 js: QA-OK 390 844 cast compact 3 detailed 3 | js: QA-OK 390 844 charge compact 1 detailed 1 | js: QA-OK 390 844 flight compact 1 detailed 1 | js: QA-OK 390 844 retrieve compact 4 detailed 4 | js: QA-OK 390 844 bite compact 2 detailed 1 | js: QA-OK 390 844 hit compact 2 detailed 2 | js: QA-OK 390 844 fight compact 2 detailed 2 | js: QA-OK 390 844 rage compact 2 detailed 2 | js: QA-OK 390 844 result compact 2 detailed 2
+PASS reload.html 390 844 js: RELOAD-WRITE 1 saved 69.02897942168927 | js: RELOAD-OK 1 true false 69.02897942168927 0.14
+PASS log-test.html 390 844 js: LOG-OK 390 844 6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary
+PASS extra.html 390 844 js: EXTRA-OK 390 844 help, A, motion, mute, near cast, hook, aji, return
+PASS book-test.html 390 844 js: BOOK-OK 390 844 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer
+PASS conditions-test.html 844 390 js: CONDITIONS-OK 844 390 collapsed menu, 3 controls, crosswind and tide, actual camera, no snapping, cast mark, session, practice
+PASS gesture-test.html 844 390 js: GESTURE-OK 844 390 idle, retry, reduced motion, 119/120 ms, 100/500/1801 ms, wait, details, no strike prompt
+PASS layers-test.html 844 390 js: LAYERS-OK 844 390 0.257 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+PASS return-test.html 844 390 js: RETURN-OK 844 390 free retarget, cancel, stance, strike, fight, stop, isolation, pause, both display modes
+PASS fight-practice-test.html 844 390 js: FIGHT-PRACTICE-OK 844 390 3 fish, mixed retry, overpull, opening, held pointer, result + port restored
+PASS escape-test.html 844 390 js: ESCAPE-OK 844 390 3 species, 2 causes, 2 motion settings, no extra record, clean recall
+PASS landing-test.html 844 390 js: LANDING-OK 844 390 three fish, braced pull, two stances, five unique rewards
+PASS practice-test.html 844 390 js: PRACTICE-OK 844 390 aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact
+PASS strike-test.html 844 390 js: STRIKE-OK 844 390 red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout
+PASS focus-test.html 844 390 js: FOCUS-OK 844 390 idle 3, compact / details, target, pause, strike, fight, catch, journal, retry
+PASS appearance-test.html 844 390 js: APPEARANCE-OK 844 390 3 rods, 5 levels, cap, bag, cancel, trial, restored kit, 4 ports, locks, selection, unlock at 6/12/21
+PASS survey-test.html 844 390 js: SURVEY-OK 844 390 20 layouts 132 button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear
+PASS pageqa.html 844 390 js: QA-OK 844 390 cast compact 3 detailed 3 | js: QA-OK 844 390 charge compact 1 detailed 1 | js: QA-OK 844 390 flight compact 1 detailed 1 | js: QA-OK 844 390 retrieve compact 4 detailed 4 | js: QA-OK 844 390 bite compact 2 detailed 1 | js: QA-OK 844 390 hit compact 2 detailed 2 | js: QA-OK 844 390 fight compact 2 detailed 2 | js: QA-OK 844 390 rage compact 2 detailed 2 | js: QA-OK 844 390 result compact 2 detailed 2
+PASS extra.html 844 390 js: EXTRA-OK 844 390 help, A, motion, mute, near cast, hook, aji, return
+PASS log-test.html 844 390 js: LOG-OK 844 390 6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary
+PASS book-test.html 844 390 js: BOOK-OK 844 390 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer
+PASS conditions-test.html 932 430 js: CONDITIONS-OK 932 430 collapsed menu, 3 controls, crosswind and tide, actual camera, no snapping, cast mark, session, practice
+PASS return-test.html 932 430 js: RETURN-OK 932 430 free retarget, cancel, stance, strike, fight, stop, isolation, pause, both display modes
+PASS layers-test.html 932 430 js: LAYERS-OK 932 430 0.249 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+PASS gesture-test.html 932 430 js: GESTURE-OK 932 430 idle, retry, reduced motion, 119/120 ms, 100/500/1801 ms, wait, details, no strike prompt
+PASS fight-practice-test.html 932 430 js: FIGHT-PRACTICE-OK 932 430 3 fish, mixed retry, overpull, opening, held pointer, result + port restored
+PASS escape-test.html 932 430 js: ESCAPE-OK 932 430 3 species, 2 causes, 2 motion settings, no extra record, clean recall
+PASS landing-test.html 932 430 js: LANDING-OK 932 430 three fish, braced pull, two stances, five unique rewards
+PASS practice-test.html 932 430 js: PRACTICE-OK 932 430 aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact
+PASS strike-test.html 932 430 js: STRIKE-OK 932 430 red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout
+PASS focus-test.html 932 430 js: FOCUS-OK 932 430 idle 3, compact / details, target, pause, strike, fight, catch, journal, retry
+PASS appearance-test.html 932 430 js: APPEARANCE-OK 932 430 3 rods, 5 levels, cap, bag, cancel, trial, restored kit, 4 ports, locks, selection, unlock at 6/12/21
+PASS pageqa.html 932 430 js: QA-OK 932 430 cast compact 3 detailed 3 | js: QA-OK 932 430 charge compact 1 detailed 1 | js: QA-OK 932 430 flight compact 1 detailed 1 | js: QA-OK 932 430 retrieve compact 4 detailed 4 | js: QA-OK 932 430 bite compact 2 detailed 1 | js: QA-OK 932 430 hit compact 2 detailed 2 | js: QA-OK 932 430 fight compact 2 detailed 2 | js: QA-OK 932 430 rage compact 2 detailed 2 | js: QA-OK 932 430 result compact 2 detailed 2
+PASS survey-test.html 932 430 js: SURVEY-OK 932 430 20 layouts 132 button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear
+PASS log-test.html 932 430 js: LOG-OK 932 430 6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary
+PASS extra.html 932 430 js: EXTRA-OK 932 430 help, A, motion, mute, near cast, hook, aji, return
+PASS conditions-test.html 320 480 js: CONDITIONS-OK 320 480 collapsed menu, 3 controls, crosswind and tide, actual camera, no snapping, cast mark, session, practice
+PASS layers-test.html 320 480 js: LAYERS-OK 320 480 0.116 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+PASS book-test.html 932 430 js: BOOK-OK 932 430 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer
+PASS return-test.html 320 480 js: RETURN-OK 320 480 free retarget, cancel, stance, strike, fight, stop, isolation, pause, both display modes
+PASS gesture-test.html 320 480 js: GESTURE-OK 320 480 idle, retry, reduced motion, 119/120 ms, 100/500/1801 ms, wait, details, no strike prompt
+PASS fight-practice-test.html 320 480 js: FIGHT-PRACTICE-OK 320 480 3 fish, mixed retry, overpull, opening, held pointer, result + port restored
+PASS escape-test.html 320 480 js: ESCAPE-OK 320 480 3 species, 2 causes, 2 motion settings, no extra record, clean recall
+PASS landing-test.html 320 480 js: LANDING-OK 320 480 three fish, braced pull, two stances, five unique rewards
+PASS strike-test.html 320 480 js: STRIKE-OK 320 480 red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout
+PASS practice-test.html 320 480 js: PRACTICE-OK 320 480 aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact
+PASS focus-test.html 320 480 js: FOCUS-OK 320 480 idle 3, compact / details, target, pause, strike, fight, catch, journal, retry
+PASS appearance-test.html 320 480 js: APPEARANCE-OK 320 480 3 rods, 5 levels, cap, bag, cancel, trial, restored kit, 4 ports, locks, selection, unlock at 6/12/21
+PASS survey-test.html 320 480 js: SURVEY-OK 320 480 20 layouts 132 button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear
+PASS pageqa.html 320 480 js: QA-OK 320 480 cast compact 3 detailed 3 | js: QA-OK 320 480 charge compact 1 detailed 1 | js: QA-OK 320 480 flight compact 1 detailed 1 | js: QA-OK 320 480 retrieve compact 4 detailed 4 | js: QA-OK 320 480 bite compact 2 detailed 1 | js: QA-OK 320 480 hit compact 2 detailed 2 | js: QA-OK 320 480 fight compact 2 detailed 2 | js: QA-OK 320 480 rage compact 2 detailed 2 | js: QA-OK 320 480 result compact 2 detailed 2
+PASS extra.html 320 480 js: EXTRA-OK 320 480 help, A, motion, mute, near cast, hook, aji, return
+PASS log-test.html 320 480 js: LOG-OK 320 480 6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary
+PASS book-test.html 320 480 js: BOOK-OK 320 480 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer
+PASS conditions-test.html 360 640 js: CONDITIONS-OK 360 640 collapsed menu, 3 controls, crosswind and tide, actual camera, no snapping, cast mark, session, practice
+PASS return-test.html 360 640 js: RETURN-OK 360 640 free retarget, cancel, stance, strike, fight, stop, isolation, pause, both display modes
+PASS layers-test.html 360 640 js: LAYERS-OK 360 640 0.110 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+PASS fight-practice-test.html 360 640 js: FIGHT-PRACTICE-OK 360 640 3 fish, mixed retry, overpull, opening, held pointer, result + port restored
+PASS gesture-test.html 360 640 js: GESTURE-OK 360 640 idle, retry, reduced motion, 119/120 ms, 100/500/1801 ms, wait, details, no strike prompt
+PASS escape-test.html 360 640 js: ESCAPE-OK 360 640 3 species, 2 causes, 2 motion settings, no extra record, clean recall
+PASS landing-test.html 360 640 js: LANDING-OK 360 640 three fish, braced pull, two stances, five unique rewards
+PASS practice-test.html 360 640 js: PRACTICE-OK 360 640 aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact
+PASS strike-test.html 360 640 js: STRIKE-OK 360 640 red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout
+PASS appearance-test.html 360 640 js: APPEARANCE-OK 360 640 3 rods, 5 levels, cap, bag, cancel, trial, restored kit, 4 ports, locks, selection, unlock at 6/12/21
+PASS focus-test.html 360 640 js: FOCUS-OK 360 640 idle 3, compact / details, target, pause, strike, fight, catch, journal, retry
+PASS survey-test.html 360 640 js: SURVEY-OK 360 640 20 layouts 132 button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear
+PASS pageqa.html 360 640 js: QA-OK 360 640 cast compact 3 detailed 3 | js: QA-OK 360 640 charge compact 1 detailed 1 | js: QA-OK 360 640 flight compact 1 detailed 1 | js: QA-OK 360 640 retrieve compact 4 detailed 4 | js: QA-OK 360 640 bite compact 2 detailed 1 | js: QA-OK 360 640 hit compact 2 detailed 2 | js: QA-OK 360 640 fight compact 2 detailed 2 | js: QA-OK 360 640 rage compact 2 detailed 2 | js: QA-OK 360 640 result compact 2 detailed 2
+PASS log-test.html 360 640 js: LOG-OK 360 640 6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary
+PASS extra.html 360 640 js: EXTRA-OK 360 640 help, A, motion, mute, near cast, hook, aji, return
+PASS conditions-test.html 430 932 js: CONDITIONS-OK 430 932 collapsed menu, 3 controls, crosswind and tide, actual camera, no snapping, cast mark, session, practice
+PASS book-test.html 360 640 js: BOOK-OK 360 640 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer
+PASS layers-test.html 430 932 js: LAYERS-OK 430 932 0.104 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+PASS return-test.html 430 932 js: RETURN-OK 430 932 free retarget, cancel, stance, strike, fight, stop, isolation, pause, both display modes
+PASS gesture-test.html 430 932 js: GESTURE-OK 430 932 idle, retry, reduced motion, 119/120 ms, 100/500/1801 ms, wait, details, no strike prompt
+PASS fight-practice-test.html 430 932 js: FIGHT-PRACTICE-OK 430 932 3 fish, mixed retry, overpull, opening, held pointer, result + port restored
+PASS landing-test.html 430 932 js: LANDING-OK 430 932 three fish, braced pull, two stances, five unique rewards
+PASS escape-test.html 430 932 js: ESCAPE-OK 430 932 3 species, 2 causes, 2 motion settings, no extra record, clean recall
+PASS practice-test.html 430 932 js: PRACTICE-OK 430 932 aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact
+PASS strike-test.html 430 932 js: STRIKE-OK 430 932 red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout
+PASS focus-test.html 430 932 js: FOCUS-OK 430 932 idle 3, compact / details, target, pause, strike, fight, catch, journal, retry
+PASS appearance-test.html 430 932 js: APPEARANCE-OK 430 932 3 rods, 5 levels, cap, bag, cancel, trial, restored kit, 4 ports, locks, selection, unlock at 6/12/21
+PASS survey-test.html 430 932 js: SURVEY-OK 430 932 20 layouts 132 button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear
+PASS pageqa.html 430 932 js: QA-OK 430 932 cast compact 3 detailed 3 | js: QA-OK 430 932 charge compact 1 detailed 1 | js: QA-OK 430 932 flight compact 1 detailed 1 | js: QA-OK 430 932 retrieve compact 4 detailed 4 | js: QA-OK 430 932 bite compact 2 detailed 1 | js: QA-OK 430 932 hit compact 2 detailed 2 | js: QA-OK 430 932 fight compact 2 detailed 2 | js: QA-OK 430 932 rage compact 2 detailed 2 | js: QA-OK 430 932 result compact 2 detailed 2
+PASS log-test.html 430 932 js: LOG-OK 430 932 6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary
+PASS extra.html 430 932 js: EXTRA-OK 430 932 help, A, motion, mute, near cast, hook, aji, return
+PASS book-test.html 430 932 js: BOOK-OK 430 932 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer
+PASS conditions-test.html 568 320 js: CONDITIONS-OK 568 320 collapsed menu, 3 controls, crosswind and tide, actual camera, no snapping, cast mark, session, practice
+PASS layers-test.html 568 320 js: LAYERS-OK 568 320 0.236 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+PASS return-test.html 568 320 js: RETURN-OK 568 320 free retarget, cancel, stance, strike, fight, stop, isolation, pause, both display modes
+PASS gesture-test.html 568 320 js: GESTURE-OK 568 320 idle, retry, reduced motion, 119/120 ms, 100/500/1801 ms, wait, details, no strike prompt
+PASS fight-practice-test.html 568 320 js: FIGHT-PRACTICE-OK 568 320 3 fish, mixed retry, overpull, opening, held pointer, result + port restored
+PASS escape-test.html 568 320 js: ESCAPE-OK 568 320 3 species, 2 causes, 2 motion settings, no extra record, clean recall
+PASS landing-test.html 568 320 js: LANDING-OK 568 320 three fish, braced pull, two stances, five unique rewards
+PASS practice-test.html 568 320 js: PRACTICE-OK 568 320 aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact
+PASS strike-test.html 568 320 js: STRIKE-OK 568 320 red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout
+PASS focus-test.html 568 320 js: FOCUS-OK 568 320 idle 3, compact / details, target, pause, strike, fight, catch, journal, retry
+PASS appearance-test.html 568 320 js: APPEARANCE-OK 568 320 3 rods, 5 levels, cap, bag, cancel, trial, restored kit, 4 ports, locks, selection, unlock at 6/12/21
+PASS pageqa.html 568 320 js: QA-OK 568 320 cast compact 3 detailed 3 | js: QA-OK 568 320 charge compact 1 detailed 1 | js: QA-OK 568 320 flight compact 1 detailed 1 | js: QA-OK 568 320 retrieve compact 4 detailed 4 | js: QA-OK 568 320 bite compact 2 detailed 1 | js: QA-OK 568 320 hit compact 2 detailed 2 | js: QA-OK 568 320 fight compact 2 detailed 2 | js: QA-OK 568 320 rage compact 2 detailed 2 | js: QA-OK 568 320 result compact 2 detailed 2
+PASS survey-test.html 568 320 js: SURVEY-OK 568 320 20 layouts 132 button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear
+PASS log-test.html 568 320 js: LOG-OK 568 320 6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary
+PASS extra.html 568 320 js: EXTRA-OK 568 320 help, A, motion, mute, near cast, hook, aji, return
+PASS book-test.html 568 320 js: BOOK-OK 568 320 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer
+PASS conditions-test.html 1280 800 js: CONDITIONS-OK 1280 800 collapsed menu, 3 controls, crosswind and tide, actual camera, no snapping, cast mark, session, practice
+PASS layers-test.html 1280 800 js: LAYERS-OK 1280 800 0.113 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+PASS return-test.html 1280 800 js: RETURN-OK 1280 800 free retarget, cancel, stance, strike, fight, stop, isolation, pause, both display modes
+PASS gesture-test.html 1280 800 js: GESTURE-OK 1280 800 idle, retry, reduced motion, 119/120 ms, 100/500/1801 ms, wait, details, no strike prompt
+PASS fight-practice-test.html 1280 800 js: FIGHT-PRACTICE-OK 1280 800 3 fish, mixed retry, overpull, opening, held pointer, result + port restored
+PASS escape-test.html 1280 800 js: ESCAPE-OK 1280 800 3 species, 2 causes, 2 motion settings, no extra record, clean recall
+PASS landing-test.html 1280 800 js: LANDING-OK 1280 800 three fish, braced pull, two stances, five unique rewards
+PASS practice-test.html 1280 800 js: PRACTICE-OK 1280 800 aji, tai, saba, early tap, hook, retry, timeout, mixed exit, port and journal intact
+PASS strike-test.html 1280 800 js: STRIKE-OK 1280 800 red stem, tip, mute, compact dial, optional details, early press, water 1199/1200, dial 922/923 and 1199/1200, timeout
+PASS focus-test.html 1280 800 js: FOCUS-OK 1280 800 idle 3, compact / details, target, pause, strike, fight, catch, journal, retry
+PASS appearance-test.html 1280 800 js: APPEARANCE-OK 1280 800 3 rods, 5 levels, cap, bag, cancel, trial, restored kit, 4 ports, locks, selection, unlock at 6/12/21
+PASS survey-test.html 1280 800 js: SURVEY-OK 1280 800 20 layouts 132 button checks, details, escape, guide, menu, zoom 2/4x, equipment, trial, growth, 14px snap, drag, cancel, 6 waves, both stances and unreachable aim, edit, guided cast, landing, retry, clear
+PASS pageqa.html 1280 800 js: QA-OK 1280 800 cast compact 3 detailed 3 | js: QA-OK 1280 800 charge compact 1 detailed 1 | js: QA-OK 1280 800 flight compact 1 detailed 1 | js: QA-OK 1280 800 retrieve compact 4 detailed 4 | js: QA-OK 1280 800 bite compact 2 detailed 1 | js: QA-OK 1280 800 hit compact 2 detailed 2 | js: QA-OK 1280 800 fight compact 2 detailed 2 | js: QA-OK 1280 800 rage compact 2 detailed 2 | js: QA-OK 1280 800 result compact 2 detailed 2
+PASS log-test.html 1280 800 js: LOG-OK 1280 800 6 catches incl. saba, free return, latest 5, replay both spots, resumed kit, trial cleared, 1m boundary
+PASS extra.html 1280 800 js: EXTRA-OK 1280 800 help, A, motion, mute, near cast, hook, aji, return
+PASS book-test.html 1280 800 js: BOOK-OK 1280 800 layout, 3 presets, 10 catch totals, 3 rods, per-rod levels, 2 items, 3 distances, 2 release modes, 32 paired points, 3 topics, 5 chapters, 15 steps, 3 fish, 6 photos, matched audio, viewer
+PASS insets-test.html 844 270 js: INSETS-OK 844 270 return button and gear, both views
+TOTAL 130/130
+
+Previews up to date
+Environment19 45000 motion samples, cap, actual bearing, cast bearing, stage guards, practice
+aji warning / brake / drag / opening OK, escape after first run, 320 vs 319 ms [ '18.88', '22.90' ]
+tai warning / brake / drag / opening OK, escape after first run, 320 vs 319 ms [ '42.31', '52.36' ]
+saba warning / brake / drag / opening OK, escape after first run, 320 vs 319 ms [ '25.24', '30.19' ]
+Fight outcomes 72 landing geometry samples 10368 saba reversal / reduced motion OK
+Stance 0 casts 189 first 184 with retry 5 total bites 189 max retries 1
+Stance 1 casts 189 first 182 with retry 7 total bites 189 max retries 1
+Growth configurations 3360 seeded launches 10080
+Reward, retained target, trial rollback and re-equipping OK
+69 m ripple, straight release at 500 ms (synthetic, 1000 trials per kit)
+start mean distance m 1.256 within 1 m 275 within 3.8 m 1000
+3 fish mean distance m 1.184 within 1 m 307 within 3.8 m 1000
+21 fish mean distance m 0.754 within 1 m 791 within 3.8 m 1000
+max gear only mean distance m 0.837 within 1 m 646 within 3.8 m 1000
+21 fish + max gear mean distance m 0.335 within 1 m 1000 within 3.8 m 1000
+69 m ripple, straight release at 250 ms (synthetic, 1000 trials per kit)
+start mean distance m 3.075 within 1 m 0 within 3.8 m 740
+3 fish mean distance m 2.900 within 1 m 0 within 3.8 m 821
+21 fish mean distance m 1.847 within 1 m 65 within 3.8 m 1000
+max gear only mean distance m 2.052 within 1 m 39 within 3.8 m 1000
+21 fish + max gear mean distance m 0.821 within 1 m 726 within 3.8 m 1000
+Harbor OK | 0-30 catches, 4 views, result boundary, master trial to earned level
+Journal OK: 30 casts, latest 5, old slot migration, saba, 2 spots, equipment, trial separation, 39 invalid saves, cross-tab conflicts, 5 storage failures
+No passive or cancelled hook, single aji burst, tai waits for 600 ms of stillness
+Same world path at both stances, lead and return, 8/10/16 ms frames, 1199/1200 ms deadline
+Blind practice preserves position, three fish, ten distinct cached sounds including drag slip
+Release vs camera 72 paths, maximum discrepancy 6.355287432313019e-14
+Short to full windup 96 cases, release jump 0 max per 1 ms 2.711953377500685
+aji dips [ms, logical px] [ [ 184, 10 ], [ 443, 14 ], [ 772, 18 ] ] wake offset 57.987446095759125
+tai dips [ms, logical px] [ [ 554, 28 ] ] wake offset 3
+saba dips [ms, logical px] [ [ 267, 12 ], [ 555, 20 ] ] wake offset 28.578967846793113
+Fish motion 25872 samples, x bounds [ 139.7615230130724, 277.5986380175319 ] max delta per 16ms [standard, reduced] [ 9.543786505248821, 4.6764553875719175 ]
+Audio: 11 deterministic signals, mock playback, mute, no duplicate pre-bite/hit on 97ms frames
+Winning transition: 8m and 72m, normal and reduced
+Tip position across hook 960 cases, maximum discrepancy 0
+Body17 6320 grip/pivot samples, max radians 0.092
+Swim18 1512 species/drive samples, distinct silhouettes and bounded reduced-motion tail
+Stance round trips 5330 reachable 4351 out of reach 979
+Area bounds at 8..72 m, including both bearing limits { outlines: 18720, previews: 16380, samples: 49140 }
+Matched throw sets 3024 rates [ 0.17, 0.15, 0.1, 0.04 ] RMS in polar chart metres [ 2.354, 2.0771, 1.3847, 0.5539 ]
+60 m, spread rate 0.17 diameter 10.2 m, distinct outcomes 256 of 256
+60 m, spread rate 0.15 diameter 9.0 m, distinct outcomes 256 of 256
+60 m, spread rate 0.1 diameter 6.0 m, distinct outcomes 256 of 256
+60 m, spread rate 0.04 diameter 2.4 m, distinct outcomes 256 of 256
+Guided casts entering retrieve 216 landing projections 1296
+Guided bite, hook, catch and target retained aji 12.08 m
+Guided bite, hook, catch and target retained tai 69.27 m
+Free cast restored at 8, 40 and 72 m
+Filtered first 25 ms: strike over pecks (aji dB) 10.1 10.0 8.1 · over tug (tai dB) 8.2 · 10 cached variants and mute OK
+Water16 OK | 2 spots x 4 scenes x 3 crops, bounded, quiet zone, gentle, wind
+caught 1000 マダイ
+caught 500 マダイ
+caught 1500 アジ
+A hold, explicit wait, missed HIT passed
+cancel, second finger, duplicate wait, escape, short tap, return passed
+B boundary x4 and single swipe passed
+72 camera paths, 16 ms simulation {
+  samples: 7608,
+  retSamples: 43368,
+  worstX: 9.999778703111986,
+  worstY: 0.05499901342560559,
+  maxLandingStep: 2.000473895686086,
+  retErr: 5.684341886080802e-14
+}
+fish drawn once and in frame through fight 972
+all target depths reachable [
+  [ 12, 'aji' ],
+  [ 26, 'aji' ],
+  [ 40, 'tai' ],
+  [ 54, 'aji' ],
+  [ 69, 'tai' ],
+  [ 33, 'saba' ]
+]
+325 casts, 500 ms reel, 10 s wait { bite: 278, noBite: 47, extraReelBites: 47, offscreenCueSamples: 195 }
+pointer direction and twitch tracking passed
+example offscreen { d: 70, a: -9, elapsed: 110, cue: '右から接近 ▶' }
+Standalone SHA-256 1b14a416e34daf3b9762a1f9bff31f0b025a98b9b7d195d6b0ef4e4889c98c1e
