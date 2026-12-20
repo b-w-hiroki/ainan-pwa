@@ -6,6 +6,33 @@ window.paused=true
  const frames=ms=>{while(ms>0){const dt=Math.min(16,ms);g.step(dt);ms-=dt}render()}
  const pixels=el=>new Uint32Array(el.getContext('2d').getImageData(0,0,el.width,el.height).data.buffer)
  const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i])
+ // A reset can switch Chromium Canvas raster paths; allow tiny channel
+ // rounding only when coverage is unchanged and the change stays sparse.
+ // Keep exact checks for layers that should never have repainted.
+ const sameAfterRefit=(a,b)=>{
+  if(a.length!==b.length)return false
+  let changed=0
+  for(let i=0;i<a.length;i++){
+   const x=a[i],y=b[i]
+   if(x===y)continue
+   const ax=x>>>24,ay=y>>>24
+   if((ax===0)!==(ay===0)||Math.abs(ax-ay)>2||++changed>a.length*.02)return false
+   // getImageData gives unpremultiplied channels, amplifying rounding at thin edges.
+   for(const k of [0,8,16])if(Math.abs((x>>>k&255)*ax-(y>>>k&255)*ay)>2*255)return false
+  }
+  return true
+ }
+ const filled=new Uint32Array(100).fill(0xff545454)
+ const rounded=filled.slice();rounded[0]=0xff555454
+ const ghost=filled.slice();ghost[0]=0
+ const faintGhost=new Uint32Array(100);faintGhost[0]=0x01000000
+ const smear=filled.slice();smear[0]=smear[1]=smear[2]=0xff555454
+ const wrong=filled.slice();wrong[0]=0xff5a5454
+ const thin=filled.slice();thin[0]=0x04440000
+ const thinRounded=thin.slice();thinRounded[0]=0x05330000
+ check(sameAfterRefit(filled,rounded)&&sameAfterRefit(thin,thinRounded)&&!sameAfterRefit(filled,ghost)&&
+  !sameAfterRefit(new Uint32Array(100),faintGhost)&&!sameAfterRefit(filled,smear)&&
+  !sameAfterRefit(filled,wrong),'pixel guard accepts visible residue')
  const requests=()=>Array.from(pictures.keys()).sort().join(',')
  const monitor=new MutationObserver(()=>{
   if(!$('app').classList.contains('ready'))return
@@ -43,7 +70,7 @@ window.paused=true
   check(area>0&&area<.45,'expected small clear regions, got '+area)
   const partial=pixels(canvas)
   fit();render()
-  check(same(partial,pixels(canvas)),'residual foreground pixels')
+  check(sameAfterRefit(partial,pixels(canvas)),'residual foreground pixels')
   check(!pictures.has('portrait')&&!pictures.has('catchSheet'),'unused sheets loaded')
   for(const spot of [1,0]){
    g.spot=spot;g.reset()
@@ -52,11 +79,13 @@ window.paused=true
    render()
    const base=pixels(coast),body=pixels(dock)
    check(art[key]&&base.some(v=>v)&&body.some(v=>v),'empty layer after switch')
+   const stationary=[coastDraws,dockDraws]
    for(let j=0;j<39;j++)frames(33)
+   check(coastDraws===stationary[0]&&dockDraws===stationary[1],'cached shore or actor repainted before refit')
    const front=pixels(canvas)
    fit();render()
-   check(same(front,pixels(canvas)),'stale pixels at '+spot)
-   check(same(base,pixels(coast))&&same(body,pixels(dock)),'unstable shore or actor')
+   check(sameAfterRefit(front,pixels(canvas)),'stale pixels at '+spot)
+   check(same(base,pixels(coast))&&sameAfterRefit(body,pixels(dock)),'unstable shore or actor after refit')
   }
   const before=coastDraws
   g.charge();frames(500);g.launch();frames(660)

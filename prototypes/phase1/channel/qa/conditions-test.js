@@ -17,7 +17,12 @@ window.paused=true
   const controls=[...document.querySelectorAll('main button')].filter(el=>el.getClientRects().length)
   check(controls.length===3,'extra default controls')
   tap('menuToggle')
-  check(visible('seaConditions')&&!visible('seaCondition'),'uncollapsed setting')
+  const seaDetails=$('seaConditions')
+  // Chromium may return rectangles for content in closed <details>.
+  // Check the actual disclosure state and pointer hit, not those rectangles.
+  const closedSelect=$('seaCondition'),rClosed=closedSelect.getBoundingClientRect()
+  const closedHit=document.elementFromPoint(rClosed.left+rClosed.width/2,rClosed.top+rClosed.height/2)
+  check(visible('seaConditions')&&!seaDetails.open&&!closedSelect.contains(closedHit),'uncollapsed setting')
   $('seaConditions').querySelector('summary').click()
   const select=$('seaCondition');select.scrollIntoView({block:'nearest'})
   const r=select.getBoundingClientRect()
