@@ -29,8 +29,19 @@ window.paused=true
   for(let i=0;i<a.length;i++)if(a[i]!==b[i])n++
   return n
  }
- const actor=()=>pixels(canvas,0,.25,.55,.65)
- const coast=()=>pixels(canvas,0,0,1,.35)
+ // Composite the four actual surfaces at their registered pixel positions.
+ const composite=document.createElement('canvas')
+ function frame(){
+  composite.width=canvas.width;composite.height=canvas.height
+  const ctx=composite.getContext('2d'),strip=$('dockPlane')
+  ctx.drawImage($('coastPlane'),0,0)
+  ctx.drawImage($('sprayPlane'),0,0,canvas.width,canvas.height)
+  if(!strip.hidden)ctx.drawImage(strip,0,canvas.height-strip.height)
+  ctx.drawImage(canvas,0,0)
+  return composite
+ }
+ const actor=()=>pixels(frame(),0,.25,.55,.65)
+ const coast=()=>pixels(frame(),0,0,1,.35)
  const preview=()=>pixels($('gearPreview'))
  const stage=scene=>Harbor.stage(scene.score,scene.kit)
  function ports(max,selected){

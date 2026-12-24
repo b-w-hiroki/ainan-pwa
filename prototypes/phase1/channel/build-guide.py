@@ -18,21 +18,26 @@ CHAPTERS = [
     ('record', '釣果を残す', '狙いを決めて投げた回数と、そのうちの好投数を手帖で比べます。釣れなくても好投は記録されます。',
      [('釣果', '3魚種の内訳'), ('好投', '狙いから1 m以内'), ('最小ずれ', '狙いに最も近い一投'), ('履歴', '直近5投の着水')]),
     ('crossing', '灯台前からサバを狙う', '双眼鏡で「桟橋」を押すと、灯台前から見た海に切り替わります。横切る銀色の筋を探しましょう。',
-     [('立ち位置', '桟橋と灯台前'), ('目印', '銀の筋の少し先'), ('誘い', '短く引いて止める'), ('アタリ', '左右に2回')])
+     [('立ち位置', '桟橋と灯台前'), ('目印', '銀の筋の少し先'), ('誘い', '短く引いて止める'), ('アタリ', '左右に2回')]),
+    ('recover', '逃した魚でもう一度', '釣れなかった一投を振り返って、苦手な操作だけを試せます。練習を何度繰り返しても手帖や釣果は変わりません。',
+     [('合わせに遅れた', 'ウキの動きを練習'), ('引きに負けた', 'ファイトを練習'), ('仕掛けを回収した', '着水点を見直す')])
 ]
 SHOTS = [
     ('port', '港で準備する', '右上の三本線でメニューを開き、「装備」を選ぶ。', '操作に迷ったら「遊び方と設定」へ。'),
     ('equip', '装備を試す', '「名人を体験」で灯まつりへ。竿や小物を替えて着水のブレを比べる。', '「港の景色」で夕映えを選んで反映。×で取り消し。'),
     ('watch', '沖に狙いを定める', '「手前」「沖へ」で波紋を選び、「ここを狙う」で港に戻る。', '右上の調整ボタンで距離、ブレ、装備を確認。'),
-    ('cast', '中央で指を離す', '「投げる」を長押し。左右に指を動かし、目安が中央に来たら離す。', '狙いを外すには港で「解除」。'),
-    ('retrieve', '巻いてから止める', '「巻く」を半秒ほど押して離す。魚が寄ったら、そのまま待つ。', '縦線2本は「待つ」、回転矢印は「ちょい巻き」。'),
+    ('cast', '中央で指を離す', '指と円弧を目印に「投げる」を長押し。目盛りが中央に来たら離す。', '狙いを外すには港で「解除」。'),
+    ('retrieve', '巻いてから止める', '「巻く」を半秒ほど押して離す。魚が寄ったら、そのまま待つ。', 'Ⅱが光ったら「待つ」。魚影が遠く、指の絵が戻ったらもう一度巻く。'),
     ('bite', '赤い先が消えたら', 'ウキの赤い先が見える間は待つ。先まで沈んで糸が張ったら、水面か右下の竿をタップ。', 'アジは横へ走り、マダイは潜り、サバは急に反転する。'),
     ('fight', '暴れたら手を止める', '竿が曲がり、STOPが出たら早めに指を離す。静まった直後は一巻きで多く寄せられる。', '青は巻き取り、赤は魚の逃走。'),
     ('success', '結果を確かめる', '魚の名前、投げた場所と着水距離を確認。', '「もう一投」で同じ狙いを引き継げる。'),
     ('journal', '手帖をひらく', '港か結果画面のメニューで「手帖」を開き、投げ直したい一投を選ぶ。', '記録の足場と狙いに戻って投げ直せる。'),
     ('beacon', '灯台を目印に', '最初の60 mから灯台前に切り替え、「手前」を3回。31.8 mの銀の筋の先で「ここを狙う」。', '投げる前に、同じ魚までの距離と角度が変わる。'),
     ('landing', '走りを受け止める', '少し巻いて止め、銀の筋を待つ。ウキの赤い先が消えたら合わせる。', '急な切り返しが収まったら巻き、最後に竿をしならせて引き上げる。'),
-    ('saba', '夕映えの記念画', 'Lv.5以上で潮風キャップを着けると、夕景の記念画に。名人体験でも試せる。', '絵は3魚種に各2枚。実際の装備や景色のすべては反映しない。')
+    ('saba', '夕映えの記念画', 'Lv.5以上で潮風キャップを着けると、夕景の記念画に。名人体験でも試せる。', '絵は3魚種に各2枚。実際の装備や景色のすべては反映しない。'),
+    ('miss', '逃した場面に戻る', '水面に残る引き波が消えたら「ファイトを練習」。合わせに遅れたときは「合わせを練習」。', '練習は逃したのと同じ種類の魚で始まる。'),
+    ('drill', '引きが弱まるのを待つ', 'STOPが出たら手を止める。竿が戻り、巻くボタンが金色になった直後に一巻き。', '「結果に戻る」で元の一投へ。港のメニューでは3魚種から選べる。'),
+    ('revisit', '前の着水点を見直す', '回収後に「沖を見直す」。白い輪の朱色の点が前回の着水、黄色が次の狙い。', '自由投げでも前の位置が分かる。矢印で取り消し、確定は「ここを狙う」。')
 ]
 
 def photo(path, standalone):
@@ -388,7 +393,7 @@ footer a{color:var(--gold)}
 .focusText a{display:inline-block;margin-top:8px;line-height:44px;color:var(--gold);font-size:14px;font-weight:700}
 .focusText a:hover{text-decoration:underline;text-underline-offset:5px}
 #screens,.calcIntro{padding-top:45px}
-.indexLinks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:620px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);font-weight:bold;font-size:14px;color:var(--sea)}
+.indexLinks{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));max-width:620px;margin-top:18px;border:1px solid var(--line);border-radius:10px;background:var(--ivory);font-weight:bold;font-size:14px;color:var(--sea)}
 .indexLinks a{display:grid;place-items:center;text-align:center;min-height:46px}
 .indexLinks a+a{border-left:1px solid var(--line)}
 .indexLinks a:hover{background:#eff6ee}
@@ -531,7 +536,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
   </nav>
   <div class="spread">
    <div class="cover">
-    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 12</span>
+    <span class="kicker">AINAN &nbsp; / &nbsp; FIELD GUIDE &nbsp; 14</span>
     <h1>潮目の手帖</h1>
     <p>釣果を重ねると、釣り師の装いも港の景色も変わっていく。</p>
    </div>
@@ -568,7 +573,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  <section id="screens">
   <div class="sectionTitle"><i>01</i><h2>港から手帖まで</h2></div>
   <p class="lead">各画面をタップすると拡大できます。釣りを一時停止するには指を離して右上の三本線を押します。メニューの「詳しい表示」はゲームを開き直すとオフに戻ります。</p>
-  <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">合わせ</a><a href="#record">釣果と手帖</a><a href="#crossing">灯台前</a></div>
+  <div class="indexLinks"><a href="#prepare">釣り支度</a><a href="#read">合わせ</a><a href="#record">釣果と手帖</a><a href="#crossing">灯台前</a><a href="#recover">再挑戦</a></div>
   @SHOTS@
  </section>
  <aside id="retry">
@@ -729,7 +734,7 @@ figure p+p{margin-top:7px;color:var(--sea);font-weight:700}
  </div>
 </section>
 </main>
-<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 12</span><a href="#top">先頭へ ↑</a></div></footer>
+<footer><div class="wrap"><span>AINAN　/　フェーズ 1　試作 14</span><a href="#top">先頭へ ↑</a></div></footer>
 <dialog id="viewer" aria-labelledby="caption">
  <div class="dialogBar"><button id="prev" type="button" aria-label="前の画面">‹</button><div id="caption" aria-live="polite"></div><button id="forward" type="button" aria-label="次の画面">›</button><button type="button" id="close" aria-label="閉じる" autofocus>×</button></div>
  <img id="large" alt="">

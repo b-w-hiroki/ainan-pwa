@@ -1,0 +1,14 @@
+/* Reuse the fishing controls. The report replaces them on the last frame. */
+#app.practicing.liveFight[data-phase=fight] footer{display:flex}
+.drillModes{
+ display:grid;grid-template-columns:1fr 1fr;gap:3px;padding:3px;margin:0 0 9px;
+ border:1px solid #c1d8d1;border-radius:15px;background:#e4efed
+}
+.drillModes button{
+ min-height:44px;background:transparent;color:#315961;
+ border-radius:11px;font:700 14px var(--type)
+}
+.drillModes button[aria-pressed=true]{
+ background:#0e5963;color:#fff;box-shadow:0 1px 3px #06364926
+}
+#drillHint{font-weight:700;color:#164753}

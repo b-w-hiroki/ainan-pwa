@@ -1,0 +1,154 @@
+2026-12-19 · Qt WebEngine · v15 · isolated journals
+8 viewport sizes × 15 checks + 1 isolated reload + 1 simulated landscape inset check
+
+appearance-test 1280 800 PASS
+appearance-test 320 480 PASS
+appearance-test 360 640 PASS
+appearance-test 390 844 PASS
+appearance-test 430 932 PASS
+appearance-test 568 320 PASS
+appearance-test 844 390 PASS
+appearance-test 932 430 PASS
+book-test 1280 800 PASS
+book-test 320 480 PASS
+book-test 360 640 PASS
+book-test 390 844 PASS
+book-test 430 932 PASS
+book-test 568 320 PASS
+book-test 844 390 PASS
+book-test 932 430 PASS
+escape-test 1280 800 PASS
+escape-test 320 480 PASS
+escape-test 360 640 PASS
+escape-test 390 844 PASS
+escape-test 430 932 PASS
+escape-test 568 320 PASS
+escape-test 844 390 PASS
+escape-test 932 430 PASS
+extra 1280 800 PASS
+extra 320 480 PASS
+extra 360 640 PASS
+extra 390 844 PASS
+extra 430 932 PASS
+extra 568 320 PASS
+extra 844 390 PASS
+extra 932 430 PASS
+fight-practice-test 1280 800 PASS
+fight-practice-test 320 480 PASS
+fight-practice-test 360 640 PASS
+fight-practice-test 390 844 PASS
+fight-practice-test 430 932 PASS
+fight-practice-test 568 320 PASS
+fight-practice-test 844 390 PASS
+fight-practice-test 932 430 PASS
+focus-test 1280 800 PASS
+focus-test 320 480 PASS
+focus-test 360 640 PASS
+focus-test 390 844 PASS
+focus-test 430 932 PASS
+focus-test 568 320 PASS
+focus-test 844 390 PASS
+focus-test 932 430 PASS
+gesture-test 1280 800 PASS
+gesture-test 320 480 PASS
+gesture-test 360 640 PASS
+gesture-test 390 844 PASS
+gesture-test 430 932 PASS
+gesture-test 568 320 PASS
+gesture-test 844 390 PASS
+gesture-test 932 430 PASS
+insets-test 844 270 PASS
+landing-test 1280 800 PASS
+landing-test 320 480 PASS
+landing-test 360 640 PASS
+landing-test 390 844 PASS
+landing-test 430 932 PASS
+landing-test 568 320 PASS
+landing-test 844 390 PASS
+landing-test 932 430 PASS
+layers-test 1280 800 PASS
+layers-test 320 480 PASS
+layers-test 360 640 PASS
+layers-test 390 844 PASS
+layers-test 430 932 PASS
+layers-test 568 320 PASS
+layers-test 844 390 PASS
+layers-test 932 430 PASS
+log-test 1280 800 PASS
+log-test 320 480 PASS
+log-test 360 640 PASS
+log-test 390 844 PASS
+log-test 430 932 PASS
+log-test 568 320 PASS
+log-test 844 390 PASS
+log-test 932 430 PASS
+pageqa 1280 800 PASS
+pageqa 320 480 PASS
+pageqa 360 640 PASS
+pageqa 390 844 PASS
+pageqa 430 932 PASS
+pageqa 568 320 PASS
+pageqa 844 390 PASS
+pageqa 932 430 PASS
+practice-test 1280 800 PASS
+practice-test 320 480 PASS
+practice-test 360 640 PASS
+practice-test 390 844 PASS
+practice-test 430 932 PASS
+practice-test 568 320 PASS
+practice-test 844 390 PASS
+practice-test 932 430 PASS
+reload 390 844 PASS
+return-test 1280 800 PASS
+return-test 320 480 PASS
+return-test 360 640 PASS
+return-test 390 844 PASS
+return-test 430 932 PASS
+return-test 568 320 PASS
+return-test 844 390 PASS
+return-test 932 430 PASS
+strike-test 1280 800 PASS
+strike-test 320 480 PASS
+strike-test 360 640 PASS
+strike-test 390 844 PASS
+strike-test 430 932 PASS
+strike-test 568 320 PASS
+strike-test 844 390 PASS
+strike-test 932 430 PASS
+survey-test 1280 800 PASS
+survey-test 320 480 PASS
+survey-test 360 640 PASS
+survey-test 390 844 PASS
+survey-test 430 932 PASS
+survey-test 568 320 PASS
+survey-test 844 390 PASS
+survey-test 932 430 PASS
+Passed 122 / 122
+
+Layers · fraction of the screen cleared per foreground pass while idle
+js: LAYERS-OK 1280 800 0.113 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+js: LAYERS-OK 320 480 0.116 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+js: LAYERS-OK 360 640 0.110 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+js: LAYERS-OK 390 844 0.105 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+js: LAYERS-OK 430 932 0.104 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+js: LAYERS-OK 568 320 0.236 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+js: LAYERS-OK 844 390 0.257 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+js: LAYERS-OK 932 430 0.249 two images, full DPR, moving sea, partial clear, stance, camera, result, fallback
+
+Real-time mouse input · standalone · 390×844 · elapsed seconds, includes waits
+0.83 ready cast AINAN ｜ 港の一投　潮目の手帖
+1.02 drone True
+1.66 aim 灯台前、31.8 m、波紋 3 / 6
+2.5 casting flight
+5.17 retrieve retrieve
+6.17 nibble
+7.83 hooked
+8.19 fight ['fight', '巻く', '17%', '48%']
+8.73 fight ['fight', 'STOP', '12.5%', '58%']
+10.84 fight ['fight', '巻く', '24.5943%', '54%']
+13.74 fight ['fight', 'STOP', '1.5943%', '97%']
+16.49 fight ['fight', '巻く', '17.1016%', '91.5%']
+18.7 result ['釣り上げ成功！', '1', '釣り師 Lv.1\u3000次のLvまであと2尾']
+19.01 journal ['1 投', '第1投\u3000灯台前\u3000サバ\u3000狙い 31.8 m']
+19.77 recast flight
+21.51 second splash retrieve

@@ -19,11 +19,44 @@ function spray(x,y,dt,radius){
  }
  c.restore()
 }
-function fishShape(x,y,w,t,dir,opacity,tilt=0){
+// v18: recognizable underwater species silhouettes. The existing surface
+// gate defines position and timing; the animal's tail and fins only decorate it.
+function swim18(id,t,drive=0,still=false){
+ const tai=id==='tai',saba=id==='saba',f=still?.28:1
+ const phase=t*(tai?5.6:saba?12.8:8.9)
+ return {depth:tai?15.5:saba?7.3:10.2,
+  tail:sin(phase)*(.14+.24*cap(drive))*f,
+  fin:sin(phase*.63+1.2)*(.1+.14*cap(drive))*f,
+  pulse:sin(phase*.5)*f}
+}
+function fishShape(x,y,w,t,dir,opacity,tilt=0,id='aji',drive=0,still=false){
+ const swim=swim18(id,t,drive,still),d=swim.depth,tai=id==='tai',saba=id==='saba'
+ const ink=tai?'#173c51':saba?'#063651':'#073e54'
  c.save();c.translate(x,y);c.rotate(tilt);c.scale(-dir*w/70,w/70);c.globalAlpha=opacity
- c.fillStyle='#053e56';c.beginPath();c.moveTo(-30,0);c.bezierCurveTo(-24,-12,-4,-13,25,0);c.bezierCurveTo(-3,13,-25,11,-30,0);c.fill()
- let wave=sin(7*t)*4.7;poly([16,0,33,-8+wave,30,wave,33,8+wave],'#053e56')
- poly([-4,4,7,14,4,2,-5,-5,6,-13,4,-2],'#053e56')
+ // Tail beat pivots around the caudal peduncle, not around the fish centre.
+ c.save();c.translate(21,0);c.rotate(swim.tail)
+ const fork=saba?10:tai?6.7:9
+ poly([-3,-2,14,-fork,10,0,14,fork,-3,2],ink)
+ c.restore()
+ c.fillStyle=ink;c.beginPath();c.moveTo(-31,0)
+ c.bezierCurveTo(-26,-d*.83,-13,-d,1,-d*.87)
+ c.bezierCurveTo(10,-d*.66,17,-d*.26,23,-1.9)
+ c.lineTo(23,1.9)
+ c.bezierCurveTo(11,d*.49,4,d*.93,-10,d*.79)
+ c.bezierCurveTo(-23,d*.73,-30,d*.32,-31,0);c.fill()
+ if(w>=26){
+  // Species-specific contours: bream dorsal spines, mackerel long fin,
+  // horse mackerel high front dorsal and narrow fork.
+  if(tai)poly([-20,-d*.6,-16,-d*1.14,-12,-d*.81,-9,-d*1.24,-5,-d*.86,0,-d*1.16,7,-d*.6],ink)
+  else if(saba)poly([-12,-d*.76,-4,-d*1.56,4,-d*.79,11,-d*.4,16,-d*.65,19,-d*.19],ink)
+  else poly([-13,-d*.82,-5,-d*1.42,3,-d*.73,12,-d*.34],ink)
+  c.save();c.translate(-7,2);c.rotate(swim.fin)
+  poly([-2,-1,13,6.5,9,1],tai?'#405665':'#246279')
+  c.restore()
+  // A subtle lateral line, not a flashing bite cue. No gradients or new images.
+  curve(-22,2,-2,d*.31,17,1,tai?'#79909970':'#8bd5df65',saba?1.1:.8)
+  ellipse(-23,-d*.18,1.15,1.12,'#9ecece9e')
+ }
  c.restore()
 }
 // One painted bay, with a separate projection for objects on the water plane.
@@ -37,31 +70,35 @@ function sea(m,t,h){
  const crop=Math.min(1024-sy,sh)
  const sx=cap(30+(1536-sw-42)*smooth(q)*(.98+m.lat*.002)*glide,0,1536-sw)
  const scene=Harbor.view(g)
- Harbor.paint(c,art,scene,[sx,sy,sw,crop],[0,0,390,vh],t,m.still,g.spot)
+ const coast=(307-sy)/crop*vh
+ const src=[sx,sy,sw,crop],dst=[0,0,390,vh]
+ // Ignore subpixel drift after the camera settles. The projection and the
+ // actual source rectangle are never rounded, only the repaint comparison.
+ const key=[scene,g.spot,m.still,artRevision,h,...src.map(n=>Math.round(n*16)),Math.round(q*2048)].join(':')
+ Layers.backdrop(key,g.time.now,()=>{
+  Harbor.background(c,art,scene,src,dst,g.spot)
+  let tone=c.createLinearGradient(0,coast,0,vh)
+  tone.addColorStop(0,'rgba(4,61,135,0)');tone.addColorStop(.4,'rgba(1,80,130,'+(.045+q*.17)+')')
+  tone.addColorStop(1,'rgba(0,67,105,'+(.015+q*.43)+')')
+  c.fillStyle=tone;c.fillRect(0,coast,390,vh-coast)
+ },()=>{
+  Harbor.movement(c,scene,src,dst,t,m.still,g.spot)
+  surface(m,t,h,vh,coast,scene,q,src,dst)
+ })
+}
+function surface(m,t,h,vh,coast,scene,q,src,dst){
  if(scene===3){
   const opacity=g.phase==='cast'?1:g.phase==='flight'?1-smooth(m.flight/.2):g.phase==='result'?1-m.fade:0
   Harbor.festival(c,390,Math.min(68,vh*.093),cap(vh/825,.64,1),t,m.still,opacity)
  }
- const coast=(307-sy)/crop*vh
  // Wake pinpricks outside the float's reading area.
  for(let i=0;i<3;i++){
   let x=319-i*23-((t*3.2)%505)-q*109,y=coast-vh*(.10+i*.023)+5*sin(t*.65+i)
+  if(x<-11||x>401||y<-10)continue
   for(let j of [-1,1])curve(x,y,x+j*2,y-4,x+j*(7+i),y-1+sin(t*3+i)*2,'#ffffffed',1.45)
  }
- let tone=c.createLinearGradient(0,coast,0,vh)
- tone.addColorStop(0,'rgba(4,61,135,0)');tone.addColorStop(.4,'rgba(1,80,130,'+(.045+q*.17)+')')
- tone.addColorStop(1,'rgba(0,67,105,'+(.015+q*.43)+')')
- c.fillStyle=tone;c.fillRect(0,coast,390,vh-coast)
- // Only a few glints crest at a time. Keep the central zone quiet.
- for(let i=0;i<83;i++){
-  const fx=(i*71.47+19)%390,fy=coast+(h-coast)*(.06+((i*41.83)%79)/75)
-  const a=sin(i*5.7+t*(1.4+i%4*.27))
-  if(a<(scene>=2?.74:.54)||Math.hypot(fx-m.fx,fy-m.fy)<86)continue
-  const s=(a-.54)*1.8
-  c.globalAlpha=s*(m.still?.47:.84);line(fx-s*(i%7+1),fy,fx+s*(i%7+1),fy-.4,'#eeffff',1.25)
-  if(i%4===3&&s>.52)poly([fx-4*s,fy,fx-.7,fy-.7,fx,fy-6*s,fx+.7,fy-.8,fx+4*s,fy,fx+.7,fy+.7,fx,fy+5*s,fx-.7,fy+.7],'#ffffea')
- }
- c.globalAlpha=1
+ // The moving wave field shares the exact source crop with the bay.
+ Water16.paint(c,src,dst,t,m.still,g.spot,scene,[m.fx,m.fy],Environment19.profile(g.condition).waves)
  for(let j=0;j<8;j++){
   const d=5+10*j,side=j%2===0?-4.8:4.5
   let [x,y]=m.project(side,d)
@@ -71,18 +108,7 @@ function sea(m,t,h){
    poly([-9,0,-4,-1.7,5,0,8,-2,8,2,4,0,-4,1.6],'#0238534f');c.restore()
   }
  }
- // Small foam streaks anchored in world space, distinct from the distant painted waves.
- const start=Math.floor((m.dep-28)/2)*2
- for(let j=start;j<start+56;j+=2)for(let k=-4;k<=4;k++){
-  const i=j*61+k*11
-  let [x,y]=m.project(k*4+3.2*sin(i*7.31)+.24*sin(t*.5+i),j+1.6*cos(i*4.03))
-  if(x<-20||x>410||y<coast+22||y>vh||Math.hypot(x-m.fx,y-m.fy)<66)continue
-  let v=.5+.5*sin(i*2.6+t*(1.1+Math.abs(i)%5*.4)),sz=cap(y/h+.37,.45,1.2)
-  let len=(3+12*Math.abs(i%8)/7)*v*sz
-  c.globalAlpha=v*(m.still?.19:.41)*(1-.51*m.arc)
-  curve(x-len,y,x,y-1.6,x+len,y-.7,'#dbffff',.7+v)
- }
- c.globalAlpha=1
+
 }
 function floatBody(x,y,t,m,dip,air,hit,po){
  const waiting=g.phase==="cast"||air&&g.age<158,tug=g.phase==="bite"?biteMotion(g.age):hit?takeMotion(g.age,m.still):null
@@ -98,6 +124,22 @@ function floatBody(x,y,t,m,dip,air,hit,po){
    curve(-rx*.8,ry*.58+1,-rx*.48,ry*1.1,-rx*.24,ry+1,'#fffcea',1.7)
   }
   c.globalAlpha=1
+  // A low-contrast downstream tail reads as continuous current, not a bite.
+  // The new drift ceases at the bounded displacement; the strike still
+  // starts only from the held fish and the red stem's existing motion.
+  if(g.phase==='retrieve'&&!g.practice&&g.driftCarry<Environment19.maxCarry){
+   const flow=Environment19.profile(g.condition)
+   if(flow.dx||flow.dy){
+    const [ux,uy]=m.project(flow.dx,-flow.dy),[zx,zy]=m.project(0,0)
+    const angle=Math.atan2(uy-zy,ux-zx)
+    c.save();c.rotate(angle)
+    const u=m.still?.4:(t*.65)%1
+    c.globalAlpha=.32*(1-u)
+    curve(-12-u*12,-3,-29-u*18,-7,-44-u*16,-4,'#b2e9ec',1.1)
+    curve(-12-u*12,3,-28-u*16,7,-42-u*14,4,'#b2e9ec',1.1)
+    c.restore()
+   }
+  }
   for(let i=0;i<9;i++){
    c.globalAlpha=cap(1-dip/45-i*.04)
    const v=sin(t*6+i)*3
@@ -184,6 +226,11 @@ function notice(x,y,str){
  c.restore()
 }
 function souvenir(h,fish,a,still){
+ if(!art[portraitName(fish)]){
+  // The catch is already recorded, even when an optional picture is missing.
+  if(a>470)label(195,h*.41,fish.name+'　'+g.castDist.toFixed(1)+' m',20)
+  return
+ }
  const k=smooth((a-92)/(still?110:470)),top=cap(60*390/(canvas.clientWidth||390),49,75)
  const margin=viewHeight===h?8:Math.max(h*.023,(viewHeight<720?139:168)*390/(canvas.clientWidth||390)-(viewHeight-h))
  const wide=viewHeight===h&&h<330
@@ -225,6 +272,11 @@ function paint(){
  const po=rodPose(m,h,motionPhase,motionAge,t,angry,mo)
  c.save();c.lineCap='round';c.lineJoin='round'
  sea(m,t,h)
+ if(Layers.retainedResult()){
+  c.restore()
+  return {x:m.fx,y:m.fy,m}
+ }
+ Layers.foreground(m,h,po)
  const tug=p==='bite'?biteMotion(a):null
  const take=p==='hit'?takeMotion(a,m.still):null
  let x=m.fx+(take?take.dx:tug&&!m.still?tug.dx:0),y=m.fy+(take?take.dy:0)
@@ -249,13 +301,15 @@ function paint(){
    }
   }
   c.save()
-  fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt)
+  const drive=q.spooked?1:q.dashUntil>g.time.now?.96:take?.82:tug?.45+.5*tug.pull:cap(q.interest/100)
+  fishShape(fx,fy,w,t+i,dir,(interested?.62:.38)*cap((fy/h-.22)*9)*(take?1-.70*take.taut:1),tilt,q.fishDef.id,drive,m.still)
   if(!f)Lure13.paint(g,q,fx,fy,w,t,dir,tilt,m)
   if(interested&&ret&&!m.still&&!q.spooked)pursuitWake(fx,fy,w,dir,tilt,t+i,q.interest/100)
   if(interested&&ret){let u=(t*1.37+i)%1;ellipse(fx,fy-6,9+u*15,2+u*5,'rgba(212,253,255,'+(.58*(1-u))+')',1.3)}
   c.restore()
  }
- pier(m,h)
+ if(res&&!g.win)Escape14.paint(g,m,h,t)
+ if(!Layers.hasPier())pier(m,h)
  if(!res||!g.win||landing)drawActor(m,po,motionPhase,angry)
  if(landing){
   const lastFish=battling(x,y,t,motionAge,h,false,f.fishDef,mo)
@@ -314,7 +368,7 @@ function paint(){
  }
  if(res){
   if(g.win)souvenir(h,f.fishDef,Math.max(0,a-(m.still?280:485)),m.still)
-  else{c.globalAlpha=smooth((a-120)/380);notice(216,h*.43,g.fromPhase==='retrieve'?'仕掛けを回収':'逃げられた…')}
+  else if(detailed()&&a>760){c.globalAlpha=smooth((a-760)/380);notice(216,h*.43,g.fromPhase==='retrieve'?'仕掛けを回収':'逃げられた…')}
  }
  c.restore()
  return {x,y,m}

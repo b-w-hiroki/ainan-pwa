@@ -1,0 +1,13 @@
+/* The guide shares the existing icon slot and never intercepts a touch. */
+#app:not(.detailed) #act[data-gesture]:not([data-gesture=""]) #gestureHint{
+ display:block;position:absolute;left:0;top:0;width:100%;height:100%;margin:0;
+ pointer-events:none;color:#074d5f
+}
+#act[data-gesture="hold"] #gestureFinger{display:none}
+#act[data-gesture="lift"] #gestureTrace{stroke:#007968}
+#act[data-gesture="demo"] #castIcon,#act[data-gesture="demo"] #reelIcon,
+#act[data-gesture="lift"] #reelIcon{visibility:hidden}
+#app:not(.detailed) #wait[data-gesture="wait"]{
+ background:#fff8dc;border-color:#fff7c7;box-shadow:0 0 0 3px #1f6b7999,0 2px 5px #063a4d66
+}
+#app:not(.detailed) #wait[data-gesture="wait"] svg{color:#07485d}

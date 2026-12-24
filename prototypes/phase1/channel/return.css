@@ -1,0 +1,28 @@
+#retryLesson {
+ display:flex;align-items:center;justify-content:center;margin-left:auto;
+ min-height:46px;padding:0 13px 0 10px;border-radius:25px;
+ color:#fffcf3;border:1px solid #e6ffffa1;background:#04354dd9;
+ font:700 14px/1.1 var(--type);white-space:nowrap;box-shadow:0 3px 9px #001a2f29
+}
+#retryLesson svg{width:25px;height:25px;margin-right:6px;color:#fff1c7}
+#retryLesson:active{background:#146677}
+#app.detailed #retryLesson{margin:8px 0 0}
+#intermission{border:0;padding:0;background:none;box-shadow:none}
+#intermission::backdrop{background:#03294070}
+#continueGame{font-size:16px;background:#ffda66;color:#0a3952;min-height:52px;padding:0 23px 0 19px;border-radius:30px;border:2px solid #fff4be}
+#continueGame svg{width:20px;height:20px;margin-right:8px}
+@media (max-width:365px),(max-height:540px){
+ #retryLesson{padding:0 10px;font-size:13px}
+ #retryLesson svg{width:21px;height:21px;margin-right:4px}
+}
+@media(orientation:landscape) and (max-height:520px){
+ #app.detailed[data-phase=result] #copy{margin-top:0}
+ #app.detailed[data-phase=result] #state{font-size:17px}
+ #app.detailed[data-phase=result] #brief{display:none}
+ #app.detailed[data-phase=result] #retryLesson{margin:7px auto 0}
+}
+#previousSplash{flex:1;display:flex;align-items:center;justify-content:center;color:#fffaf4;font-size:13px}
+#previousSplash:before{content:'';display:inline-block;width:7px;height:7px;background:#ef5636;border:2px solid white;box-shadow:0 0 0 1px #04314d;border-radius:50%;margin-right:6px}
+@media(orientation:landscape) and (max-height:520px){
+ #previousSplash{font-size:11px}
+}

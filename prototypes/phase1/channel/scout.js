@@ -1,35 +1,43 @@
 // One provisional mark for both instruments. Editing never mutates the committed mark.
-const scout={open:false,mode:'drone',zoom:2,draft:null,drag:null,spot:0,fishies:[]}
+const scout={open:false,review:null,mode:'drone',zoom:2,draft:null,drag:null,spot:0,fishies:[]}
 function scoutDetails(expanded){
  scout.drag=null
  $('scPanel').hidden=!expanded
  $('scDetails').setAttribute('aria-expanded',String(expanded))
 }
-function openScout(){
- if(!ready||g.phase!=='cast'||g.held||ptr!==null||dialog.open||$('logbook').open)return
+function openScout(review=false){
+ const revisit=review===true
+ if(!ready||scout.open||g.held||ptr!==null||overlayOpen())return
+ if(revisit?(g.phase!=='result'||g.fromPhase!=='retrieve'||g.practice||g.win):g.phase!=='cast')return
  scoutDetails(false)
  scout.open=true;scout.mode='drone';scout.zoom=2;scout.drag=null
- scout.spot=g.spot;scout.fishies=g.fishies
- scout.draft=g.plan?{...g.plan}:Aim6.select(60,0,Growth.stats(g.score,g.kit,60).rate)
+ scout.spot=g.spot;scout.fishies=revisit?Spots.fish(g.spot):g.fishies
+ const rate=Growth.stats(g.score,g.kit,60).rate
+ scout.review=revisit?{d:g.castDist,theta:g.angle,rate}:null
+ scout.draft=revisit?Aim6.select(g.castDist,g.angle,rate):g.plan?{...g.plan}:Aim6.select(60,0,rate)
+ $('gearScout').hidden=revisit
+ $('previousSplash').hidden=!revisit
+ $('leave').setAttribute('aria-label',revisit?'変更せず結果に戻る':'変更せず港に戻る')
  render()
 }
 function closeScout(accept){
  if(!scout.open)return
  if(accept){
   if(!Spots.reachable(scout.draft))return
-  if(g.spot!==scout.spot){
+  if(scout.review){g.spot=scout.spot;g.reset();g.lastMark=null}
+  else if(g.spot!==scout.spot){
    g.spot=scout.spot;g.fishies=scout.fishies;g.lastMark=null
   }
   g.plan={...scout.draft};g.aim=0;g.power=.55
  }
  scoutDetails(false)
- scout.open=false;scout.drag=null;render()
+ scout.open=false;scout.review=null;scout.drag=null;render()
 }
 function switchStance(){
  if(!scout.open||scout.drag||dialog.open||$('gearDialog').open)return
  const to=1-scout.spot
  scout.draft=Spots.convert(scout.draft,scout.spot,to)
- scout.spot=to;scout.fishies=to===g.spot?g.fishies:Spots.fish(to)
+ scout.spot=to;scout.fishies=to===g.spot&&!scout.review?g.fishies:Spots.fish(to)
  render()
 }
 function switchView(mode){
@@ -123,12 +131,13 @@ function updateScoutChrome(){
  $('choose').disabled=!valid
  fill('chooseText',valid?'ここを狙う':'射程外')
  const ordinal=n<0?0:1+scout.fishies.filter(f=>atFish(f).d<p.d-.001).length
- fill('tip',spot+'、'+p.d.toFixed(1)+' m'+(!valid?'、射程外。立ち位置か狙いを変更':n<0?'':'、波紋 '+ordinal+' / '+scout.fishies.length))
+ const forecast=valid?Environment19.forecast(p,g.condition):null
+ fill('tip',spot+'、'+p.d.toFixed(1)+' m'+(!valid?'、射程外。立ち位置か狙いを変更':n<0?'':'、波紋 '+ordinal+' / '+scout.fishies.length)+(forecast?'、'+Environment19.profile(g.condition).name+'、6秒後の流れ約'+forecast.metres.toFixed(1)+' m':''))
  $('nearWave').disabled=!nearestWave(-1)
  $('farWave').disabled=!nearestWave(1)
 }
 function wireScout(){
- $('survey').onclick=openScout
+ $('survey').onclick=()=>openScout()
  $('stance').onclick=switchStance
  $('scDetails').onclick=()=>{scoutDetails($('scPanel').hidden);render()}
  $('nearWave').onclick=()=>jumpWave(-1);$('farWave').onclick=()=>jumpWave(1)
@@ -200,6 +209,32 @@ function atFish(f){
 function halo(px,py,r,a,b,col,l){
  c.beginPath();c.arc(px,py,r,a,b);c.strokeStyle=col;c.lineWidth=l;c.stroke()
 }
+// The turquoise ghost is the float after six seconds of waiting, not a
+// change to the gold landing-error envelope or a promised fish location.
+function driftGhost(p,convert,L){
+ if(!Spots.reachable(p))return
+ const next=Environment19.forecast(p,g.condition)
+ if(!next||next.metres<.03)return
+ const [x,y]=convert(p),[nx,ny]=convert(next),dx=nx-x,dy=ny-y,d=Math.hypot(dx,dy)
+ if(d<2)return
+ const ux=dx/d,uy=dy/d
+ c.save()
+ // Underlay keeps cyan readable on bright reflected clouds. No hit cue.
+ line(x,y,nx,ny,'#062e45bd',3.6)
+ c.setLineDash([3,3])
+ line(x,y,nx,ny,'#98f9ef',1.5)
+ c.setLineDash([])
+ if(d>=7){
+  for(const side of [-1,1])line(nx,ny,nx-ux*5+uy*side*3,ny-uy*5-ux*side*3,'#b8fff1',1.6)
+ }
+ ellipse(nx,ny,3.4,3.4,'#043c54')
+ ellipse(nx,ny,2.4,2.4,'#a0ffee',1.2)
+ if(!$('scPanel').hidden&&L.high>=120&&d>=8){
+  const side=nx>195?-1:1
+  label(cap(nx+side*33,42,348),cap(ny+16,L.y1+14,L.y2-13),'6秒後',10,'#bafff0','#06364ac9')
+ }
+ c.restore()
+}
 function markField(p,convert,bracket=8){
  const [x,y]=convert(p),w=Aim6.size(p.d,p.rate)/2
  if(!Spots.reachable(p)){
@@ -240,7 +275,7 @@ function shoalCue(x,y,t,i,detail,scale,still){
   const u=still?.65:(clock*.72)%1
   const head=(-22+15*u)*k
   Lure13.silver(head,0,36*k,clock,still)
-  fishShape(head-9*k,0,21*k,clock,1,.7,0)
+  fishShape(head-9*k,0,21*k,clock,1,.7,0,kind,.5,still)
   for(let j=0;j<2;j++){
    const pulse=(u+.5*j)%1
    c.globalAlpha=1-pulse
@@ -253,7 +288,7 @@ function shoalCue(x,y,t,i,detail,scale,still){
  for(let j=0;j<(detail?3:2);j++){
   const side=j%2?1:-1,px=k*((j?12.2*side:1)+3.7*sin(i+j+clock*1.7))
   const py=k*(j?j===1?6:-6:1)+1.5*cos(clock*1.2+i)
-  fishShape(px,py,k*(j?13:large?28:21),clock+i*2+j,side,detail?(j?.48:.79):.5,lean+.22*cos(i*3+j))
+  fishShape(px,py,k*(j?13:large?28:21),clock+i*2+j,side,detail?(j?.48:.79):.5,lean+.22*cos(i*3+j),kind,.26,still)
  }
  c.globalAlpha=1
  for(let j=0;j<3;j++){
@@ -287,8 +322,8 @@ function droneWater(L,p,t,still){
  const {s,sx,base,y1,y2,high}=L,loc=q=>aerialPos(q,L)
  c.fillStyle='#042947';c.fillRect(0,0,390,viewHeight)
  // Pan in the same direction as the fish when moving along the shore.
- if(scout.spot===1)c.drawImage(art.aerial,-4*sx,0,390+4*sx,y2+86+1.5*s)
- else c.drawImage(art.aerial,0,0,390,y2+86)
+ if(scout.spot===1)c.drawImage(art.aerial||shoreFallback,-4*sx,0,390+4*sx,y2+86+1.5*s)
+ else c.drawImage(art.aerial||shoreFallback,0,0,390,y2+86)
  Harbor.aerial(c,Harbor.view(g),y2+86)
  glimmer(t,L,still)
  const [xx,yy]=loc(p)
@@ -345,6 +380,8 @@ function droneWater(L,p,t,still){
  fade.addColorStop(0,'#00203500');fade.addColorStop(1,'#02233caf')
  c.fillStyle=fade;c.fillRect(0,y2-22,390,viewHeight-y2+22)
  markField(p,loc,6)
+ driftGhost(p,loc,L)
+ lastSplash(loc)
  // Draw one range tag, always on the open side of the landing ring.
  const font=cap(16*L.k,8,17),side=xx>195?-1:1
  const fy=cap(yy,y1+font,y2-font)
@@ -389,6 +426,8 @@ function lensWater(L,p,t,still){
   line(195+(r-15)*sign,cy,195+(edge+15)*sign,cy,'#f1ffff95',.85)
  }
  markField(p,loc,9)
+ driftGhost(p,loc,L)
+ lastSplash(loc)
  const txt=p.d.toFixed(1)+' m'
  scopeType(txt,195,cy-r*.67,cap(.126*r,8,20),'#fffce3','center','Georgia,serif')
  // Angular scale is converted back to metres for the active magnification.

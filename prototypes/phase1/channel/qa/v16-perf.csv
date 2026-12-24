@@ -1,0 +1,5 @@
+version,trial,calls_per_second,calls_per_frame,render_ms_per_frame,frames_per_second
+15,2,5927.54,197.67,1.24,29.99
+16,2,3362.25,108,1.12,31.13
+15,3,5927.25,197.67,1.15,29.99
+16,3,3238.98,108,0.94,29.99

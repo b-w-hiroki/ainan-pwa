@@ -1,0 +1,2 @@
+Stance 0 casts 189 first 184 with retry 5 total bites 189 max retries 1
+Stance 1 casts 189 first 182 with retry 7 total bites 189 max retries 1

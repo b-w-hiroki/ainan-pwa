@@ -191,3 +191,11 @@ main.detailed[data-phase=cast] #surveyTools{bottom:calc(var(--base) + var(--dial
  .drillPick{gap:4px}
  .drillPick button{font-size:12px;min-width:0}
 }
+
+/* Sea settings are exposed only in the collapsed port menu. */
+#seaConditions{border-bottom:1px solid #d3dfd8}
+#seaConditions summary{font-size:14px;font-weight:750;padding:12px 0;min-height:44px;cursor:pointer;color:#07595e}
+#seaConditions summary span{float:right;font-size:12px;font-weight:500;color:#476670}
+#seaConditions label{display:block;font-size:12px;color:#476670;margin-bottom:5px}
+#seaCondition{width:100%;min-height:44px;border:1px solid #9cbfba;border-radius:10px;background:#f7fbf8;color:#124c59;font:inherit;padding:8px 10px}
+#seaConditionHint{font-size:12px;line-height:1.6;color:#385e66;margin:6px 0 12px}

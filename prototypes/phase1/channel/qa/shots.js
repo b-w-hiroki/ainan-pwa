@@ -58,6 +58,27 @@ window.seekFrame=n=>{
  if(n===20)pass(750)
  if(n===21){use('menuToggle');use('journalButton')}
  if(n===22){use('bookReturn');Harbor.select(g,0);pass(220)}
+ if(n===23){
+  g.charge();pass(500);g.launch();pass(g.duration+300)
+  g.slow();pass(300);g.stop('up');waitFor('hit');pass(320)
+  g.hook()
+  for(let i=0;i<90&&g.phase==='fight';i++){g.reel();if(g.phase==='fight')pass(230)}
+  if(g.phase!=='result'||g.win||g.target.fishDef.id!=='saba')throw Error('expected a lost saba')
+  pass(135)
+ }
+ if(n===24)pass(1480)
+ if(n===25){use('retryLesson');pass(460)}
+ if(n===26){
+  for(let i=0;i<500&&!g.done;i++){if(!g.b.isRaging&&!Fight13.warning(g))g.reel();pass(25)}
+  if(!g.win||!g.done)throw Error('expected successful practice')
+ }
+ if(n===27){
+  use('drillBack');g.reset();g.plan=null;g.charge();pass(935)
+  g.launch();pass(g.duration+650);use('menuToggle');use('again');pass(1400)
+ }
+ if(n===28){use('retryLesson');use('nearWave');use('scDetails')}
+ if(n===29){use('scDetails');use('scope')}
+ if(n===30){use('leave');g.reset();pass(6450)}
  render()
  console.error('SHOT',n,g.phase,g.score,g.saveStatus,g.target?.fishDef.id,g.spot,scout.draft?.d)
  requestAnimationFrame(()=>requestAnimationFrame(()=>document.title='frame:'+n))

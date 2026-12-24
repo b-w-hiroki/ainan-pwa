@@ -11,7 +11,7 @@ const Fight13=(()=>{
   b.braced=false
  }
  function reel(g){
-  if(g.phase!=='fight'||g.age-g.last<220||g.practice)return false
+  if(g.phase!=='fight'||g.age-g.last<220||g.done||(g.practice&&!g.fightPractice))return false
   const b=g.b
   g.last=g.age
   b.lastGain=applySwipe(b,b.isRaging,g.time.now)
